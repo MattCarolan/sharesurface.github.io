@@ -1,4 +1,5 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 
 const project = new URL('../', import.meta.url);
 const source = new URL('src/', project);
@@ -16,6 +17,9 @@ const [head, header, hero, preview, benefits, sections, footer, baseCss, preview
   'head.html', 'header.html', 'hero.html', 'preview.html', 'benefits.html', 'sections.html', 'footer.html',
   'base.css', 'preview.css', 'sections.css',
 ].map(text));
+
+const stylesheet = [baseCss, previewCss, sectionCss].join('\n');
+const styleRevision = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12);
 
 const home = {
   title: 'ShareSurface | File sharing, on your terms',
@@ -39,7 +43,7 @@ function renderPage({ title, description, body, isHome = false }) {
   <meta name="twitter:image" content="${site}/images/social.jpg">
   <meta name="twitter:image:alt" content="A laptop user on a rocky ledge above a sunlit alpine valley">` : '<meta name="robots" content="noindex">';
 
-  return `${head.replace('{{title}}', safeTitle).replace('{{description}}', safeDescription).replace('{{page-meta}}', meta)}
+  return `${head.replace('{{title}}', safeTitle).replace('{{description}}', safeDescription).replace('{{page-meta}}', meta).replace('{{stylesheet-url}}', `/site.css?v=${styleRevision}`)}
 <body>
 ${header}
 <main id="main-content" tabindex="-1">
@@ -75,7 +79,7 @@ await cp(new URL('public/', project), output, { recursive: true });
 await Promise.all([
   write('index.html', homePage),
   write('404.html', notFoundPage),
-  write('site.css', [baseCss, previewCss, sectionCss].join('\n')),
+  write('site.css', stylesheet),
 ]);
 
 const publicFiles = new URL('public/', project);
@@ -95,7 +99,7 @@ for (const [page, html] of [['index.html', homePage], ['404.html', notFoundPage]
       const targetHtml = url.startsWith('/#') ? homePage : html;
       if (!targetHtml.includes(`id="${target}"`)) throw new Error(`${page} links to missing target ${url}`);
     } else if (url.startsWith('/') && url !== '/') {
-      const file = url.slice(1);
+      const file = url.slice(1).split('?')[0];
       await readFile(new URL(file, generatedFiles.has(file) ? output : publicFiles));
     }
   }
