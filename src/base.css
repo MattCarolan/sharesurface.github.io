@@ -94,8 +94,8 @@ button[hidden], nav[hidden] { display: none !important; }
 }
 
 @media (min-width: 1250px) {
-  .hero-actions { margin-left: 82px; }
-  .hero-notes { margin-left: 91px; font-size: .72rem; column-gap: 9px; }
+  .hero-actions { margin-left: clamp(44px, calc(40vw - 456px), 82px); }
+  .hero-notes { margin-left: clamp(52px, calc(41vw - 460px), 91px); font-size: .72rem; column-gap: 9px; }
 }
 
 @media (max-width: 900px) {
