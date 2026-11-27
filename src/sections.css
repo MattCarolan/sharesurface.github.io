@@ -1,0 +1,433 @@
+  :where(.marketing-sections, .marketing-footer) .section-shell {
+    width: min(calc(100% - 4.5rem), 82rem);
+    margin-inline: auto;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .section-heading {
+    max-width: 44rem;
+    margin-bottom: clamp(1.85rem, 3.8vw, 3rem);
+  }
+
+  :where(.marketing-sections, .marketing-footer) h2, :where(.marketing-sections, .marketing-footer) h3, :where(.marketing-sections, .marketing-footer) p, :where(.marketing-sections, .marketing-footer) ol, :where(.marketing-sections, .marketing-footer) ul, :where(.marketing-sections, .marketing-footer) figure {
+    margin: 0;
+  }
+
+  :where(.marketing-sections, .marketing-footer) h2 {
+    font-size: clamp(2rem, 4vw, 3.35rem);
+    font-weight: 750;
+    letter-spacing: -.046em;
+    line-height: 1.07;
+  }
+
+  :where(.marketing-sections, .marketing-footer) h3 {
+    font-size: 1.18rem;
+    font-weight: 720;
+    letter-spacing: -.022em;
+    line-height: 1.3;
+  }
+
+  :where(.marketing-sections, .marketing-footer) p {
+    color: var(--muted, #476071);
+    line-height: 1.65;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .section-heading > h2 + p {
+    margin-top: .95rem;
+    font-size: clamp(1rem, 1.5vw, 1.13rem);
+  }
+
+  :where(.marketing-sections, .marketing-footer) .workflow, :where(.marketing-sections, .marketing-footer) .people, :where(.marketing-sections, .marketing-footer) .section-band {
+    padding-block: clamp(3.9rem, 7.3vw, 7rem);
+  }
+
+  :where(.marketing-sections, .marketing-footer) .workflow-grid, :where(.marketing-sections, .marketing-footer) .deployment-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  :where(.marketing-sections, .marketing-footer) .workflow-grid, :where(.marketing-sections, .marketing-footer) .region-example ul, :where(.marketing-sections, .marketing-footer) .example-list, :where(.marketing-sections, .marketing-footer) .example-access ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .workflow-grid > li {
+    border-top: 1px solid var(--line, #d6e4e8);
+    padding: 1.4rem clamp(.25rem, 1.1vw, .95rem) .35rem 0;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .tile-icon {
+    align-items: center;
+    background: #eaf6f6;
+    border-radius: .8rem;
+    color: var(--teal, #006f82);
+    display: inline-flex;
+    height: 2.7rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+    width: 2.7rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .tile-icon svg {
+    height: 1.55rem;
+    width: 1.55rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .workflow-grid p, :where(.marketing-sections, .marketing-footer) .deployment-card > h3 + p, :where(.marketing-sections, .marketing-footer) .story-copy p {
+    margin-top: .6rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .deployment {
+    background: #f2f7f8;
+    border-block: 1px solid #e7eff1;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .deployment-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  :where(.marketing-sections, .marketing-footer) .deployment-card {
+    background: #fff;
+    border: 1px solid var(--line, #d6e4e8);
+    border-radius: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 2.4vw, 2rem);
+  }
+
+  :where(.marketing-sections, .marketing-footer) .deployment-card .tile-icon {
+    border: 1px solid #d8eef0;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .platform-caption, :where(.marketing-sections, .marketing-footer) .region-example {
+    color: var(--teal, #006f82);
+    font-size: .87rem;
+    font-weight: 680;
+    margin-top: auto;
+    padding-top: 1.15rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .region-example > span {
+    color: var(--muted, #476071);
+    display: block;
+    font-size: .78rem;
+    margin-bottom: .35rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .region-example li + li {
+    margin-top: .15rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .people, :where(.marketing-sections, .marketing-footer) .story-layout {
+    align-items: center;
+    display: grid;
+    gap: clamp(2rem, 7vw, 7rem);
+    grid-template-columns: 1fr 1fr;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .people-copy {
+    margin-bottom: 0;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .eyebrow {
+    color: var(--teal, #006f82);
+    font-size: .76rem;
+    font-weight: 760;
+    letter-spacing: .115em;
+    line-height: 1.3;
+    margin-bottom: .85rem;
+    text-transform: uppercase;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-list {
+    display: grid;
+    gap: .85rem;
+    margin-top: 1.45rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-list li, :where(.marketing-sections, .marketing-footer) .example-query, :where(.marketing-sections, .marketing-footer) .example-result {
+    align-items: flex-start;
+    display: flex;
+    gap: .7rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-list svg, :where(.marketing-sections, .marketing-footer) .example-query svg, :where(.marketing-sections, .marketing-footer) .example-result svg {
+    color: var(--teal, #006f82);
+    flex: 0 0 1.2rem;
+    height: 1.2rem;
+    margin-top: .14rem;
+    width: 1.2rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-list p {
+    font-size: .94rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-panel {
+    background: linear-gradient(140deg, #123747, #112434 65%, #163a48);
+    border: 1px solid #1d4956;
+    border-radius: 1.4rem;
+    box-shadow: 0 20px 46px #173f4a25;
+    color: #f6fbfc;
+    padding: clamp(1.15rem, 3.2vw, 2.5rem);
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-panel figcaption {
+    color: #c3e4e8;
+    font-size: .86rem;
+    font-weight: 660;
+    margin-bottom: 1rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-query, :where(.marketing-sections, .marketing-footer) .example-result {
+    background: #fff;
+    border-radius: .72rem;
+    color: var(--ink, #101d2b);
+    padding: .9rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-query p {
+    color: var(--ink, #101d2b);
+    font-size: .96rem;
+    line-height: 1.45;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-result {
+    background: #eaf7f8;
+    margin-top: .6rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-result p, :where(.marketing-sections, .marketing-footer) .example-access strong, :where(.marketing-sections, .marketing-footer) .example-access li {
+    font-size: .82rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-access {
+    margin-top: 1.05rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-access ul {
+    margin-top: .35rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .example-access li {
+    align-items: center;
+    border-top: 1px solid #c0eef134;
+    display: flex;
+    gap: .5rem;
+    justify-content: space-between;
+    padding-block: .55rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .access-label {
+    background: #ccecef;
+    border-radius: .35rem;
+    color: #124c59;
+    flex: none;
+    font-size: .73rem;
+    font-weight: 680;
+    padding: .21rem .45rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .story {
+    background: #edf6f6;
+    border-block: 1px solid #e2eeef;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .story h2 span {
+    color: var(--teal, #006f82);
+  }
+
+  :where(.marketing-sections, .marketing-footer) .story-copy {
+    border-left: 1px solid #cadfe2;
+    padding-left: clamp(1.3rem, 3.3vw, 3rem);
+  }
+
+  :where(.marketing-sections, .marketing-footer) .story-copy p + p {
+    margin-top: .85rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .start {
+    padding-block: clamp(3.2rem, 6vw, 5.6rem);
+  }
+
+  :where(.marketing-sections, .marketing-footer) .start-inner {
+    align-items: center;
+    background: #0d3445;
+    border-radius: 1.3rem;
+    color: #fff;
+    display: flex;
+    gap: 1.35rem 3rem;
+    justify-content: space-between;
+    padding: clamp(1.5rem, 4vw, 3.6rem);
+  }
+
+  :where(.marketing-sections, .marketing-footer) .start-inner h2 {
+    font-size: clamp(1.85rem, 3.8vw, 3rem);
+  }
+
+  :where(.marketing-sections, .marketing-footer) .start-inner p {
+    color: #daeaee;
+    margin-top: .75rem;
+    max-width: 35rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .start-link {
+    align-items: center;
+    background: #e9f7f7;
+    border-radius: .6rem;
+    color: #0a4050;
+    display: inline-flex;
+    flex: none;
+    font-size: .96rem;
+    font-weight: 720;
+    gap: .55rem;
+    min-height: 2.875rem;
+    padding: .6rem .9rem;
+    text-decoration: none;
+    transition: background-color .16s ease;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .start-link:hover {
+    background: #ccebec;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .start-link:focus-visible {
+    outline: 2px solid #abedf0;
+    outline-offset: 4px;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .start-link svg {
+    height: 1.15rem;
+    width: 1.15rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .site-footer {
+    background: #f6f9fa;
+    border-top: 1px solid #e2ecee;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .footer-inner {
+    padding-block: 1.6rem 1.25rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .footer-top, :where(.marketing-sections, .marketing-footer) .footer-brand, :where(.marketing-sections, .marketing-footer) .site-footer nav {
+    align-items: center;
+    display: flex;
+    gap: .7rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .footer-top {
+    justify-content: space-between;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .footer-brand {
+    flex: none;
+    min-height: 2.75rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .footer-brand img:first-child {
+    height: 2rem;
+    object-fit: contain;
+    width: 2rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .footer-brand img:last-child {
+    height: auto;
+    width: 9.9rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .site-footer nav {
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .site-footer nav a {
+    align-items: center;
+    color: var(--ink, #101d2b);
+    display: inline-flex;
+    font-size: .92rem;
+    font-weight: 620;
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .site-footer nav a:hover {
+    color: var(--teal, #006f82);
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }
+
+  :where(.marketing-sections, .marketing-footer) .copyright {
+    border-top: 1px solid var(--line, #d6e4e8);
+    font-size: .82rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+
+  @media (max-width: 64rem) {
+    :where(.marketing-sections, .marketing-footer) .workflow-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    :where(.marketing-sections, .marketing-footer) .people, :where(.marketing-sections, .marketing-footer) .story-layout {
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    :where(.marketing-sections, .marketing-footer) .section-shell {
+      width: calc(100% - 2.5rem);
+    }
+
+    :where(.marketing-sections, .marketing-footer) .people, :where(.marketing-sections, .marketing-footer) .story-layout, :where(.marketing-sections, .marketing-footer) .deployment-grid {
+      grid-template-columns: 1fr;
+    }
+
+    :where(.marketing-sections, .marketing-footer) .example-panel {
+      width: 100%;
+    }
+
+    :where(.marketing-sections, .marketing-footer) .story-copy {
+      border-left: none;
+      border-top: 1px solid #cadfe2;
+      padding: 1.25rem 0 0;
+    }
+
+    :where(.marketing-sections, .marketing-footer) .start-inner, :where(.marketing-sections, .marketing-footer) .footer-top {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 29rem) {
+    :where(.marketing-sections, .marketing-footer) .workflow-grid {
+      gap: 1.05rem;
+      grid-template-columns: 1fr;
+    }
+
+    :where(.marketing-sections, .marketing-footer) .workflow-grid li {
+      display: grid;
+      column-gap: .75rem;
+      grid-template-columns: auto 1fr;
+      padding-top: 1rem;
+    }
+
+    :where(.marketing-sections, .marketing-footer) .workflow-grid .tile-icon {
+      grid-row: span 2;
+      margin-bottom: 0;
+    }
+
+    :where(.marketing-sections, .marketing-footer) .workflow-grid h3 {
+      align-self: center;
+    }
+
+    :where(.marketing-sections, .marketing-footer) .workflow-grid p {
+      margin-top: .28rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.marketing-sections, .marketing-footer) .start-link {
+      transition: none;
+    }
+  }
