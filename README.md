@@ -35,6 +35,6 @@ Review and commit the generated HTML, stylesheet, script, images, and metadata f
 
 ## Application and infrastructure
 
-The private `sharesurface-app` repository contains application work for `https://app.sharesurface.com`. The marketing site's Get Started links go to deployment guidance until the application has a verified public entry point. The marketing website has no AWS runtime dependency.
+The private `sharesurface-app` repository contains application work for `https://app.sharesurface.com`. The marketing site links to the private preview application and app login. Before publishing these links, verify both entry points on the public app. The marketing website has no AWS runtime dependency.
 
 For future AWS application work, apply the tag `Project=sharesurface` to every taggable ShareSurface resource. The planned managed-storage design uses one S3 bucket per customer account and lets that account choose its data region.

@@ -41,7 +41,8 @@ button[hidden], nav[hidden] { display: none !important; }
 .button-primary:hover { background: #005367; box-shadow: 0 4px 9px #0b465035; }
 .button-secondary { border-color: #006c87; color: #005b73; background: #ffffffb8; }
 .button-secondary:hover { background: #fff; }
-.header-cta { min-height: 44px; }
+.header-actions { display: flex; flex: 0 0 auto; gap: 8px; }
+.header-actions .button { min-height: 44px; padding-inline: .85rem; font-size: .95rem; }
 
 .hero { position: relative; isolation: isolate; }
 .hero-photo, .hero::after { position: absolute; z-index: -2; inset: 0; }
@@ -103,7 +104,7 @@ button[hidden], nav[hidden] { display: none !important; }
   .site-nav { order: 3; flex-basis: 100%; justify-content: flex-start; padding: 12px 0 4px; gap: 6px 20px; }
   .site-nav.js-menu { flex-direction: column; align-items: stretch; gap: 0; }
   .site-nav.js-menu a { padding: 10px 2px; border-top: 1px solid #e4eff1; }
-  .header-cta { display: none; }
+  .header-actions { flex-basis: 100%; justify-content: flex-end; order: 4; padding-block: 7px 0; }
   .hero-shell { max-width: 740px; grid-template-columns: 1fr; padding-top: 45px; padding-bottom: 76px; gap: 27px; }
   .hero h1 { font-size: clamp(3.2rem, 7vw, 4.7rem); margin-bottom: 15px; }
   .hero-intro { max-width: 540px; }

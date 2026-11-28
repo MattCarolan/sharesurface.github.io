@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <meta name="twitter:image:alt" content="A laptop user on a rocky ledge above a sunlit alpine valley">
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=11e494f9d475">
+  <link rel="stylesheet" href="/site.css?v=1228bfa33725">
   <script defer src="/navigation.js"></script>
 </head>
 
@@ -41,7 +41,10 @@
       <a href="/#people-and-ai">People &amp; AI</a>
       <a href="/#our-story">Our Story</a>
     </nav>
-    <a class="button button-primary header-cta" href="/#get-started">Get Started</a>
+    <div class="header-actions">
+      <a class="button button-primary" href="https://app.sharesurface.com/apply.html">Sign up</a>
+      <a class="button button-secondary" href="https://app.sharesurface.com/api/auth/login">Log in</a>
+    </div>
   </div>
 </header>
 
@@ -55,9 +58,9 @@
     <div class="hero-intro">
       <h1 id="hero-title">File sharing,<br><span>on your terms.</span></h1>
       <p class="hero-lead">A better way to work with files.</p>
-      <p class="hero-description">Run ShareSurface on your own hardware, in your cloud, or with our managed cloud. Find, manage, and share files based on what they contain, not just where they're saved. Give people and AI secure access to the information they need.</p>
+      <p class="hero-description">Apply for the invitation-only private preview. Connect your own Amazon S3 bucket and choose which AI clients can read your files.</p>
       <div class="hero-actions">
-        <a class="button button-primary" href="#get-started">Get Started <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="button button-primary" href="https://app.sharesurface.com/apply.html">Apply for preview <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
         <a class="button button-secondary" href="#how-it-works"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9.7"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></svg> See How It Works</a>
       </div>
       <ul class="hero-notes" aria-label="ShareSurface design priorities">
@@ -446,15 +449,18 @@
     <section id="get-started" class="section-shell start" aria-labelledby="start-title">
       <div class="start-inner">
         <div>
-          <h2 id="start-title">Make your files work for you.</h2>
-          <p>While ShareSurface is in development, explore where your files could live. Compare your own hardware, a cloud VM, and planned managed storage.</p>
+          <h2 id="start-title">Apply for the private preview</h2>
+          <p>Connect an Amazon S3 bucket you own and give approved AI clients read-only access through MCP. Apply with your email to request an invitation. Your approval email includes instructions for signing in for the first time.</p>
         </div>
-        <a class="start-link" href="#deployment">
-          Explore deployment options
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 12h15m-6-6 6 6-6 6" />
-          </svg>
-        </a>
+        <div class="start-actions">
+          <a class="start-link" href="https://app.sharesurface.com/apply.html">
+            Sign up
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12h15m-6-6 6 6-6 6" />
+            </svg>
+          </a>
+          <a class="start-link start-login" href="https://app.sharesurface.com/api/auth/login">Log in</a>
+        </div>
       </div>
     </section>
 </div>
