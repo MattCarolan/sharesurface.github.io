@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <meta name="twitter:image:alt" content="A laptop user on a rocky ledge above a sunlit alpine valley">
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=1228bfa33725">
+  <link rel="stylesheet" href="/site.css?v=02426a820bca">
   <script defer src="/navigation.js"></script>
 </head>
 
@@ -346,8 +346,12 @@
                 </svg>
               </span>
               <h3>Your hardware</h3>
-              <p>Run the ShareSurface agent on a Windows, Linux, or macOS computer or server you control.</p>
-              <p class="platform-caption">Windows · Linux · macOS</p>
+              <p>Run the ShareSurface agent on a computer or server you control.</p>
+              <ul class="deployment-logos" role="list" aria-label="Operating systems">
+                <li><img src="/images/deployment/windows.svg" width="29" height="29" alt="Windows" title="Windows" loading="lazy"></li>
+                <li><img src="/images/deployment/linux.svg" width="27" height="31" alt="Linux" title="Linux" loading="lazy"></li>
+                <li><img src="/images/deployment/macos.svg" width="65" height="27" alt="macOS" title="macOS" loading="lazy"></li>
+              </ul>
             </article>
             <article class="deployment-card">
               <span class="tile-icon">
@@ -357,7 +361,12 @@
               </span>
               <h3>Your cloud</h3>
               <p>Run the agent on a compatible virtual machine in your preferred cloud. Your data stays on infrastructure you manage.</p>
-              <p class="platform-caption">AWS · Microsoft Azure · Google Cloud · Oracle Cloud</p>
+              <ul class="deployment-logos" role="list" aria-label="Cloud providers">
+                <li><img src="/images/deployment/aws.svg" width="50" height="30" alt="AWS" title="AWS" loading="lazy"></li>
+                <li><img src="/images/deployment/azure.svg" width="28" height="28" alt="Microsoft Azure" title="Microsoft Azure" loading="lazy"></li>
+                <li><img src="/images/deployment/google-cloud.svg" width="34" height="34" alt="Google Cloud" title="Google Cloud" loading="lazy"></li>
+                <li><img src="/images/deployment/oracle-cloud.svg" width="78" height="21" alt="Oracle Cloud" title="Oracle Cloud" loading="lazy"></li>
+              </ul>
             </article>
             <article class="deployment-card">
               <span class="tile-icon">
@@ -366,14 +375,21 @@
                 </svg>
               </span>
               <h3>Our managed cloud</h3>
-              <p>ShareSurface-managed storage is planned with region selection for each customer account to support data residency and performance needs.</p>
+              <p>Choose where ShareSurface stores your files to meet your data residency and performance needs.</p>
               <div class="region-example">
-                  <span>Example data countries and regions</span>
-                  <ul role="list">
-                    <li>Canada <span aria-hidden="true">·</span> Central Canada</li>
-                    <li>United States <span aria-hidden="true">·</span> Oregon</li>
-                  </ul>
-                </div>
+                <p>Available countries</p>
+                <ul class="region-countries" role="list" aria-label="Available countries">
+                  <li><img src="/images/deployment/flag-ca.svg" width="20" height="15" alt="" loading="lazy">Canada</li>
+                  <li><img src="/images/deployment/flag-us.svg" width="20" height="15" alt="" loading="lazy">United States</li>
+                  <li><img src="/images/deployment/flag-au.svg" width="20" height="15" alt="" loading="lazy">Australia</li>
+                  <li><img src="/images/deployment/flag-de.svg" width="20" height="15" alt="" loading="lazy">Germany</li>
+                </ul>
+                <p>Possible future locations</p>
+                <ul class="region-countries" role="list" aria-label="Possible future locations">
+                  <li><img src="/images/deployment/flag-jp.svg" width="20" height="15" alt="" loading="lazy">Japan</li>
+                  <li><img src="/images/deployment/flag-in.svg" width="20" height="15" alt="" loading="lazy">India</li>
+                </ul>
+              </div>
             </article>
         </div>
       </div>

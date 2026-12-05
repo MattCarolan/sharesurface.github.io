@@ -746,23 +746,54 @@ button[hidden], nav[hidden] { display: none !important; }
     border: 1px solid #d8eef0;
   }
 
-  :where(.marketing-sections, .marketing-footer) .platform-caption, :where(.marketing-sections, .marketing-footer) .region-example {
-    color: var(--teal, #006f82);
-    font-size: .87rem;
-    font-weight: 680;
+  #deployment .deployment-logos, #deployment .region-example {
     margin-top: auto;
     padding-top: 1.15rem;
   }
 
-  :where(.marketing-sections, .marketing-footer) .region-example > span {
-    color: var(--muted, #476071);
+  #deployment .deployment-logos {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem .85rem;
+    list-style: none;
+    padding-inline: 0;
+  }
+
+  #deployment .deployment-logos img {
     display: block;
+    object-fit: contain;
+  }
+
+  #deployment .region-example > p {
     font-size: .78rem;
+    font-weight: 650;
     margin-bottom: .35rem;
   }
 
-  :where(.marketing-sections, .marketing-footer) .region-example li + li {
-    margin-top: .15rem;
+  #deployment .region-example > ul + p {
+    margin-top: .65rem;
+  }
+
+  #deployment .region-countries {
+    color: var(--teal, #006f82);
+    display: grid;
+    font-size: .87rem;
+    font-weight: 680;
+    gap: .35rem .65rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #deployment .region-countries li {
+    align-items: center;
+    display: flex;
+    gap: .45rem;
+  }
+
+  #deployment .region-countries img {
+    border-radius: 2px;
+    flex: none;
+    outline: 1px solid #132a3c26;
   }
 
   :where(.marketing-sections, .marketing-footer) .people, :where(.marketing-sections, .marketing-footer) .story-layout {
