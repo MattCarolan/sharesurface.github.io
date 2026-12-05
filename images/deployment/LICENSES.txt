@@ -71,4 +71,4 @@ SOFTWARE.
 
 macOS wordmark from https://github.com/simple-icons/simple-icons
 
-Oracle Cloud wordmark from https://github.com/detain/svg-logos
+Oracle wordmark from https://github.com/gilbarbara/logos
