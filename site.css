@@ -771,10 +771,6 @@ button[hidden], nav[hidden] { display: none !important; }
     margin-bottom: .35rem;
   }
 
-  #deployment .region-example > ul + p {
-    margin-top: .65rem;
-  }
-
   #deployment .region-countries {
     color: var(--teal, #006f82);
     display: grid;
