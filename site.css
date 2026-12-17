@@ -1048,7 +1048,28 @@ button[hidden], nav[hidden] { display: none !important; }
     text-underline-offset: .22em;
   }
 
+  .marketing-footer .untitled {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    margin: -8px -8px -8px 0;
+  }
+
+  .marketing-footer .untitled img {
+    height: auto;
+    opacity: .48;
+  }
+
+  .marketing-footer .untitled:is(:hover, :focus-visible) img {
+    opacity: 1;
+  }
+
   :where(.marketing-sections, .marketing-footer) .copyright {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     border-top: 1px solid var(--line, #d6e4e8);
     font-size: .82rem;
     margin-top: 1rem;
