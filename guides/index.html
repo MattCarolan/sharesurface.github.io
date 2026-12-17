@@ -19,8 +19,8 @@
   <meta name="twitter:description" content="Watch a client handover and learn to connect storage, share a Surface, restore a version and approve AI access.">
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=4b2f96a13e6d">
-  <script defer src="/navigation.js?v=d13e33009ea9"></script>
+  <link rel="stylesheet" href="/site.css?v=f49af51f0277">
+  <script defer src="/navigation.js?v=b11c90ba0bf9"></script>
 </head>
 
 <body>
@@ -32,14 +32,12 @@
       <img src="/images/wordmark.png" width="184" height="28" alt="ShareSurface">
     </a>
     <nav id="site-navigation" aria-label="Main navigation">
-      <a href="/#how-it-works">Product</a>
       <a href="/features/">Features</a>
       <a href="/use-cases/">Use cases</a>
       <a href="/storage/">Storage</a>
       <a href="/security/">Security</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/about/">About</a>
-      <a class="small-only" href="/help/">Help</a>
+      <a href="/help/">FAQ</a>
       <a class="small-only" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
     </nav>
     <div class="header-actions">
@@ -53,19 +51,19 @@
 </header>
 
 <main id="main-content" tabindex="-1">
-<div class="page-title"><div class="shell"><p class="eyebrow">Guides</p><h1>Get started with ShareSurface</h1><p class="lead">Follow a file through the workspace, then set up your own storage and first share.</p></div></div><section class="band " id="watch"><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">Workspace tour</p><h2>From search to sharing</h2><p>Watch the sender find a brief and invite a client. Then see what the recipient can open through the same link.</p><a class="arrow" href="/#how-it-works">Try changing a tag</a></div><figure class="movie">
+<div class="page-title"><div class="shell"><p class="eyebrow">Guides</p><h1>Get started with ShareSurface</h1><p class="lead">Watch the 30-second tour or pick a task.</p></div></div><section class="band " id="watch"><div class="shell section"><div class="split"><div><div class="folds"><details><summary>Choose your first location</summary><p>Select your personal account or a workspace you manage. In Settings, open Storage. For the simplest setup, choose managed storage, select a country and region and create the location. Choose where Files opens by default.</p></details>
+<details><summary>Connect a computer</summary><p>Sign in, open Profile settings and find Desktop apps. Install the Windows or Mac app and sign in. Choose the folder to host, check who can use it and confirm. Return to Files and open Folders on computers. Keep the host awake and connected.</p></details>
+<details><summary>Connect your own bucket</summary><p>In Settings, open Storage and choose Bring your own S3 bucket. Choose an existing bucket or create a new one. Select the region and optional folder restriction. Review the generated setup template and permissions in your AWS account. Copy the role ARN from the stack outputs to ShareSurface and choose Verify and connect.</p></details>
+<details><summary>Share your first Surface</summary><p>Tag two cloud files with a project name. Add Approved to one of them. Open Surfaces, select New Surface and include both tags. Review the matching file, choose Share and invite the recipient. Check permissions and expiry. When the second file is ready, add Approved so it appears on refresh.</p></details>
+<details><summary>Find an earlier version</summary><p>Select a file and check its history, or look in Trash for a deleted cloud file. If Restore as is available, use it to save a copy before replacing an original. For a computer folder, check the host’s Version History and desktop Trash.</p></details>
+<details><summary>Connect an AI client</summary><p>In Settings, open AI connections and create a connection. Choose the Surfaces or dedicated computer folder to include. Use the connection URL in a compatible remote MCP client. Sign in, approve the matching client, then check View accessible files.</p></details></div><a class="arrow" href="/#how-it-works">Try changing a tag</a></div><figure class="movie">
     <video aria-label="From a search to a client handover" width="1360" height="1020" controls playsinline preload="none" poster="/media/walkthrough-poster.webp" src="/media/walkthrough.mp4">
       <track default kind="captions" src="/media/walkthrough.vtt" srclang="en" label="English">
       <a href="/media/walkthrough.mp4">Watch From a search to a client handover</a>
     </video>
     <figcaption>From a search to a client handover · 30 seconds · Sample files</figcaption>
     <details><summary>Read transcript</summary><p>Search the contents of your files for “summer”. Select Project brief.txt to see the matching text. In Surfaces, open Acme Client. Four files match the Acme and Approved tags. Choose Share, enter the recipient’s email address and choose a link. Check the permissions and expiry. After email verification the client can return to the same link for the current files.</p></details>
-  </figure></div></div></section><section class="band tint"><div class="shell section"><div class="reading"><section><h2>Choose your first location</h2><p>Select your personal account or a workspace you manage. In Settings, open Storage. For the simplest setup, choose managed storage, select a country and region and create the location. Choose where Files opens by default.</p></section>
-<section><h2>Connect a computer</h2><p>Sign in, open Profile settings and find Desktop apps. Install the Windows or Mac app and sign in. Choose the folder to host, check who can use it and confirm. Return to Files and open Folders on computers. Keep the host awake and connected.</p></section>
-<section><h2>Connect your own bucket</h2><p>In Settings, open Storage and choose Bring your own S3 bucket. Choose an existing bucket or create a new one. Select the region and optional folder restriction. Review the generated setup template and permissions in your AWS account. Copy the role ARN from the stack outputs to ShareSurface and choose Verify and connect.</p></section>
-<section><h2>Share your first Surface</h2><p>Tag two cloud files with a project name. Add Approved to one of them. Open Surfaces, select New Surface and include both tags. Review the matching file, choose Share and invite the recipient. Check permissions and expiry. When the second file is ready, add Approved so it appears on refresh.</p></section>
-<section><h2>Find an earlier version</h2><p>Select a file and check its history, or look in Trash for a deleted cloud file. If Restore as is available, use it to save a copy before replacing an original. For a computer folder, check the host’s Version History and desktop Trash.</p></section>
-<section><h2>Connect an AI client</h2><p>In Settings, open AI connections and create a connection. Choose the Surfaces or dedicated computer folder to include. Use the connection URL in a compatible remote MCP client. Sign in, approve the matching client, then check View accessible files.</p></section></div></div></section><section class="cta"><div class="shell"><div><h2>Request access to ShareSurface</h2><p>We’re accepting new accounts selectively. ShareSurface is currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
+  </figure></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>We’re inviting new users selectively. Currently free, with no credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="shell">
@@ -91,11 +89,11 @@
         <a href="/compare/">Comparisons</a>
         <a href="/security/">Security</a>
         <a href="/pricing/">Pricing</a>
-        <a href="/about/">Our story</a>
+        <a id="our-story" href="/about/">Our story</a>
       </nav>
       <nav aria-label="Resources">
         <strong>Resources</strong>
-        <a href="/help/">Help centre</a>
+        <a href="/help/">FAQ and help</a>
         <a href="/guides/">How-to guides</a>
         <a href="/updates/">What’s new</a>
         <a href="https://app.sharesurface.com/status.html">Service status</a>

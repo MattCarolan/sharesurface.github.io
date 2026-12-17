@@ -19,8 +19,8 @@
   <meta name="twitter:description" content="Share one collection that updates as files gain or lose tags.">
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=4b2f96a13e6d">
-  <script defer src="/navigation.js?v=d13e33009ea9"></script>
+  <link rel="stylesheet" href="/site.css?v=f49af51f0277">
+  <script defer src="/navigation.js?v=b11c90ba0bf9"></script>
 </head>
 
 <body>
@@ -32,14 +32,12 @@
       <img src="/images/wordmark.png" width="184" height="28" alt="ShareSurface">
     </a>
     <nav id="site-navigation" aria-label="Main navigation">
-      <a href="/#how-it-works">Product</a>
       <a href="/features/">Features</a>
       <a href="/use-cases/">Use cases</a>
       <a href="/storage/">Storage</a>
       <a href="/security/">Security</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/about/">About</a>
-      <a class="small-only" href="/help/">Help</a>
+      <a href="/help/">FAQ</a>
       <a class="small-only" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
     </nav>
     <div class="header-actions">
@@ -53,18 +51,21 @@
 </header>
 
 <main id="main-content" tabindex="-1">
-<div class="page-title"><div class="shell"><p class="eyebrow"><a href="/features/">Features</a></p><h1>Surfaces</h1><p class="lead">Share one collection that updates as files gain or lose tags.</p></div></div><section class="band "><div class="shell section"><div class="split"><div class="reading"><section><h2>Set the rules once</h2><p>Choose a project tag and a status tag. A file has to match every included tag. Exclude a tag such as Internal to keep matching drafts out of the collection.</p></section>
-<section><h2>Invite a client</h2><p>Share a personal Surface or manage sharing as a workspace owner or administrator. Review the matches and invite your client by email. They can open matching cloud files with a verification code, without creating an account.</p></section>
-<section><h2>Change what appears</h2><p>The next time your client refreshes, they see the current matches. Remove a tag to take a file out of the Surface, or revoke the invitation to close that route to the collection. Downloads they already saved stay with them.</p></section></div><figure class="product-shot"><a class="enlarge" href="/images/acme.webp" aria-label="Enlarge screenshot of Four matching files tagged Acme and Approved in the same Surface">
+<div class="page-title"><div class="shell"><p class="eyebrow"><a href="/features/">Features</a></p><h1>Surfaces</h1><p class="lead">Share one collection that updates as files gain or lose tags.</p></div></div><section class="band "><div class="shell section"><div class="split feature-body"><div class="folds"><details open><summary>Set the rules once</summary><p>Choose a project tag and a status tag. A file has to match every included tag. Exclude a tag such as Internal to keep matching drafts out of the collection.</p></details>
+<details><summary>Invite a client</summary><p>Share a personal Surface or manage sharing as a workspace owner or administrator. Review the matches and invite your client by email. They can open matching cloud files with a verification code, without creating an account.</p></details>
+<details><summary>Change what appears</summary><p>The next time your client refreshes, they see the current matches. Remove a tag to take a file out of the Surface, or revoke the invitation to close that route to the collection. Downloads they already saved stay with them.</p></details></div><figure class="product-shot"><a class="enlarge" href="/images/acme.webp" aria-label="Enlarge screenshot of Four matching files tagged Acme and Approved in the same Surface">
   <img loading="lazy" decoding="async" src="/images/acme.webp" alt="Four matching files tagged Acme and Approved in the same Surface" width="2480" height="1408"><span aria-hidden="true">⤢</span></a>
-  <figcaption>ShareSurface workspace with sample files</figcaption></figure></div></div></section><section id="how-it-works" class="shell section split example" aria-labelledby="example-title">
-  <div>
-    <p class="eyebrow">Meet Surfaces</p>
-    <h2 id="example-title">One link for every approved file.</h2>
-    <p>A Surface brings files together by tag, even when they’re in different folders. Share it once. As the tags change, your client sees the latest matching files when they refresh.</p>
-    <p>Try adding <strong>Approved</strong> to the launch plan. Remove it to take the file out of the shared view. The original stays where it is.</p>
-    <a class="arrow" href="/features/surfaces/">Explore Surfaces</a>
-    <a class="arrow" href="/guides/#watch">Watch the walkthrough</a>
+  <figcaption>ShareSurface workspace with sample files</figcaption></figure></div></div></section><section id="how-it-works" class="try-product" aria-labelledby="example-title">
+  <div class="shell section split example">
+  <div class="try-copy">
+    <p class="eyebrow">Try a live Surface</p>
+    <h2 id="example-title">New files. <br>Same link.</h2>
+    <p>Tick <strong>Approved</strong> on the launch plan. See how a single tag changes what your client gets on refresh.</p>
+    <a class="enlarge" href="/images/surfaces.webp" aria-label="Enlarge screenshot of the Surfaces workspace">
+      <img loading="lazy" src="/images/surfaces.webp" alt="ShareSurface workspace with three live collections and their tags" width="2480" height="1528">
+      View workspace
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg>
+    </a>
   </div>
   <div class="example-panel">
     <div class="panel-head"><strong>Acme Client</strong><span>Sample cloud files</span></div>
@@ -84,6 +85,7 @@
     </form>
     <noscript><p>Enable JavaScript to try the tags. Adding Approved to the launch plan puts it alongside the project brief.</p></noscript>
   </div>
+  </div>
 </section>
 <section class="band tint"><div class="shell section"><div class="split reverse"><figure class="product-shot"><a class="enlarge" href="/images/recipient.webp" aria-label="Enlarge screenshot of The four matching Acme files as seen by an invited recipient">
   <img loading="lazy" decoding="async" src="/images/recipient.webp" alt="The four matching Acme files as seen by an invited recipient" width="2000" height="1536"><span aria-hidden="true">⤢</span></a>
@@ -96,7 +98,7 @@
     <details><summary>Read transcript</summary><p>The client sees only files tagged both Acme and Approved. Add Approved to Launch plan.docx. The client refreshes the same link and sees both approved files. Remove Approved from the plan. On refresh, only Project brief.pdf remains on the client’s list.</p></details>
   </figure></div></div></section><section class="band tint"><div class="shell section"><h2 class="compact">Related features</h2><div class="related"><a class="arrow" href="/features/tags/">Tags</a>
 <a class="arrow" href="/features/requests/">File requests</a>
-<a class="arrow" href="/features/embedding/">Website embeds</a></div></div></section><section class="cta"><div class="shell"><div><h2>Request access to ShareSurface</h2><p>We’re accepting new accounts selectively. ShareSurface is currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
+<a class="arrow" href="/features/embedding/">Website embeds</a></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>We’re inviting new users selectively. Currently free, with no credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="shell">
@@ -122,11 +124,11 @@
         <a href="/compare/">Comparisons</a>
         <a href="/security/">Security</a>
         <a href="/pricing/">Pricing</a>
-        <a href="/about/">Our story</a>
+        <a id="our-story" href="/about/">Our story</a>
       </nav>
       <nav aria-label="Resources">
         <strong>Resources</strong>
-        <a href="/help/">Help centre</a>
+        <a href="/help/">FAQ and help</a>
         <a href="/guides/">How-to guides</a>
         <a href="/updates/">What’s new</a>
         <a href="https://app.sharesurface.com/status.html">Service status</a>

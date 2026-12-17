@@ -19,9 +19,9 @@ export const comparisons = {
 };
 
 export const storage = [
-  ['ShareSurface-managed storage', 'Choose a country and region. ShareSurface runs the storage for you. Get started in your browser without an AWS account.'],
+  ['Managed cloud', 'Choose a country and region. ShareSurface runs the storage for you. Get started in your browser without an AWS account.'],
   ['Your computer', 'Connect a folder on a Windows PC or Mac. Keep the originals on your device and leave it online for live access.'],
-  ['Your Amazon S3 bucket', 'Use a bucket you own or create one in your AWS account. Choose a region, limit access to a folder and decide whether to allow changes.']
+  ['Amazon S3', 'Use a bucket you own or create one in your AWS account. Choose a region, limit access to a folder and decide whether to allow changes.']
 ];
 
 export const faq = [
@@ -31,7 +31,7 @@ export const faq = [
   ['Does a client need a ShareSurface account?', 'A client invited by email to a live Surface can verify their email with a code and see matching cloud files without creating an account. Joining a workspace as a member requires an account.'],
   ['What happens when I remove a tag?', 'If a file no longer matches the Surface’s rules, it drops out of that view on refresh. The original file, other permissions and previously downloaded copies are unaffected.'],
   ['What if my computer is off?', 'Cloud files remain available. Live access to a folder on your computer requires it to be online. As the host, you can save selected files in a browser ahead of time. That browser still needs internet access and sign-in to check permissions.'],
-  ['Can an AI tool read all my files?', 'You approve each client for a selected scope. It can read eligible text in the Surfaces or hosted folder you connect, including future matches. Review View accessible files and revoke access in AI connections.'],
+  ['Can an AI tool read all my files?', 'You choose what each AI client can read. It can access eligible text in the Surfaces or hosted folder you connect, including future matches. In AI connections, choose View accessible files to check the list. You can revoke access there.'],
   ['Can I use more than one storage location?', 'Yes. Set a default in Settings, then switch between connected locations. Linking locations lets you open the originals without moving files. Sync and backup are separate actions.']
 ];
 

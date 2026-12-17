@@ -58,3 +58,61 @@ for (const link of document.querySelectorAll('.enlarge')) {
     dialog.showModal();
   });
 }
+
+// The underlying links also work without the dialog API or JavaScript.
+for (const trigger of document.querySelectorAll('[data-modal]')) {
+  const popup = document.getElementById(trigger.dataset.modal);
+  if (!popup?.showModal) continue;
+  const video = popup.querySelector('video');
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', popup.id);
+  trigger.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    popup.showModal();
+    popup.scrollTop = 0;
+    video?.play().catch(() => { /* Native playback controls remain available. */ });
+  });
+  const stopPlayback = () => {
+    if (!video) return;
+    video.pause();
+    video.currentTime = 0;
+  };
+  popup.addEventListener('cancel', stopPlayback);
+  popup.addEventListener('click', event => {
+    const { top, left, bottom, right } = popup.getBoundingClientRect();
+    const backdrop = event.target === popup &&
+      (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom);
+    if (backdrop || event.target.closest('.dismiss, a')) {
+      stopPlayback();
+      popup.close();
+    }
+  });
+}
+
+function openLinkedDetail() {
+  const row = document.getElementById(location.hash.slice(1));
+  if (row?.matches('.folds details')) row.open = true;
+}
+openLinkedDetail();
+window.addEventListener('hashchange', openLinkedDetail);
+
+// Keep every footer link available without scripts and collapse groups on phones.
+const phone = matchMedia('(max-width: 590px)');
+for (const group of document.querySelectorAll('.footer-top nav')) {
+  const heading = group.querySelector('strong');
+  const links = [...group.querySelectorAll('a')];
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = heading.textContent;
+  details.append(summary);
+  function layoutFooter() {
+    if (phone.matches) {
+      details.append(...links);
+      group.replaceChildren(details);
+      if (links.some(link => link.id && '#' + link.id === location.hash)) details.open = true;
+    } else group.replaceChildren(heading, ...links);
+  }
+  phone.addEventListener('change', layoutFooter);
+  layoutFooter();
+}

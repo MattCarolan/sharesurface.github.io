@@ -19,8 +19,9 @@ Open `http://127.0.0.1:4321`. The build assembles the HTML and CSS in `dist/`, c
 - Edit the homepage and feature pages in `src/pages.mjs`. The opening and interactive file example are in `src/hero.html` and `src/example.html`.
 - Edit the shared header and footer in `src/header.html` and `src/footer.html`.
 - The product captures in `public/images/` and `public/media/` use the application with synthetic files. Use only non-customer data when replacing them. Keep captions and transcripts in sync.
-- The individual features, use cases, comparison sources and storage copy are in `src/features.mjs` and `src/content.mjs`. Update support, security and storage guides in `src/resources.mjs`, policy text in `src/legal.mjs` and layout in `src/base.css`.
-- Place source images in `public/images/`. The official icon and wordmark are separate brand assets. Preserve their aspect ratios and original lettering. The wordmark uses one color throughout. Keep the mountain hero's mobile composition readable and preserve its description when replacing the photo.
+- The individual features, use cases, comparison sources and storage copy are in `src/features.mjs` and `src/content.mjs`. Update support, security and storage guides in `src/resources.mjs`, policy text in `src/legal.mjs` and layout in `src/base.css` and `src/visual.css`.
+- Place source images in `public/images/`. The official icon and wordmark are separate brand assets. Preserve their aspect ratios and original lettering. The wordmark uses one color throughout. Keep the landscape's mobile crop readable. The feature and storage illustrations are two-by-two sprites with positions in `src/visual.css`.
+- Edit the FAQ content in `src/faq.mjs` and `src/content.mjs`. Its styles and search logic are in `src/faq.css` and `src/faq.js`. The build combines these with the shared styles and `public/navigation.js`. The Manrope font and its licence are in `public/fonts/`.
 - The build generates the sitemap and social metadata from each page’s path, title and description. The static output includes directory indexes for all content pages.
 
 ## Deployment

@@ -44,14 +44,50 @@ function video(name) {
 const block = (name, headline, text, links = '') => `<div class="intro"><p class="eyebrow">${name}</p><h2>${headline}</h2><p>${text}</p>${links}</div>`;
 const band = (contents, style = '', id = '') => `<section class="band ${style}"${id ? ` id="${id}"` : ''}><div class="shell section">${contents}</div></section>`;
 const title = (category, headline, text, actions = '') => `<div class="page-title"><div class="shell"><p class="eyebrow">${category}</p><h1>${headline}</h1><p class="lead">${text}</p>${actions}</div></div>`;
-const grid = rows => `<div class="grid">${join(rows, ([name, text, action]) => `<article><h3>${name}</h3><p>${text}</p>${action || ''}</article>`)}</div>`;
 const faqBlock = rows => `<div class="questions">${join(rows, ([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`)}</div>`;
 const list = rows => `<div class="reading">${join(rows, ([heading, body, id])=>`<section${id ? ` id="${id}"` : ''}><h2>${heading}</h2><p>${body}</p></section>`)}</div>`;
 const featureLink = slug => link('/features/' + slug + '/', features[slug][0]);
 const featureLinks = keys => `<div class="related">${join(keys.split(' '), featureLink)}</div>`;
-const cards = keys => grid(keys.map(key=>[features[key][0],features[key][1],link('/features/'+key+'/', 'Explore '+features[key][0])]));
+
+const folds = (rows, firstOpen = false) => `<div class="folds">${join(rows, ([heading, body, id], i) =>
+  `<details${id ? ` id="${id}"` : ''}${firstOpen && i === 0 ? ' open' : ''}><summary>${heading}</summary><p>${body}</p></details>`)}</div>`;
+
+const highlights = [
+  ['surfaces','Live sharing','Share the link once.',
+    'Share a Surface that matches cloud files tagged Approved. Give the next file that tag and your client sees it when they refresh the same link.',
+    '/#how-it-works','Try it with sample files'],
+  ['ai','AI access','Choose what AI can read.',
+    'Connect a compatible AI assistant through MCP. Give it read-only access to selected text, check the list and revoke access when you like.',
+    '/help/#ai-access','AI access FAQ'],
+  ['search','Smart search','Forgot the filename?',
+    'Search for “summer” to find a brief that mentions your summer launch. Discover looks inside supported files and recognises related words like “invoice” and “bill”.',
+    '/guides/#watch','Watch a search'],
+  ['sign','E-signatures','From PDF to signed copy.',
+    'Place signature fields, invite signers and set a deadline. Keep the completed PDF with its certificate and verification evidence.',
+    '/help/#signing','Signing FAQ']
+];
+const close = '<button type="button" class="dismiss" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="m5 5 14 14M19 5 5 19"/></svg></button>';
+const tour = `<dialog id="tour" class="popup film" aria-label="30 second workspace tour">${close}${video('walkthrough')}</dialog>`;
+const tileArt = '<span class="tile-art" aria-hidden="true"></span>';
+const plus = '<span class="plus" aria-hidden="true"></span>';
+const tiles = `<div class="tiles">${join(highlights, ([key,label])=>
+  `<a class="feature-tile ${key}" ${key === 'sign' ? 'id="docs" ' : ''}href="/features/${key}/" data-modal="detail-${key}">${tileArt}<span>${label}</span>${plus}</a>`)}</div>
+  ${join(highlights, ([key,label,headline,body,url,action]) => `<dialog class="popup feature-info ${key}" id="detail-${key}" aria-labelledby="title-${key}">
+    ${close}<div class="popup-art">${tileArt}</div>
+    <div class="popup-copy"><p class="eyebrow">${label}</p><h2 id="title-${key}">${headline}</h2><p>${body}</p>
+    <div class="related">${link('/features/'+key+'/', 'Explore '+features[key][0])}${link(url, action)}</div></div>
+  </dialog>`)}`;
+const storageChoices = `<div class="locations">${join(storage, ([heading, body], i) =>
+  `<details><summary><span class="location-art" aria-hidden="true"></span>${heading}${plus}</summary>
+  <p>${body}${i === 2 ? ' AWS charges apply to your account.' : ''}</p></details>`)}</div>`;
+const headingRow = (heading, action) => `<div class="heading-row"><h2>${heading}</h2>${action}</div>`;
+const categories = [
+  ['Organise &amp; share', ['tags','workspaces','requests','embedding']],
+  ['Create &amp; automate', ['docs','spreadsheets','receipts','automations']],
+  ['Connect &amp; protect', ['sync','recovery','google-drive']]
+];
 const compareLinks = `<div class="directory">${join(Object.entries(comparisons), ([slug,[name]])=>link('/compare/'+slug+'/', 'ShareSurface vs '+name))}</div>`;
-const call = `<section class="cta"><div class="shell"><div><h2>Request access to ShareSurface</h2><p>We’re accepting new accounts selectively. ShareSurface is currently free. No credit card required.</p></div>${access}</div></section>`;
+const call = `<section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>We’re inviting new users selectively. Currently free, with no credit card required.</p></div>${access}</div></section>`;
 const pages = new Map();
 function page(slug, name, description, html, withCall = true) {
   const path = slug ? '/' + slug + '/' : '/';
@@ -60,37 +96,35 @@ function page(slug, name, description, html, withCall = true) {
 }
 
 page('', 'ShareSurface | File sharing, on your terms', 'Work with files on your computer, in your own Amazon S3 bucket or in ShareSurface-managed storage. Share live collections with people and control AI access.',
-  hero + example +
-  band(block('Storage options', 'Choose where your files live.', 'Use one location or connect several. You can open the originals without moving your files.', link('/storage/', 'Compare storage options')) + grid(storage), 'tint', 'deployment') +
-  band(`<div class="split reverse">${shot('discover')}${block('Discover', 'Find the brief, even if you forgot its name.', 'Search for a phrase from the project. See where it appears in a document, open the file and add a tag to bring it into the right Surface.', featureLink('search'))}</div>`) +
-  band(block('Inside the workspace', 'From the first draft to the signed PDF.', 'Write a proposal, work on the budget with a colleague and send the finished document for signature.', link('/features/', 'View all features')) + cards(['docs','spreadsheets','sign','automations','recovery','requests']), 'tint','docs') +
-  band(`<div class="split">${block('People and AI', 'See exactly what your AI assistant can read.', 'Your client can download the approved artwork. Your research assistant can read the brief. Give each AI client read-only access to selected text, inspect the list and revoke access when the work is done.',featureLink('ai') + featureLink('workspaces'))}${shot('ai')}</div>`,'','people-and-ai') +
-  band(`<div class="split">${block('Security and privacy','Choose who gets access.', 'Set sharing permissions and expiry dates, verify invited recipients by email and use approved desktop devices for encrypted workspace files.', link('/security/','Explore security'))}${block('Our story','Built on experience since 2013.', 'Untitled Software builds ShareSurface in Vancouver, Canada. We rebuilt it around what files contain, where they live and who needs them.',link('/about/','Read our story'))}</div>`,'navy','our-story') +
-  band(`<div class="split">${block('Comparisons','How does ShareSurface fit your work?', 'Compare common tasks, from collecting submissions to sharing a changing set of files.',link('/use-cases/','Browse use cases'))}${compareLinks}</div>`) +
-  band(`<div class="split">${block('Pricing','Currently free to use.', 'No credit card required. If you connect your own S3 bucket, AWS charges for your account still apply.',link('/pricing/','Pricing and access'))}<div><h2 class="compact">Common questions</h2>${faqBlock([faq[0],faq[2],faq[3],faq[5]])}${link('/help/','Visit the help centre')}</div></div>`,'tint','get-started')
+
+  hero + tour +
+  band(headingRow('Explore ShareSurface',link('/features/','All '+Object.keys(features).length+' features')) + tiles, 'highlights', 'people-and-ai') +
+  example +
+  band(headingRow('Choose where files live.',link('/storage/', 'Compare storage')) + storageChoices, 'storage-band', 'deployment') +
+  band(`<div class="split answers"><div><h2>Quick answers</h2>${link('/help/', 'Search all FAQs')}</div>${faqBlock([faq[1],faq[2],faq[3],faq[6]])}</div>`,'tint','get-started')
 );
 
 page('features','Features','Explore Surfaces, document editing, storage, collaboration, automation and controlled AI access.',
-  title('Product','What you can do with ShareSurface','Follow a file from the day it arrives to the moment you share, sign or archive it.',link('/guides/#watch','Watch the workspace tour')) +
-  band('<h2>Find and share files</h2>' + cards(['surfaces','search','tags','workspaces','requests','embedding'])) +
-  band('<h2>Create and collaborate</h2>' + cards(['docs','spreadsheets','sign','receipts','automations','ai']),'tint') +
-  band('<h2>Connect and protect your files</h2>' + cards(['sync','recovery','google-drive']) +
-    `<div class="related">${link('/storage/','Compare storage options')}${link('/downloads/','Windows and Mac apps')}</div>`)
-);
+  `<section class="shell section catalogue"><div class="heading-row"><h1>Explore features</h1>${link('/guides/#watch','Watch the tour')}</div>
+  ${tiles}<div class="feature-groups">${join(categories, ([heading, keys])=>
+    `<section><h2 class="compact">${heading}</h2>${folds(keys.map(key => [features[key][0], features[key][1]+'<br>'+link('/features/'+key+'/', 'Learn more')]))}</section>`)}</div></section>`);
 for (const [key, [name, blurb, image, details, related]] of Object.entries(features)) {
   const extra = key === 'surfaces' ? example + band(`<div class="split reverse">${shot('recipient','Client view with sample files')}${video('surfaces')}</div>`,'tint')
     : ['sync','recovery'].includes(key) ? '<div class="shell">' + link('/downloads/', 'Get the desktop app') + '</div>' : '';
+  const art = image ? shot(image)
+    : key === 'sign' ? `<div class="sign popup-art">${tileArt}</div>`
+    : key === 'recovery' ? '<div class="protect-art" aria-hidden="true"></div>' : '';
   page('features/'+key, name, blurb,
     title('<a href="/features/">Features</a>',name,blurb) +
-    band(image ? `<div class="split">${list(details)}${shot(image)}</div>` : list(details)) + extra +
+    band(art ? `<div class="split feature-body">${folds(details,true)}${art}</div>` : folds(details,true)) + extra +
     band(`<h2 class="compact">Related features</h2>${featureLinks(related)}`,'tint'));
 }
 
 page('use-cases','Use cases','See how to share project files, collect statements, maintain a press kit and connect an AI client.',
-  title('Use cases','Start with a job you need to do.','Choose a workflow to see the steps and the features behind it.') +
-  band(`<div class="cases">${join(scenarios,([audience,heading,body,keys])=>`<article><p class="eyebrow">${audience}</p><h2>${heading}</h2><p>${body}</p>${featureLinks(keys)}</article>`)}</div>`));
+  title('Use cases','What’s on your list?','Choose a task to see how it works.') +
+  band(`<div class="cases">${join(scenarios,([audience,heading,body,keys])=>`<details><summary><span><small class="eyebrow">${audience}</small>${heading}</span></summary><p>${body}</p>${featureLinks(keys)}</details>`)}</div>`));
 page('compare','Compare file sharing services','Compare six file sharing workflows with ShareSurface using each provider’s own documentation.',
-  title('Comparisons','Which sharing workflow fits?','Compare how you deliver files, collect submissions and decide who can see future updates.') +
+  title('Comparisons','Which sharing workflow fits?','Pick a service to compare how you share and collect files.') +
   band(compareLinks + '<p>Each guide covers a specific task. Sharing options can depend on the plan and administrator settings.</p>'));
 for (const [slug, [name, task, other, ours, question, url, source, related]] of Object.entries(comparisons)) {
   const heading = 'ShareSurface vs '+name;
@@ -100,4 +134,4 @@ for (const [slug, [name, task, other, ours, question, url, source, related]] of 
     band(block('Choosing between them',question,'ShareSurface is currently free and requires no credit card. If you bring your own S3 bucket, your AWS costs still apply. Check the other provider’s current plan and administrator settings for your requirements.',link('/storage/','Compare storage choices')),'tint'));
 }
 
-export { pages, page, title, band, block, grid, list, faqBlock, access, contact, video, shot, link };
+export { storageChoices, folds, pages, page, title, band, block, list, access, contact, video, shot, link };

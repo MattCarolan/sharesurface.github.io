@@ -58,3 +58,131 @@ for (const link of document.querySelectorAll('.enlarge')) {
     dialog.showModal();
   });
 }
+
+// The underlying links also work without the dialog API or JavaScript.
+for (const trigger of document.querySelectorAll('[data-modal]')) {
+  const popup = document.getElementById(trigger.dataset.modal);
+  if (!popup?.showModal) continue;
+  const video = popup.querySelector('video');
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', popup.id);
+  trigger.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    popup.showModal();
+    popup.scrollTop = 0;
+    video?.play().catch(() => { /* Native playback controls remain available. */ });
+  });
+  const stopPlayback = () => {
+    if (!video) return;
+    video.pause();
+    video.currentTime = 0;
+  };
+  popup.addEventListener('cancel', stopPlayback);
+  popup.addEventListener('click', event => {
+    const { top, left, bottom, right } = popup.getBoundingClientRect();
+    const backdrop = event.target === popup &&
+      (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom);
+    if (backdrop || event.target.closest('.dismiss, a')) {
+      stopPlayback();
+      popup.close();
+    }
+  });
+}
+
+function openLinkedDetail() {
+  const row = document.getElementById(location.hash.slice(1));
+  if (row?.matches('.folds details')) row.open = true;
+}
+openLinkedDetail();
+window.addEventListener('hashchange', openLinkedDetail);
+
+// Keep every footer link available without scripts and collapse groups on phones.
+const phone = matchMedia('(max-width: 590px)');
+for (const group of document.querySelectorAll('.footer-top nav')) {
+  const heading = group.querySelector('strong');
+  const links = [...group.querySelectorAll('a')];
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = heading.textContent;
+  details.append(summary);
+  function layoutFooter() {
+    if (phone.matches) {
+      details.append(...links);
+      group.replaceChildren(details);
+      if (links.some(link => link.id && '#' + link.id === location.hash)) details.open = true;
+    } else group.replaceChildren(heading, ...links);
+  }
+  phone.addEventListener('change', layoutFooter);
+  layoutFooter();
+}
+
+document.querySelectorAll('.faq-explorer').forEach(root => {
+  const input = root.querySelector('input[type="search"]');
+  const filters = [...root.querySelectorAll('[data-filter]')];
+  const heading = root.querySelector('.faq-summary h2');
+  const count = root.querySelector('[role="status"]');
+  const empty = root.querySelector('.faq-empty');
+  const words = text => text.toLowerCase().match(/[a-z0-9]+/g) || [];
+  const fillers = new Set(words('a an are can do does for how i in is it my of on the to what when where you'));
+  const aliases = {
+    pricing: 'price pricing fees payment charge how much',
+    invitation: 'signup login join invitation registration access apply approval',
+    signing: 'esign esignature signatures sign signature',
+    'find-files': 'smart search find discover filename full text',
+    editing: 'collaboration word excel docs editing',
+    automations: 'automate automation auto tagging',
+    files: 'storage location hosting',
+    clients: 'guest access sharing',
+    offline: 'offline',
+    'ai-access': 'AI MCP',
+    encryption: 'privacy encryption keys',
+    regions: 'privacy countries residency'
+  };
+  const rows = [...root.querySelectorAll('details')].map(row => {
+    const topic = filters.find(button => button.dataset.filter === row.dataset.topic);
+    return { row, topic, tokens: words(row.textContent + ' ' + (aliases[row.id] || '')) };
+  });
+  let selected = filters[0];
+
+  function update() {
+    const terms = words(input.value.replace(/\bhow much\b/i, 'cost')).filter(term => !fillers.has(term));
+    let matches = 0;
+    for (const { row, topic, tokens } of rows) {
+      const inTopic = selected === filters[0] || selected === topic;
+      const found = terms.every(term => tokens.some(word => word.startsWith(term)));
+      row.hidden = !inTopic || !found;
+      if (!row.hidden) matches++;
+    }
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+    heading.textContent = selected.textContent;
+    count.textContent = matches === 1 ? '1 answer' : matches + ' answers';
+    empty.hidden = matches !== 0;
+  }
+
+  filters.forEach(button => button.addEventListener('click', () => {
+    selected = button;
+    update();
+  }));
+  input.addEventListener('input', update);
+  empty.querySelector('button').addEventListener('click', () => {
+    selected = filters[0];
+    input.value = '';
+    update();
+    input.focus();
+  });
+  function openLinkedAnswer() {
+    const match = rows.find(({ row }) => row.id === location.hash.slice(1));
+    if (!match) return;
+    selected = filters[0];
+    input.value = '';
+    update();
+    match.row.open = true;
+    match.row.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  root.querySelector('.faq-search').hidden = false;
+  root.querySelector('.faq-filters').hidden = false;
+  update();
+  openLinkedAnswer();
+  window.addEventListener('hashchange', openLinkedAnswer);
+});

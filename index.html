@@ -19,8 +19,8 @@
   <meta name="twitter:description" content="Work with files on your computer, in your own Amazon S3 bucket or in ShareSurface-managed storage. Share live collections with people and control AI access.">
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=4b2f96a13e6d">
-  <script defer src="/navigation.js?v=d13e33009ea9"></script>
+  <link rel="stylesheet" href="/site.css?v=f49af51f0277">
+  <script defer src="/navigation.js?v=b11c90ba0bf9"></script>
 </head>
 
 <body>
@@ -32,14 +32,12 @@
       <img src="/images/wordmark.png" width="184" height="28" alt="ShareSurface">
     </a>
     <nav id="site-navigation" aria-label="Main navigation">
-      <a href="/#how-it-works">Product</a>
       <a href="/features/">Features</a>
       <a href="/use-cases/">Use cases</a>
       <a href="/storage/">Storage</a>
       <a href="/security/">Security</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/about/">About</a>
-      <a class="small-only" href="/help/">Help</a>
+      <a href="/help/">FAQ</a>
       <a class="small-only" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
     </nav>
     <div class="header-actions">
@@ -54,37 +52,61 @@
 
 <main id="main-content" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
-  <picture>
-    <source media="(max-width: 650px)" srcset="/images/hero-mobile.webp">
-    <img src="/images/hero.webp" alt="A person working on a laptop above a sunlit alpine valley" width="1800" height="800" fetchpriority="high">
-  </picture>
   <div class="shell hero-inner">
-    <div>
-      <h1 id="hero-title">File sharing,<br><span>on your terms.</span></h1>
-      <p class="lead">Keep files on your computer, connect your Amazon S3 bucket or use our cloud. Find, edit and share files in one workspace. You decide what each person and AI tool can access.</p>
-      <div class="actions">
-        <a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a>
-        <a class="button secondary" href="#how-it-works">See how Surfaces work</a>
-      </div>
-      <p class="access-note">We’re accepting a limited number of new users.<br><strong>Currently free. No credit card required.</strong></p>
-    </div>
-    <figure class="product-shot">
-      <a class="enlarge" href="/images/surfaces.webp" aria-label="Enlarge the ShareSurface workspace screenshot">
-        <img src="/images/surfaces.webp" alt="ShareSurface showing Acme Client, Design studio and Planning collections with different tag rules" width="2480" height="1528" fetchpriority="high">
-        <span aria-hidden="true">⤢</span>
+    <h1 id="hero-title">File sharing,<br><span>on your terms.</span></h1>
+    <p class="lead">One link for the latest files. You choose what people and AI can access.</p>
+    <div class="actions">
+      <a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a>
+      <a class="button secondary watch" href="/guides/#watch" data-modal="tour">
+        <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M9.6 7.3v9.4L17 12z"/></svg>
+        Watch 30s tour
       </a>
-      <figcaption>ShareSurface workspace with sample files</figcaption>
-    </figure>
+    </div>
+    <p class="access-note">Currently free <span>·</span> No credit card <span>·</span> By invitation</p>
   </div>
+  <picture><img src="/images/alpine-files.webp" width="2041" height="770" fetchpriority="high" alt=""></picture>
 </section>
-<section id="how-it-works" class="shell section split example" aria-labelledby="example-title">
-  <div>
-    <p class="eyebrow">Meet Surfaces</p>
-    <h2 id="example-title">One link for every approved file.</h2>
-    <p>A Surface brings files together by tag, even when they’re in different folders. Share it once. As the tags change, your client sees the latest matching files when they refresh.</p>
-    <p>Try adding <strong>Approved</strong> to the launch plan. Remove it to take the file out of the shared view. The original stays where it is.</p>
-    <a class="arrow" href="/features/surfaces/">Explore Surfaces</a>
-    <a class="arrow" href="/guides/#watch">Watch the walkthrough</a>
+<dialog id="tour" class="popup film" aria-label="30 second workspace tour"><button type="button" class="dismiss" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="m5 5 14 14M19 5 5 19"/></svg></button><figure class="movie">
+    <video aria-label="From a search to a client handover" width="1360" height="1020" controls playsinline preload="none" poster="/media/walkthrough-poster.webp" src="/media/walkthrough.mp4">
+      <track default kind="captions" src="/media/walkthrough.vtt" srclang="en" label="English">
+      <a href="/media/walkthrough.mp4">Watch From a search to a client handover</a>
+    </video>
+    <figcaption>From a search to a client handover · 30 seconds · Sample files</figcaption>
+    <details><summary>Read transcript</summary><p>Search the contents of your files for “summer”. Select Project brief.txt to see the matching text. In Surfaces, open Acme Client. Four files match the Acme and Approved tags. Choose Share, enter the recipient’s email address and choose a link. Check the permissions and expiry. After email verification the client can return to the same link for the current files.</p></details>
+  </figure></dialog><section class="band highlights" id="people-and-ai"><div class="shell section"><div class="heading-row"><h2>Explore ShareSurface</h2><a class="arrow" href="/features/">All 15 features</a></div><div class="tiles"><a class="feature-tile surfaces" href="/features/surfaces/" data-modal="detail-surfaces"><span class="tile-art" aria-hidden="true"></span><span>Live sharing</span><span class="plus" aria-hidden="true"></span></a>
+<a class="feature-tile ai" href="/features/ai/" data-modal="detail-ai"><span class="tile-art" aria-hidden="true"></span><span>AI access</span><span class="plus" aria-hidden="true"></span></a>
+<a class="feature-tile search" href="/features/search/" data-modal="detail-search"><span class="tile-art" aria-hidden="true"></span><span>Smart search</span><span class="plus" aria-hidden="true"></span></a>
+<a class="feature-tile sign" id="docs" href="/features/sign/" data-modal="detail-sign"><span class="tile-art" aria-hidden="true"></span><span>E-signatures</span><span class="plus" aria-hidden="true"></span></a></div>
+  <dialog class="popup feature-info surfaces" id="detail-surfaces" aria-labelledby="title-surfaces">
+    <button type="button" class="dismiss" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="popup-art"><span class="tile-art" aria-hidden="true"></span></div>
+    <div class="popup-copy"><p class="eyebrow">Live sharing</p><h2 id="title-surfaces">Share the link once.</h2><p>Share a Surface that matches cloud files tagged Approved. Give the next file that tag and your client sees it when they refresh the same link.</p>
+    <div class="related"><a class="arrow" href="/features/surfaces/">Explore Surfaces</a><a class="arrow" href="/#how-it-works">Try it with sample files</a></div></div>
+  </dialog>
+<dialog class="popup feature-info ai" id="detail-ai" aria-labelledby="title-ai">
+    <button type="button" class="dismiss" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="popup-art"><span class="tile-art" aria-hidden="true"></span></div>
+    <div class="popup-copy"><p class="eyebrow">AI access</p><h2 id="title-ai">Choose what AI can read.</h2><p>Connect a compatible AI assistant through MCP. Give it read-only access to selected text, check the list and revoke access when you like.</p>
+    <div class="related"><a class="arrow" href="/features/ai/">Explore AI connections</a><a class="arrow" href="/help/#ai-access">AI access FAQ</a></div></div>
+  </dialog>
+<dialog class="popup feature-info search" id="detail-search" aria-labelledby="title-search">
+    <button type="button" class="dismiss" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="popup-art"><span class="tile-art" aria-hidden="true"></span></div>
+    <div class="popup-copy"><p class="eyebrow">Smart search</p><h2 id="title-search">Forgot the filename?</h2><p>Search for “summer” to find a brief that mentions your summer launch. Discover looks inside supported files and recognises related words like “invoice” and “bill”.</p>
+    <div class="related"><a class="arrow" href="/features/search/">Explore Discover</a><a class="arrow" href="/guides/#watch">Watch a search</a></div></div>
+  </dialog>
+<dialog class="popup feature-info sign" id="detail-sign" aria-labelledby="title-sign">
+    <button type="button" class="dismiss" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div class="popup-art"><span class="tile-art" aria-hidden="true"></span></div>
+    <div class="popup-copy"><p class="eyebrow">E-signatures</p><h2 id="title-sign">From PDF to signed copy.</h2><p>Place signature fields, invite signers and set a deadline. Keep the completed PDF with its certificate and verification evidence.</p>
+    <div class="related"><a class="arrow" href="/features/sign/">Explore ShareSurface Sign</a><a class="arrow" href="/help/#signing">Signing FAQ</a></div></div>
+  </dialog></div></section><section id="how-it-works" class="try-product" aria-labelledby="example-title">
+  <div class="shell section split example">
+  <div class="try-copy">
+    <p class="eyebrow">Try a live Surface</p>
+    <h2 id="example-title">New files. <br>Same link.</h2>
+    <p>Tick <strong>Approved</strong> on the launch plan. See how a single tag changes what your client gets on refresh.</p>
+    <a class="enlarge" href="/images/surfaces.webp" aria-label="Enlarge screenshot of the Surfaces workspace">
+      <img loading="lazy" src="/images/surfaces.webp" alt="ShareSurface workspace with three live collections and their tags" width="2480" height="1528">
+      View workspace
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg>
+    </a>
   </div>
   <div class="example-panel">
     <div class="panel-head"><strong>Acme Client</strong><span>Sample cloud files</span></div>
@@ -104,27 +126,17 @@
     </form>
     <noscript><p>Enable JavaScript to try the tags. Adding Approved to the launch plan puts it alongside the project brief.</p></noscript>
   </div>
+  </div>
 </section>
-<section class="band tint" id="deployment"><div class="shell section"><div class="intro"><p class="eyebrow">Storage options</p><h2>Choose where your files live.</h2><p>Use one location or connect several. You can open the originals without moving your files.</p><a class="arrow" href="/storage/">Compare storage options</a></div><div class="grid"><article><h3>ShareSurface-managed storage</h3><p>Choose a country and region. ShareSurface runs the storage for you. Get started in your browser without an AWS account.</p></article>
-<article><h3>Your computer</h3><p>Connect a folder on a Windows PC or Mac. Keep the originals on your device and leave it online for live access.</p></article>
-<article><h3>Your Amazon S3 bucket</h3><p>Use a bucket you own or create one in your AWS account. Choose a region, limit access to a folder and decide whether to allow changes.</p></article></div></div></section><section class="band "><div class="shell section"><div class="split reverse"><figure class="product-shot"><a class="enlarge" href="/images/discover.webp" aria-label="Enlarge screenshot of Discover showing a content match for summer in a project brief">
-  <img loading="lazy" decoding="async" src="/images/discover.webp" alt="Discover showing a content match for summer in a project brief" width="2480" height="2048"><span aria-hidden="true">⤢</span></a>
-  <figcaption>ShareSurface workspace with sample files</figcaption></figure><div class="intro"><p class="eyebrow">Discover</p><h2>Find the brief, even if you forgot its name.</h2><p>Search for a phrase from the project. See where it appears in a document, open the file and add a tag to bring it into the right Surface.</p><a class="arrow" href="/features/search/">Discover</a></div></div></div></section><section class="band tint" id="docs"><div class="shell section"><div class="intro"><p class="eyebrow">Inside the workspace</p><h2>From the first draft to the signed PDF.</h2><p>Write a proposal, work on the budget with a colleague and send the finished document for signature.</p><a class="arrow" href="/features/">View all features</a></div><div class="grid"><article><h3>Docs</h3><p>Write and edit Word documents and text files in your browser.</p><a class="arrow" href="/features/docs/">Explore Docs</a></article>
-<article><h3>Spreadsheets</h3><p>Build and update workbooks alongside the files behind the numbers.</p><a class="arrow" href="/features/spreadsheets/">Explore Spreadsheets</a></article>
-<article><h3>ShareSurface Sign</h3><p>Prepare PDFs, collect signatures and verify completed documents.</p><a class="arrow" href="/features/sign/">Explore ShareSurface Sign</a></article>
-<article><h3>Automations</h3><p>Tag incoming files and schedule recurring work.</p><a class="arrow" href="/features/automations/">Explore Automations</a></article>
-<article><h3>Backup and recovery</h3><p>Back up selected files and recover earlier versions when plans change.</p><a class="arrow" href="/features/recovery/">Explore Backup and recovery</a></article>
-<article><h3>File requests</h3><p>Collect files through an upload-only invitation.</p><a class="arrow" href="/features/requests/">Explore File requests</a></article></div></div></section><section class="band " id="people-and-ai"><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">People and AI</p><h2>See exactly what your AI assistant can read.</h2><p>Your client can download the approved artwork. Your research assistant can read the brief. Give each AI client read-only access to selected text, inspect the list and revoke access when the work is done.</p><a class="arrow" href="/features/ai/">AI connections</a><a class="arrow" href="/features/workspaces/">Client workspaces</a></div><figure class="product-shot"><a class="enlarge" href="/images/ai.webp" aria-label="Enlarge screenshot of An approved research assistant with read-only access to Project brief.txt">
-  <img loading="lazy" decoding="async" src="/images/ai.webp" alt="An approved research assistant with read-only access to Project brief.txt" width="2480" height="1874"><span aria-hidden="true">⤢</span></a>
-  <figcaption>ShareSurface workspace with sample files</figcaption></figure></div></div></section><section class="band navy" id="our-story"><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">Security and privacy</p><h2>Choose who gets access.</h2><p>Set sharing permissions and expiry dates, verify invited recipients by email and use approved desktop devices for encrypted workspace files.</p><a class="arrow" href="/security/">Explore security</a></div><div class="intro"><p class="eyebrow">Our story</p><h2>Built on experience since 2013.</h2><p>Untitled Software builds ShareSurface in Vancouver, Canada. We rebuilt it around what files contain, where they live and who needs them.</p><a class="arrow" href="/about/">Read our story</a></div></div></div></section><section class="band "><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">Comparisons</p><h2>How does ShareSurface fit your work?</h2><p>Compare common tasks, from collecting submissions to sharing a changing set of files.</p><a class="arrow" href="/use-cases/">Browse use cases</a></div><div class="directory"><a class="arrow" href="/compare/dropbox/">ShareSurface vs Dropbox</a>
-<a class="arrow" href="/compare/google-drive/">ShareSurface vs Google Drive</a>
-<a class="arrow" href="/compare/onedrive/">ShareSurface vs OneDrive</a>
-<a class="arrow" href="/compare/nextcloud/">ShareSurface vs Nextcloud</a>
-<a class="arrow" href="/compare/box/">ShareSurface vs Box</a>
-<a class="arrow" href="/compare/wetransfer/">ShareSurface vs WeTransfer</a></div></div></div></section><section class="band tint" id="get-started"><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">Pricing</p><h2>Currently free to use.</h2><p>No credit card required. If you connect your own S3 bucket, AWS charges for your account still apply.</p><a class="arrow" href="/pricing/">Pricing and access</a></div><div><h2 class="compact">Common questions</h2><div class="questions"><details><summary>Do I need an AWS account?</summary><p>Only if you choose your own Amazon S3 bucket. You can start with ShareSurface-managed storage or connect a folder on your computer without an AWS account.</p></details>
+<section class="band storage-band" id="deployment"><div class="shell section"><div class="heading-row"><h2>Choose where files live.</h2><a class="arrow" href="/storage/">Compare storage</a></div><div class="locations"><details><summary><span class="location-art" aria-hidden="true"></span>Managed cloud<span class="plus" aria-hidden="true"></span></summary>
+  <p>Choose a country and region. ShareSurface runs the storage for you. Get started in your browser without an AWS account.</p></details>
+<details><summary><span class="location-art" aria-hidden="true"></span>Your computer<span class="plus" aria-hidden="true"></span></summary>
+  <p>Connect a folder on a Windows PC or Mac. Keep the originals on your device and leave it online for live access.</p></details>
+<details><summary><span class="location-art" aria-hidden="true"></span>Amazon S3<span class="plus" aria-hidden="true"></span></summary>
+  <p>Use a bucket you own or create one in your AWS account. Choose a region, limit access to a folder and decide whether to allow changes. AWS charges apply to your account.</p></details></div></div></section><section class="band tint" id="get-started"><div class="shell section"><div class="split answers"><div><h2>Quick answers</h2><a class="arrow" href="/help/">Search all FAQs</a></div><div class="questions"><details><summary>What does ShareSurface cost?</summary><p>ShareSurface is currently free. No credit card is required. If you choose your own S3 bucket, AWS bills your account for its services. Other providers you use may have their own fees.</p></details>
 <details><summary>How do I get access?</summary><p>We’re accepting a limited number of new users. <a href="https://app.sharesurface.com/apply.html">Request access</a> with your email. If accepted, you’ll receive sign-in instructions. Your temporary password expires after seven days.</p></details>
 <details><summary>Does a client need a ShareSurface account?</summary><p>A client invited by email to a live Surface can verify their email with a code and see matching cloud files without creating an account. Joining a workspace as a member requires an account.</p></details>
-<details><summary>What if my computer is off?</summary><p>Cloud files remain available. Live access to a folder on your computer requires it to be online. As the host, you can save selected files in a browser ahead of time. That browser still needs internet access and sign-in to check permissions.</p></details></div><a class="arrow" href="/help/">Visit the help centre</a></div></div></div></section><section class="cta"><div class="shell"><div><h2>Request access to ShareSurface</h2><p>We’re accepting new accounts selectively. ShareSurface is currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
+<details><summary>Can an AI tool read all my files?</summary><p>You choose what each AI client can read. It can access eligible text in the Surfaces or hosted folder you connect, including future matches. In AI connections, choose View accessible files to check the list. You can revoke access there.</p></details></div></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>We’re inviting new users selectively. Currently free, with no credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="shell">
@@ -150,11 +162,11 @@
         <a href="/compare/">Comparisons</a>
         <a href="/security/">Security</a>
         <a href="/pricing/">Pricing</a>
-        <a href="/about/">Our story</a>
+        <a id="our-story" href="/about/">Our story</a>
       </nav>
       <nav aria-label="Resources">
         <strong>Resources</strong>
-        <a href="/help/">Help centre</a>
+        <a href="/help/">FAQ and help</a>
         <a href="/guides/">How-to guides</a>
         <a href="/updates/">What’s new</a>
         <a href="https://app.sharesurface.com/status.html">Service status</a>

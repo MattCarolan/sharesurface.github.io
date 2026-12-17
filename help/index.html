@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Help centre | ShareSurface</title>
+  <title>FAQ and help centre | ShareSurface</title>
   <meta name="description" content="Find answers about sign-in, invitations, storage and file access. Contact ShareSurface support.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://sharesurface.com/help/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ShareSurface">
-  <meta property="og:title" content="Help centre | ShareSurface">
+  <meta property="og:title" content="FAQ and help centre | ShareSurface">
   <meta property="og:description" content="Find answers about sign-in, invitations, storage and file access. Contact ShareSurface support.">
   <meta property="og:url" content="https://sharesurface.com/help/">
   <meta property="og:image" content="https://sharesurface.com/images/social.jpg">
   <meta property="og:image:alt" content="A laptop user above a sunlit alpine valley">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Help centre | ShareSurface">
+  <meta name="twitter:title" content="FAQ and help centre | ShareSurface">
   <meta name="twitter:description" content="Find answers about sign-in, invitations, storage and file access. Contact ShareSurface support.">
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=4b2f96a13e6d">
-  <script defer src="/navigation.js?v=d13e33009ea9"></script>
+  <link rel="stylesheet" href="/site.css?v=f49af51f0277">
+  <script defer src="/navigation.js?v=b11c90ba0bf9"></script>
 </head>
 
 <body>
@@ -32,14 +32,12 @@
       <img src="/images/wordmark.png" width="184" height="28" alt="ShareSurface">
     </a>
     <nav id="site-navigation" aria-label="Main navigation">
-      <a href="/#how-it-works">Product</a>
       <a href="/features/">Features</a>
       <a href="/use-cases/">Use cases</a>
       <a href="/storage/">Storage</a>
       <a href="/security/">Security</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/about/">About</a>
-      <a class="small-only" href="/help/" aria-current="page">Help</a>
+      <a href="/help/" aria-current="page">FAQ</a>
       <a class="small-only" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
     </nav>
     <div class="header-actions">
@@ -53,14 +51,133 @@
 </header>
 
 <main id="main-content" tabindex="-1">
-<div class="page-title"><div class="shell"><p class="eyebrow">Help centre</p><h1>How can we help?</h1><p class="lead">For step-by-step instructions, start with the setup guides. For help with a specific account, contact support.</p><a class="arrow" href="/guides/">Read the guides</a><a class="arrow" href="/contact/">Contact support</a></div></div><section class="band "><div class="shell section"><h2>Frequently asked questions</h2><div class="questions"><details><summary>Do I need an AWS account?</summary><p>Only if you choose your own Amazon S3 bucket. You can start with ShareSurface-managed storage or connect a folder on your computer without an AWS account.</p></details>
-<details><summary>What does ShareSurface cost?</summary><p>ShareSurface is currently free. No credit card is required. If you choose your own S3 bucket, AWS bills your account for its services. Other providers you use may have their own fees.</p></details>
-<details><summary>How do I get access?</summary><p>We’re accepting a limited number of new users. <a href="https://app.sharesurface.com/apply.html">Request access</a> with your email. If accepted, you’ll receive sign-in instructions. Your temporary password expires after seven days.</p></details>
-<details><summary>Does a client need a ShareSurface account?</summary><p>A client invited by email to a live Surface can verify their email with a code and see matching cloud files without creating an account. Joining a workspace as a member requires an account.</p></details>
-<details><summary>What happens when I remove a tag?</summary><p>If a file no longer matches the Surface’s rules, it drops out of that view on refresh. The original file, other permissions and previously downloaded copies are unaffected.</p></details>
-<details><summary>What if my computer is off?</summary><p>Cloud files remain available. Live access to a folder on your computer requires it to be online. As the host, you can save selected files in a browser ahead of time. That browser still needs internet access and sign-in to check permissions.</p></details>
-<details><summary>Can an AI tool read all my files?</summary><p>You approve each client for a selected scope. It can read eligible text in the Surfaces or hosted folder you connect, including future matches. Review View accessible files and revoke access in AI connections.</p></details>
-<details><summary>Can I use more than one storage location?</summary><p>Yes. Set a default in Settings, then switch between connected locations. Linking locations lets you open the originals without moving files. Sync and backup are separate actions.</p></details></div></div></section>
+<div class="faq-explorer">
+    <header class="faq-intro">
+      <img src="/images/hero.webp" width="1800" height="800" alt="">
+      <div class="shell">
+        <p class="eyebrow">Frequently asked questions</p>
+        <h1>How can we help?</h1>
+        <label class="faq-search" hidden>
+          <span class="sr-only">Search questions and answers</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" autocomplete="off" placeholder="Search pricing, sharing, AI…" aria-controls="faq-list">
+        </label>
+      </div>
+    </header>
+    <div class="shell faq-body">
+      <div class="faq-filters" role="group" aria-label="Filter by topic" hidden><button type="button" data-filter="all" aria-pressed="true" aria-controls="faq-list">All questions</button>
+<button type="button" data-filter="access" aria-pressed="false" aria-controls="faq-list">Pricing &amp; access</button>
+<button type="button" data-filter="storage" aria-pressed="false" aria-controls="faq-list">Storage</button>
+<button type="button" data-filter="sharing" aria-pressed="false" aria-controls="faq-list">Sharing</button>
+<button type="button" data-filter="files" aria-pressed="false" aria-controls="faq-list">File tools</button>
+<button type="button" data-filter="ai" aria-pressed="false" aria-controls="faq-list">AI &amp; privacy</button></div>
+      <div class="faq-results">
+        <div class="faq-summary">
+          <h2>All questions</h2>
+          <span role="status" aria-atomic="true"></span>
+        </div>
+        <div id="faq-list"><details id="pricing" data-topic="access">
+      <summary>What does ShareSurface cost?</summary>
+      <p>ShareSurface is currently free. No credit card is required. If you choose your own S3 bucket, AWS bills your account for its services. Other providers you use may have their own fees.</p>
+      <a href="/pricing/">Pricing details <span aria-hidden="true">→</span></a>
+    </details>
+<details id="files" data-topic="storage">
+      <summary>Where can I keep my files?</summary>
+      <p>Use ShareSurface-managed storage, connect a folder on a Windows PC or Mac, or bring your own Amazon S3 bucket. All three options are available to new accounts.</p>
+      <a href="/storage/">Compare storage options <span aria-hidden="true">→</span></a>
+    </details>
+<details id="clients" data-topic="sharing">
+      <summary>Does a client need a ShareSurface account?</summary>
+      <p>A client invited by email to a live Surface can verify their email with a code and see matching cloud files without creating an account. Joining a workspace as a member requires an account.</p>
+      <a href="/features/surfaces/">Explore Surfaces <span aria-hidden="true">→</span></a>
+    </details>
+<details id="ai-access" data-topic="ai">
+      <summary>Can an AI tool read all my files?</summary>
+      <p>You choose what each AI client can read. It can access eligible text in the Surfaces or hosted folder you connect, including future matches. In AI connections, choose View accessible files to check the list. You can revoke access there.</p>
+      <a href="/features/ai/">Manage AI connections <span aria-hidden="true">→</span></a>
+    </details>
+<details id="invitation" data-topic="access">
+      <summary>How do I get access?</summary>
+      <p>We’re accepting a limited number of new users. <a href="https://app.sharesurface.com/apply.html">Request access</a> with your email. If accepted, you’ll receive sign-in instructions. Your temporary password expires after seven days.</p>
+      <a href="/contact/">Get help with access <span aria-hidden="true">→</span></a>
+    </details>
+<details id="find-files" data-topic="files">
+      <summary>Can I search inside documents?</summary>
+      <p>Yes. Enter a phrase in Discover to see matches inside supported files. Some file types and sizes only support searches by name or metadata.</p>
+      <a href="/features/search/">See smart search <span aria-hidden="true">→</span></a>
+    </details>
+<details id="signing" data-topic="files">
+      <summary>How do e-signatures work?</summary>
+      <p>Open a supported PDF in Sign. Assign fields, choose the signing order and invite recipients. Each signer uses an assigned account or an email code. The completed document comes with a completion certificate.</p>
+      <a href="/features/sign/">Explore ShareSurface Sign <span aria-hidden="true">→</span></a>
+    </details>
+<details id="editing" data-topic="files">
+      <summary>Can we edit the same document?</summary>
+      <p>Yes. You can collaborate on eligible documents and spreadsheets in the browser. Editing the original depends on file type, permissions and storage support. Use Save a copy when you can’t update the original.</p>
+      <a href="/features/docs/">Explore Docs <span aria-hidden="true">→</span></a>
+    </details>
+<details id="automations" data-topic="files">
+      <summary>Can I tag files automatically?</summary>
+      <p>Yes. Use an upload rule to label incoming files or schedule a search that adds a tag to matching files. Check which live shares use that tag before you switch on the rule.</p>
+      <a href="/features/automations/">Explore automations <span aria-hidden="true">→</span></a>
+    </details>
+<details id="surfaces" data-topic="sharing">
+      <summary>How does a Surface work?</summary>
+      <p>A Surface collects files by tag. For example, tag a file with both Acme and Approved to add it to a collection that requires both. A client with a live invitation sees matching cloud files when they refresh the same link.</p>
+      <a href="/#how-it-works">Try changing a tag <span aria-hidden="true">→</span></a>
+    </details>
+<details id="aws" data-topic="storage">
+      <summary>Do I need an AWS account?</summary>
+      <p>Only if you choose your own Amazon S3 bucket. You can start with ShareSurface-managed storage or connect a folder on your computer without an AWS account.</p>
+      <a href="/guides/">Set up storage <span aria-hidden="true">→</span></a>
+    </details>
+<details id="regions" data-topic="storage">
+      <summary>Can I choose a storage region?</summary>
+      <p>Yes. Choose a managed file region in Canada, the United States, Australia, Germany, Japan or India. Account records and some processing can take place outside your chosen file region.</p>
+      <a href="/privacy/">How we handle data <span aria-hidden="true">→</span></a>
+    </details>
+<details id="file-requests" data-topic="sharing">
+      <summary>Can clients upload files without seeing other submissions?</summary>
+      <p>Yes. Give the contributor Upload permission only. Leave View and Download off so they can add files without browsing the collection.</p>
+      <a href="/features/requests/">Set up a file request <span aria-hidden="true">→</span></a>
+    </details>
+<details id="tags" data-topic="sharing">
+      <summary>What happens when I remove a tag?</summary>
+      <p>If a file no longer matches the Surface’s rules, it drops out of that view on refresh. The original file, other permissions and previously downloaded copies are unaffected.</p>
+      <a href="/features/tags/">Explore tags <span aria-hidden="true">→</span></a>
+    </details>
+<details id="offline" data-topic="storage">
+      <summary>What if my computer is off?</summary>
+      <p>Cloud files remain available. Live access to a folder on your computer requires it to be online. As the host, you can save selected files in a browser ahead of time. That browser still needs internet access and sign-in to check permissions.</p>
+      <a href="/downloads/">Get the desktop app <span aria-hidden="true">→</span></a>
+    </details>
+<details id="multiple-locations" data-topic="storage">
+      <summary>Can I use more than one storage location?</summary>
+      <p>Yes. Set a default in Settings, then switch between connected locations. Linking locations lets you open the originals without moving files. Sync and backup are separate actions.</p>
+      <a href="/features/sync/">How sync works <span aria-hidden="true">→</span></a>
+    </details>
+<details id="revoke" data-topic="ai">
+      <summary>How do I disconnect an AI tool?</summary>
+      <p>Open AI connections in Settings. Revoke one approved client or remove the connection to stop future access for all its clients. The AI provider may retain material it has already received.</p>
+      <a href="/security/">Review access controls <span aria-hidden="true">→</span></a>
+    </details>
+<details id="encryption" data-topic="ai">
+      <summary>Can I encrypt workspace files?</summary>
+      <p>Yes. The workspace owner can set up encrypted files in the Windows or Mac app and approve devices. Keep the recovery key separate from your files. A password reset cannot restore the key.</p>
+      <a href="/security/">Explore security <span aria-hidden="true">→</span></a>
+    </details></div>
+        <div class="faq-empty" hidden>
+          <p>Try a different word or search all topics.</p>
+          <button class="button secondary" type="button">Clear filters</button>
+        </div>
+      </div>
+      <aside class="faq-support">
+        <h2>Still looking?</h2>
+        <a href="/guides/">Browse the guides <span aria-hidden="true">→</span></a>
+        <a href="mailto:support@sharesurface.com">support@sharesurface.com</a>
+      </aside>
+    </div>
+  </div>
 </main>
 <footer class="site-footer">
   <div class="shell">
@@ -86,11 +203,11 @@
         <a href="/compare/">Comparisons</a>
         <a href="/security/">Security</a>
         <a href="/pricing/">Pricing</a>
-        <a href="/about/">Our story</a>
+        <a id="our-story" href="/about/">Our story</a>
       </nav>
       <nav aria-label="Resources">
         <strong>Resources</strong>
-        <a href="/help/">Help centre</a>
+        <a href="/help/">FAQ and help</a>
         <a href="/guides/">How-to guides</a>
         <a href="/updates/">What’s new</a>
         <a href="https://app.sharesurface.com/status.html">Service status</a>

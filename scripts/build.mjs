@@ -7,12 +7,14 @@ const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
 const domain = 'https://sharesurface.com';
 const read = async path => (await readFile(new URL(path, root), 'utf8')).replaceAll('\r\n', '\n');
-const [head, header, footer, css, script] = await Promise.all([
-  'src/head.html','src/header.html','src/footer.html','src/base.css','public/navigation.js'
+const [head, header, footer, base, visual, faqStyles, navigation, faqScript] = await Promise.all([
+  'src/head.html','src/header.html','src/footer.html','src/base.css','src/visual.css','src/faq.css','public/navigation.js','src/faq.js'
 ].map(read));
+const css = [base, visual, faqStyles].join('\n');
+const script = [navigation, faqScript].join('\n');
 const rev = value => createHash('sha256').update(value).digest('hex').slice(0,12);
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const output = new Map([['site.css', css]]);
+const output = new Map([['site.css', css],['navigation.js', script]]);
 const routes = new Map();
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -58,7 +60,7 @@ ${footer}
 }
 
 // Validate only this build's routes and source assets, never stale dist files.
-const assets = new Set(['images/social.jpg']);
+const assets = new Set(['images/social.jpg', ...Array.from(css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g), m => m[1])]);
 for (const [path, html] of routes) {
   if (/\{\{|\u2014|&(?:mdash|#8212|#x2014);|\b(?:beta|demo|preview)\b/i.test(html)) throw Error('Review public copy on ' + path);
   if ((html.match(/<h1\b/g) || []).length !== 1) throw Error('Check page title on ' + path);

@@ -19,8 +19,8 @@
   <meta name="twitter:description" content="Compare managed cloud, Windows and Mac folders and your own Amazon S3 bucket. See available managed storage regions.">
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=4b2f96a13e6d">
-  <script defer src="/navigation.js?v=d13e33009ea9"></script>
+  <link rel="stylesheet" href="/site.css?v=f49af51f0277">
+  <script defer src="/navigation.js?v=b11c90ba0bf9"></script>
 </head>
 
 <body>
@@ -32,14 +32,12 @@
       <img src="/images/wordmark.png" width="184" height="28" alt="ShareSurface">
     </a>
     <nav id="site-navigation" aria-label="Main navigation">
-      <a href="/#how-it-works">Product</a>
       <a href="/features/">Features</a>
       <a href="/use-cases/">Use cases</a>
       <a href="/storage/" aria-current="page">Storage</a>
       <a href="/security/">Security</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/about/">About</a>
-      <a class="small-only" href="/help/">Help</a>
+      <a href="/help/">FAQ</a>
       <a class="small-only" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
     </nav>
     <div class="header-actions">
@@ -53,14 +51,18 @@
 </header>
 
 <main id="main-content" tabindex="-1">
-<div class="page-title"><div class="shell"><p class="eyebrow">Storage</p><h1>Your computer, your cloud or ours.</h1><p class="lead">All three storage options are available to new accounts. Connect multiple locations and set a default for each workspace.</p></div></div><section class="band "><div class="shell section"><div class="grid"><article><h3>ShareSurface-managed storage</h3><p>Choose a country and region. ShareSurface runs the storage for you. Get started in your browser without an AWS account.</p></article>
-<article><h3>Your computer</h3><p>Connect a folder on a Windows PC or Mac. Keep the originals on your device and leave it online for live access.</p></article>
-<article><h3>Your Amazon S3 bucket</h3><p>Use a bucket you own or create one in your AWS account. Choose a region, limit access to a folder and decide whether to allow changes.</p></article></div><div class="table-wrap" role="region" aria-label="Storage comparison" tabindex="0">
-    <table><caption>Compare storage options</caption><thead><tr><th scope="col">Question</th><th scope="col">Managed storage</th><th scope="col">Your computer</th><th scope="col">Your Amazon S3</th></tr></thead>
+<div class="page-title"><div class="shell"><p class="eyebrow">Storage</p><h1>Your computer, your cloud or ours.</h1><p class="lead">Start with any of the three. Combine them in one workspace.</p></div></div><section class="band "><div class="shell section"><div class="locations"><details><summary><span class="location-art" aria-hidden="true"></span>Managed cloud<span class="plus" aria-hidden="true"></span></summary>
+  <p>Choose a country and region. ShareSurface runs the storage for you. Get started in your browser without an AWS account.</p></details>
+<details><summary><span class="location-art" aria-hidden="true"></span>Your computer<span class="plus" aria-hidden="true"></span></summary>
+  <p>Connect a folder on a Windows PC or Mac. Keep the originals on your device and leave it online for live access.</p></details>
+<details><summary><span class="location-art" aria-hidden="true"></span>Amazon S3<span class="plus" aria-hidden="true"></span></summary>
+  <p>Use a bucket you own or create one in your AWS account. Choose a region, limit access to a folder and decide whether to allow changes. AWS charges apply to your account.</p></details></div><div class="folds"><details id="compare-storage"><summary>Compare storage options side by side</summary>
+    <div class="table-wrap" role="region" aria-label="Storage comparison" tabindex="0">
+    <table><caption class="sr-only">Compare storage options</caption><thead><tr><th scope="col">Question</th><th scope="col">Managed storage</th><th scope="col">Your computer</th><th scope="col">Your Amazon S3</th></tr></thead>
     <tbody><tr><th scope="row">Who manages it?</th><td>ShareSurface</td><td>You</td><td>You, in your AWS account</td></tr><tr><th scope="row">What do I need?</th><td>A browser and a selected region</td><td>A Windows PC or Mac with the desktop app</td><td>An AWS account and permission to set up access</td></tr><tr><th scope="row">Does my computer need to stay on?</th><td>No</td><td>Yes, for live requests</td><td>No</td></tr><tr><th scope="row">How do I recover files?</th><td>Managed file history and Trash</td><td>Host version history and desktop Trash where available</td><td>Bucket versioning and recovery permissions</td></tr><tr><th scope="row">How does external sharing work?</th><td>Live invitations can follow matching cloud files</td><td>Hosted files require separate approval and a connected host</td><td>Live invitations can follow matching cloud files</td></tr><tr><th scope="row">What do I pay?</th><td>Currently free</td><td>ShareSurface is currently free. You supply the computer.</td><td>ShareSurface is currently free. AWS bills your account.</td></tr></tbody></table></div>
-    <p>Browser uploads in Files support up to 10 MiB per file. Imports, backup, sync and editing have separate limits. Live editing depends on the file’s origin, permissions and storage support.</p></div></section><section class="band tint"><div class="shell section"><div class="intro"><p class="eyebrow">Managed storage</p><h2>Seven regions in six countries.</h2><p>Choose where your managed files are stored. Account information and processing for other services can take place outside that location.</p><a class="arrow" href="/privacy/">How we handle data</a></div><ul class="regions"><li><img src="/images/deployment/flag-ca.svg" alt="" width="34" height="23"><div><strong>Canada</strong><br>Central Canada</div></li><li><img src="/images/deployment/flag-us.svg" alt="" width="34" height="23"><div><strong>United States</strong><br>N. Virginia and Oregon</div></li><li><img src="/images/deployment/flag-au.svg" alt="" width="34" height="23"><div><strong>Australia</strong><br>Sydney</div></li><li><img src="/images/deployment/flag-de.svg" alt="" width="34" height="23"><div><strong>Germany</strong><br>Frankfurt</div></li><li><img src="/images/deployment/flag-jp.svg" alt="" width="34" height="23"><div><strong>Japan</strong><br>Tokyo</div></li><li><img src="/images/deployment/flag-in.svg" alt="" width="34" height="23"><div><strong>India</strong><br>Mumbai</div></li></ul></div></section><section class="band "><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">Existing storage</p><h2>Open originals without moving them.</h2><p>Link a location from Files to open the original bucket or computer folder. You can also connect a private S3-compatible server through the desktop app. Set up sync separately if you want a second copy.</p><a class="arrow" href="/guides/">Set up storage</a><a class="arrow" href="/downloads/">Get the desktop app</a></div><figure class="product-shot"><a class="enlarge" href="/images/files.webp" aria-label="Enlarge screenshot of Files with a design brief and campaign budget in the Client files location">
+    <p>Browser uploads in Files support up to 10 MiB per file. Imports, backup, sync and editing have separate limits. Live editing depends on the file’s origin, permissions and storage support.</p></details></div></div></section><section class="band tint"><div class="shell section"><div class="intro"><p class="eyebrow">Managed storage</p><h2>Seven regions. Six countries.</h2><p>Choose a region for your files. Account data and other processing may use different locations.</p><a class="arrow" href="/privacy/">How we handle data</a></div><ul class="regions"><li><img src="/images/deployment/flag-ca.svg" alt="" width="34" height="23"><div><strong>Canada</strong><br>Central Canada</div></li><li><img src="/images/deployment/flag-us.svg" alt="" width="34" height="23"><div><strong>United States</strong><br>N. Virginia and Oregon</div></li><li><img src="/images/deployment/flag-au.svg" alt="" width="34" height="23"><div><strong>Australia</strong><br>Sydney</div></li><li><img src="/images/deployment/flag-de.svg" alt="" width="34" height="23"><div><strong>Germany</strong><br>Frankfurt</div></li><li><img src="/images/deployment/flag-jp.svg" alt="" width="34" height="23"><div><strong>Japan</strong><br>Tokyo</div></li><li><img src="/images/deployment/flag-in.svg" alt="" width="34" height="23"><div><strong>India</strong><br>Mumbai</div></li></ul></div></section><section class="band "><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">Linked locations</p><h2>Keep originals in place.</h2><p>Link a bucket or computer folder in Files. For a private S3-compatible server, use the desktop app.</p><a class="arrow" href="/guides/">Set up storage</a><a class="arrow" href="/downloads/">Get the desktop app</a></div><figure class="product-shot"><a class="enlarge" href="/images/files.webp" aria-label="Enlarge screenshot of Files with a design brief and campaign budget in the Client files location">
   <img loading="lazy" decoding="async" src="/images/files.webp" alt="Files with a design brief and campaign budget in the Client files location" width="2480" height="1800"><span aria-hidden="true">⤢</span></a>
-  <figcaption>ShareSurface workspace with sample files</figcaption></figure></div></div></section><section class="cta"><div class="shell"><div><h2>Request access to ShareSurface</h2><p>We’re accepting new accounts selectively. ShareSurface is currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
+  <figcaption>ShareSurface workspace with sample files</figcaption></figure></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>We’re inviting new users selectively. Currently free, with no credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="shell">
@@ -86,11 +88,11 @@
         <a href="/compare/">Comparisons</a>
         <a href="/security/">Security</a>
         <a href="/pricing/">Pricing</a>
-        <a href="/about/">Our story</a>
+        <a id="our-story" href="/about/">Our story</a>
       </nav>
       <nav aria-label="Resources">
         <strong>Resources</strong>
-        <a href="/help/">Help centre</a>
+        <a href="/help/">FAQ and help</a>
         <a href="/guides/">How-to guides</a>
         <a href="/updates/">What’s new</a>
         <a href="https://app.sharesurface.com/status.html">Service status</a>

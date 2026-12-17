@@ -19,8 +19,8 @@
   <meta name="twitter:description" content="Control workspace access, link permissions, AI connections, storage location and desktop encryption.">
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=4b2f96a13e6d">
-  <script defer src="/navigation.js?v=d13e33009ea9"></script>
+  <link rel="stylesheet" href="/site.css?v=f49af51f0277">
+  <script defer src="/navigation.js?v=b11c90ba0bf9"></script>
 </head>
 
 <body>
@@ -32,14 +32,12 @@
       <img src="/images/wordmark.png" width="184" height="28" alt="ShareSurface">
     </a>
     <nav id="site-navigation" aria-label="Main navigation">
-      <a href="/#how-it-works">Product</a>
       <a href="/features/">Features</a>
       <a href="/use-cases/">Use cases</a>
       <a href="/storage/">Storage</a>
       <a href="/security/" aria-current="page">Security</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/about/">About</a>
-      <a class="small-only" href="/help/">Help</a>
+      <a href="/help/">FAQ</a>
       <a class="small-only" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
     </nav>
     <div class="header-actions">
@@ -53,14 +51,12 @@
 </header>
 
 <main id="main-content" tabindex="-1">
-<div class="page-title"><div class="shell"><p class="eyebrow">Security</p><h1>Decide who can open a file.</h1><p class="lead">Control access at the workspace, storage and sharing levels. Review the files that match before you invite someone.</p></div></div><section class="band "><div class="shell section"><div class="split"><div class="reading"><section><h2>Accounts and invitations</h2><p>ShareSurface uses Amazon Cognito for account sign-in. Invited external Surface recipients verify their email with a code. Set permissions and expiry for the invitation, then revoke it when the work ends.</p></section>
-<section><h2>Access to storage</h2><p>For your own S3 bucket, start with read access and restrict the location to a prefix. Allow writes only when you want changes. On a computer, choose which folders the desktop app can serve.</p></section>
-<section><h2>Connected AI clients</h2><p>Approve each client and inspect its eligible text files. A live rule can include future matches. Revoke a client to stop future requests through that grant.</p></section></div><figure class="product-shot"><a class="enlarge" href="/images/ai.webp" aria-label="Enlarge screenshot of An approved research assistant with read-only access to Project brief.txt">
-  <img loading="lazy" decoding="async" src="/images/ai.webp" alt="An approved research assistant with read-only access to Project brief.txt" width="2480" height="1874"><span aria-hidden="true">⤢</span></a>
-  <figcaption>ShareSurface workspace with sample files</figcaption></figure></div></div></section><section class="band tint"><div class="shell section"><div class="reading"><section><h2>Encrypted workspace files</h2><p>For the desktop encrypted file workflow, a workspace owner creates a recovery key and approves additional devices. Store the key separately. Resetting an account password cannot recover the encrypted files.</p></section>
-<section><h2>Storage and processing</h2><p>A selected region determines where managed file originals live. Account records, permission checks and file transfers may use other locations. Review the <a href="/privacy/">privacy policy</a> for details.</p></section>
-<section><h2>Revoking access</h2><p>Review membership, shared links, public embeds and AI connections separately. Revoking one grant does not remove other grants or retrieve files that someone has already downloaded.</p></section>
-<section><h2>Security concerns</h2><p><a class="arrow" href="/contact/#security">Report a security issue privately</a></p></section></div></div></section><section class="cta"><div class="shell"><div><h2>Request access to ShareSurface</h2><p>We’re accepting new accounts selectively. ShareSurface is currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
+<div class="page-title"><div class="shell"><p class="eyebrow">Security</p><h1>Who gets access?</h1><p class="lead">Set permissions for people, devices and AI tools.</p></div></div><section class="band "><div class="shell section"><div class="split"><div><div class="folds"><details><summary>Verified invitations</summary><p>ShareSurface uses Amazon Cognito for sign-in. External Surface recipients verify their email with a code. Choose what they can do and when their invitation expires.</p></details>
+<details><summary>Read-only AI access</summary><p>Approve each client and inspect the text files it can read. Live rules can include future matches. <a href="/features/ai/">Explore AI connections</a>.</p></details>
+<details><summary>Desktop encryption</summary><p>Workspace owners can encrypt files and approve additional devices. Keep the recovery key separate. Resetting your password won’t recover encrypted files.</p></details>
+<details><summary>Storage permissions</summary><p>Choose the folders your computer serves. For your S3 bucket, restrict access to a prefix and allow writes only when needed.</p></details>
+<details><summary>Data location</summary><p>You choose where managed files live. Account records, permission checks and transfers may use other regions. See the <a href="/privacy/">privacy policy</a>.</p></details>
+<details><summary>Revoking access</summary><p>Review workspace membership, shared links, public embeds and AI connections separately. Revoking a grant leaves other permissions and existing downloads intact.</p></details></div><a class="arrow" href="/contact/#security">Report a security issue</a></div><div class="protect-art" aria-hidden="true"></div></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>We’re inviting new users selectively. Currently free, with no credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="shell">
@@ -86,11 +82,11 @@
         <a href="/compare/">Comparisons</a>
         <a href="/security/">Security</a>
         <a href="/pricing/">Pricing</a>
-        <a href="/about/">Our story</a>
+        <a id="our-story" href="/about/">Our story</a>
       </nav>
       <nav aria-label="Resources">
         <strong>Resources</strong>
-        <a href="/help/">Help centre</a>
+        <a href="/help/">FAQ and help</a>
         <a href="/guides/">How-to guides</a>
         <a href="/updates/">What’s new</a>
         <a href="https://app.sharesurface.com/status.html">Service status</a>

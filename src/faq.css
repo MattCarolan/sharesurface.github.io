@@ -1,0 +1,50 @@
+.faq-explorer .shell { max-width:1070px }
+.faq-intro { position:relative; isolation:isolate; background:#eef7f9; padding:clamp(38px,5vw,72px) 0 }
+.faq-intro img,.faq-intro::before { position:absolute; inset:0; width:100%; height:100%; z-index:-2; object-fit:cover; object-position:90% 46% }
+.faq-intro::before { content:''; z-index:-1; background:linear-gradient(95deg,#eff8fafc 8%,#eff8faf0 36%,#eff8fa00 85%) }
+.faq-intro h1 { font-size:clamp(2.15rem,4.8vw,3.85rem); letter-spacing:-.055em; line-height:1.1 }
+.faq-search { margin-top:1.35rem; display:flex; align-items:center; gap:.8rem; width:min(100%,540px); padding:0 1rem; background:#fff; border:1px solid #a8c2cb; border-radius:12px; box-shadow:0 8px 28px #173c5812; color:#007681 }
+.faq-search:focus-within { outline:3px solid #007681; outline-offset:2px }
+.faq-search svg { flex:none }
+.faq-search input { width:100%; min-width:0; min-height:56px; padding:0; font:inherit; font-size:1rem; border:0; color:#10253a; background:none; cursor:text; outline:none }
+.faq-search input::placeholder { color:#516a7c; opacity:1 }
+.faq-body { display:grid; grid-template-columns:minmax(228px,26%) minmax(0,1fr); gap:2rem clamp(35px,5vw,86px); grid-template-rows:auto 1fr; padding-block:clamp(28px,4vw,58px) }
+.faq-filters { display:grid; gap:4px }
+.faq-filters button { font-size:.96rem; line-height:1.3; padding:.75rem 1rem; text-align:left; min-height:44px; border-radius:9px; color:#354e61; font-weight:600; background:transparent }
+.faq-filters button:hover { background:#eef7f9 }
+.faq-filters [aria-pressed="true"] { background:#dbf2f2; color:#005f69; font-weight:730 }
+.faq-results { grid-area:1/2/3/3 }
+.faq-summary { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:.36rem 0 1rem }
+.faq-summary h2 { font-size:clamp(1.4rem,2vw,1.85rem); letter-spacing:-.036em }
+.faq-summary span { color:#526879; font-size:.88rem; white-space:nowrap }
+.faq-results details { border:0; border-top:1px solid #d4e3e6; padding:0; border-radius:0; background:none; scroll-margin-top:95px }
+.faq-results summary { padding:1.12rem 0; display:flex; align-items:center; justify-content:space-between; gap:18px; font-weight:630; font-size:1.09rem; line-height:1.38; color:#10253a; letter-spacing:-.018em; list-style:none }
+.faq-results summary::-webkit-details-marker { display:none }
+.faq-results summary::after { content:''; flex:none; width:1rem; height:1rem; margin-right:4px; color:#007681; background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat }
+.faq-results details[open] summary::after { background-size:100% 2px,0 0 }
+.faq-results summary:hover,.faq-results details[open] summary { color:#006672 }
+.faq-results details[open] summary { padding-bottom:.5rem }
+.faq-results details p { font-size:.99rem; max-width:64ch; line-height:1.65; margin:0; padding:0 0 1.25rem }
+.faq-results details > a { display:inline-block; font-size:.92rem; margin-bottom:1.2rem; font-weight:650; text-decoration:none }
+.faq-results details > a:hover { text-decoration:underline }
+.faq-empty { border-top:1px solid #d4e3e6; padding-block:1rem }
+.faq-empty button { margin-top:1rem }
+.faq-support { align-self:start; border-top:1px solid #d4e3e6; padding-top:1.25rem }
+.faq-support h2 { font-size:1.1rem; letter-spacing:-.025em; margin:0 0 .55rem }
+.faq-support a { display:block; width:fit-content; font-size:.9rem; padding:.35rem 0; overflow-wrap:anywhere }
+@media (max-width:760px) {
+  .faq-intro::before { background:linear-gradient(100deg,#eef8fafc 2%,#eef8fae6 52%,#eef8fa55) }
+  .faq-body { display:block }
+  .faq-filters { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 1rem }
+  .faq-filters button { padding:.5rem .75rem; font-size:.89rem; border:1px solid #cbdee2 }
+  .faq-filters [aria-pressed="true"] { border-color:#007681 }
+  .faq-support { margin-top:1.5rem }
+  .faq-results summary { font-size:1.02rem; padding:1rem 0 }
+  .faq-results details p { padding-bottom:1rem }
+  .faq-search input { min-height:50px }
+}
+@media (forced-colors:active) {
+  .faq-filters [aria-pressed="true"] { outline:2px solid ButtonText; outline-offset:-3px }
+  .faq-results summary::after { content:'+' }
+  .faq-results details[open] summary::after { content:'−' }
+}
