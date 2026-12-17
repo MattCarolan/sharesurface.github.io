@@ -133,7 +133,10 @@ details p { padding:0 0 1.3em }
 .footer-top strong { color:var(--ink); margin-bottom:6px }
 .footer-top p { margin-top:14px }
 .footer-end { display:flex; gap:10px 25px; flex-wrap:wrap; padding:22px 0; border-top:1px solid var(--line); font-size:.86rem }
-.footer-end span { margin-right:auto }
+.footer-end span { display:flex; align-items:center; gap:8px; margin-right:auto }
+.footer-end .untitled { display:grid; place-items:center; width:40px; height:40px; margin:-8px 0 }
+.footer-end .untitled img { opacity:.48 }
+.footer-end .untitled:is(:hover,:focus-visible) img { opacity:1 }
 @media (min-width:1081px) and (max-width:1200px) {
   .brand img:first-child { width:29px }
   .brand img:last-child { width:145px }
