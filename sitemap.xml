@@ -1,4 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://sharesurface.com/</loc></url>
+  <url><loc>https://sharesurface.com/features/</loc></url>
+  <url><loc>https://sharesurface.com/features/surfaces/</loc></url>
+  <url><loc>https://sharesurface.com/features/tags/</loc></url>
+  <url><loc>https://sharesurface.com/features/search/</loc></url>
+  <url><loc>https://sharesurface.com/features/docs/</loc></url>
+  <url><loc>https://sharesurface.com/features/spreadsheets/</loc></url>
+  <url><loc>https://sharesurface.com/features/sign/</loc></url>
+  <url><loc>https://sharesurface.com/features/automations/</loc></url>
+  <url><loc>https://sharesurface.com/features/ai/</loc></url>
+  <url><loc>https://sharesurface.com/features/recovery/</loc></url>
+  <url><loc>https://sharesurface.com/features/sync/</loc></url>
+  <url><loc>https://sharesurface.com/features/workspaces/</loc></url>
+  <url><loc>https://sharesurface.com/features/receipts/</loc></url>
+  <url><loc>https://sharesurface.com/features/embedding/</loc></url>
+  <url><loc>https://sharesurface.com/features/requests/</loc></url>
+  <url><loc>https://sharesurface.com/features/google-drive/</loc></url>
+  <url><loc>https://sharesurface.com/use-cases/</loc></url>
+  <url><loc>https://sharesurface.com/compare/</loc></url>
+  <url><loc>https://sharesurface.com/compare/dropbox/</loc></url>
+  <url><loc>https://sharesurface.com/compare/google-drive/</loc></url>
+  <url><loc>https://sharesurface.com/compare/onedrive/</loc></url>
+  <url><loc>https://sharesurface.com/compare/nextcloud/</loc></url>
+  <url><loc>https://sharesurface.com/compare/box/</loc></url>
+  <url><loc>https://sharesurface.com/compare/wetransfer/</loc></url>
+  <url><loc>https://sharesurface.com/storage/</loc></url>
+  <url><loc>https://sharesurface.com/security/</loc></url>
+  <url><loc>https://sharesurface.com/pricing/</loc></url>
+  <url><loc>https://sharesurface.com/downloads/</loc></url>
+  <url><loc>https://sharesurface.com/about/</loc></url>
+  <url><loc>https://sharesurface.com/guides/</loc></url>
+  <url><loc>https://sharesurface.com/help/</loc></url>
+  <url><loc>https://sharesurface.com/contact/</loc></url>
+  <url><loc>https://sharesurface.com/updates/</loc></url>
+  <url><loc>https://sharesurface.com/privacy/</loc></url>
+  <url><loc>https://sharesurface.com/terms/</loc></url>
 </urlset>

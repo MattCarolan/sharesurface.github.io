@@ -4,521 +4,170 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ShareSurface | File sharing, on your terms</title>
-  <meta name="description" content="A better way to work with files. ShareSurface is designed to help people and AI find, organize, and share content across the storage you choose.">
+  <meta name="description" content="Work with files on your computer, in your own Amazon S3 bucket or in ShareSurface-managed storage. Share live collections with people and control AI access.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://sharesurface.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ShareSurface">
   <meta property="og:title" content="ShareSurface | File sharing, on your terms">
-  <meta property="og:description" content="A better way to work with files. ShareSurface is designed to help people and AI find, organize, and share content across the storage you choose.">
+  <meta property="og:description" content="Work with files on your computer, in your own Amazon S3 bucket or in ShareSurface-managed storage. Share live collections with people and control AI access.">
   <meta property="og:url" content="https://sharesurface.com/">
   <meta property="og:image" content="https://sharesurface.com/images/social.jpg">
-  <meta property="og:image:alt" content="A laptop user on a rocky ledge above a sunlit alpine valley">
+  <meta property="og:image:alt" content="A laptop user above a sunlit alpine valley">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ShareSurface | File sharing, on your terms">
-  <meta name="twitter:description" content="A better way to work with files. ShareSurface is designed to help people and AI find, organize, and share content across the storage you choose.">
+  <meta name="twitter:description" content="Work with files on your computer, in your own Amazon S3 bucket or in ShareSurface-managed storage. Share live collections with people and control AI access.">
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
-  <meta name="twitter:image:alt" content="A laptop user on a rocky ledge above a sunlit alpine valley">
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=a4efff15077a">
-  <script defer src="/navigation.js"></script>
+  <link rel="stylesheet" href="/site.css?v=4b2f96a13e6d">
+  <script defer src="/navigation.js?v=d13e33009ea9"></script>
 </head>
 
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
-  <div class="header-shell">
-    <a class="site-logo" href="/" aria-label="ShareSurface home">
-      <img src="/images/icon.png" width="52" height="52" alt="">
-      <img src="/images/wordmark.png" width="212" height="32" alt="ShareSurface">
+  <div class="shell topbar">
+    <a class="brand" href="/" aria-label="ShareSurface home">
+      <img src="/images/icon.png" width="40" height="40" alt="">
+      <img src="/images/wordmark.png" width="184" height="28" alt="ShareSurface">
     </a>
-    <button class="menu-toggle" type="button" hidden aria-controls="site-navigation" aria-expanded="false">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Menu
-    </button>
-    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+    <nav id="site-navigation" aria-label="Main navigation">
       <a href="/#how-it-works">Product</a>
-      <a href="/#deployment">Deployment</a>
-      <a href="/#people-and-ai">People &amp; AI</a>
-      <a href="/#our-story">Our Story</a>
+      <a href="/features/">Features</a>
+      <a href="/use-cases/">Use cases</a>
+      <a href="/storage/">Storage</a>
+      <a href="/security/">Security</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/about/">About</a>
+      <a class="small-only" href="/help/">Help</a>
+      <a class="small-only" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
     </nav>
     <div class="header-actions">
-      <a class="button button-primary" href="https://app.sharesurface.com/apply.html">Sign up</a>
-      <a class="button button-secondary" href="https://app.sharesurface.com/api/auth/login">Log in</a>
+      <a class="sign-in" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
+      <a class="button" href="https://app.sharesurface.com/apply.html">Request access</a>
+      <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation" hidden>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
     </div>
   </div>
 </header>
 
 <main id="main-content" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
-  <picture class="hero-photo">
-    <source media="(max-width: 690px)" srcset="/images/hero-mobile.webp">
-    <img src="/images/hero.webp" alt="A person working on a laptop on a rocky ledge above a sunlit alpine valley" width="1800" height="800" fetchpriority="high">
+  <picture>
+    <source media="(max-width: 650px)" srcset="/images/hero-mobile.webp">
+    <img src="/images/hero.webp" alt="A person working on a laptop above a sunlit alpine valley" width="1800" height="800" fetchpriority="high">
   </picture>
-  <div class="hero-shell">
-    <div class="hero-intro">
+  <div class="shell hero-inner">
+    <div>
       <h1 id="hero-title">File sharing,<br><span>on your terms.</span></h1>
-      <p class="hero-lead">A better way to work with files.</p>
-      <p class="hero-description">Apply for the invitation-only private preview. Connect your own Amazon S3 bucket and choose which AI clients can read your files.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="https://app.sharesurface.com/apply.html">Apply for preview <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-        <a class="button button-secondary" href="#how-it-works"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9.7"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></svg> See How It Works</a>
+      <p class="lead">Keep files on your computer, connect your Amazon S3 bucket or use our cloud. Find, edit and share files in one workspace. You decide what each person and AI tool can access.</p>
+      <div class="actions">
+        <a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="#how-it-works">See how Surfaces work</a>
       </div>
-      <ul class="hero-notes" aria-label="ShareSurface design priorities">
-        <li>On your hardware or cloud</li>
-        <li>In the country you choose</li>
-        <li>For people and AI</li>
-      </ul>
+      <p class="access-note">We’re accepting a limited number of new users.<br><strong>Currently free. No credit card required.</strong></p>
     </div>
-    <div class="hero-product"><figure class="product-preview" aria-label="Illustration of a ShareSurface workspace showing search by meaning, file tags, collections, and sharing.">
-  <div class="preview-window" aria-hidden="true">
-    <div class="preview-toolbar">
-      <div class="preview-brand">
-        <img src="/images/icon.png" alt="" width="200" height="200" />
-        <img src="/images/wordmark.png" alt="" width="212" height="32" />
-      </div>
-      <div class="preview-search">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.6" cy="10.6" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
-        <span>Search by content, meaning, or metadata…</span>
-      </div>
-      <div class="preview-toolbar-extras">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M9.2 9a2.8 2.8 0 0 1 5.6.2c0 2-2.8 2.2-2.8 4.2m0 2.8h.01" /></svg>
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20h4m-8-8a6 6 0 0 1 12 0c0 2 1 3 2 4H4c1-1 2-2 2-4Z" /><circle cx="18" cy="6" r="2" fill="#e55246" stroke="#fff" /></svg>
-      </div>
-      <span class="preview-avatar">JD</span>
-    </div>
-    <div class="preview-workspace">
-      <div class="preview-sidebar">
-        <ul>
-          <li>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
-            <span>Home</span>
-          </li>
-          <li class="preview-active">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 9h18" /></svg>
-            <span>Files</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M15 4a4 4 0 0 1 0 8 M22 21v-2a4 4 0 0 0-3-4 M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0" /></svg>
-            <span>Shared with me</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z M19 3v4 M17 5h4" /></svg>
-            <span>AI Assistant</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5" /></svg>
-            <span>Collections</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5 12.5 21 3 11.5V3h8.5L21 12.5z M7.5 7.5h.01" /></svg>
-            <span>Tags</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h2l4-7 4 4 4-9h4 M3 6v15h18" /></svg>
-            <span>Activity</span>
-          </li>
-        </ul>
-        <div class="preview-storage">
-          <span class="preview-status-dot"></span>
-          <span class="preview-storage-label">Deployment <strong>Your cloud</strong></span>
-          <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 3 3 3-3" /></svg>
-        </div>
-      </div>
-      <div class="preview-content">
-        <div class="preview-workspace-heading">
-          <strong class="preview-files-heading">Files</strong>
-          <div class="preview-workspace-actions">
-            <span class="preview-workspace-action">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1" /></svg>
-              Share
-            </span>
-            <span class="preview-workspace-action preview-download-action">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
-              Download
-            </span>
-            <span class="preview-workspace-action preview-more-action">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
-            </span>
-          </div>
-        </div>
-        <div class="preview-query">
-          <div>Results for <strong>“quarterly report”</strong></div>
-          <span>5 items</span>
-        </div>
-        <div class="preview-filters">
-          <span>
-            Type
-            <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 3 3 3-3" /></svg>
-          </span>
-          <span>
-            Tags
-            <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 3 3 3-3" /></svg>
-          </span>
-          <span>
-            Modified
-            <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 3 3 3-3" /></svg>
-          </span>
-          <span>
-            Owner
-            <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 3 3 3-3" /></svg>
-          </span>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col"><span class="preview-column-check"></span> Name</th>
-              <th scope="col">Tags / Metadata</th>
-              <th scope="col" class="preview-modified">Modified</th>
-              <th scope="col" class="preview-size">Size</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <div class="preview-file">
-                  <span class="preview-column-check"></span>
-                  <span class="preview-file-type preview-pdf">PDF</span>
-                  <span>Q4 Quarterly Report.pdf</span>
-                </div>
-              </td>
-              <td><div class="preview-tags"><span>Report</span><span>Finance</span><span>Q4</span></div></td>
-              <td class="preview-modified">Jan 20, 2025</td>
-              <td class="preview-size">4.8 MB</td>
-            </tr>
-            <tr>
-              <td>
-                <div class="preview-file">
-                  <span class="preview-column-check"></span>
-                  <span class="preview-file-type preview-xls">XLS</span>
-                  <span>Financials_Q4.xlsx</span>
-                </div>
-              </td>
-              <td><div class="preview-tags"><span>Finance</span><span>Metrics</span></div></td>
-              <td class="preview-modified">Jan 20, 2025</td>
-              <td class="preview-size">2.1 MB</td>
-            </tr>
-            <tr>
-              <td>
-                <div class="preview-file">
-                  <span class="preview-column-check"></span>
-                  <span class="preview-file-type preview-doc">DOC</span>
-                  <span>Quarterly Results (Draft).docx</span>
-                </div>
-              </td>
-              <td><div class="preview-tags"><span>Report</span><span>Draft</span></div></td>
-              <td class="preview-modified">Jan 18, 2025</td>
-              <td class="preview-size">3.2 MB</td>
-            </tr>
-            <tr>
-              <td>
-                <div class="preview-file">
-                  <span class="preview-column-check"></span>
-                  <span class="preview-file-type preview-ppt">PPT</span>
-                  <span>Q4 Business Review.pptx</span>
-                </div>
-              </td>
-              <td><div class="preview-tags"><span>Review</span><span>Q4</span></div></td>
-              <td class="preview-modified">Jan 17, 2025</td>
-              <td class="preview-size">12.6 MB</td>
-            </tr>
-            <tr>
-              <td>
-                <div class="preview-file">
-                  <span class="preview-column-check"></span>
-                  <span class="preview-file-type preview-img">IMG</span>
-                  <span>Market Analysis.png</span>
-                </div>
-              </td>
-              <td><div class="preview-tags"><span>Analysis</span><span>Market</span></div></td>
-              <td class="preview-modified">Jan 16, 2025</td>
-              <td class="preview-size">1.9 MB</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-  <figcaption>Product concept <span aria-hidden="true">·</span> Example files</figcaption>
-</figure>
-</div>
+    <figure class="product-shot">
+      <a class="enlarge" href="/images/surfaces.webp" aria-label="Enlarge the ShareSurface workspace screenshot">
+        <img src="/images/surfaces.webp" alt="ShareSurface showing Acme Client, Design studio and Planning collections with different tag rules" width="2480" height="1528" fetchpriority="high">
+        <span aria-hidden="true">⤢</span>
+      </a>
+      <figcaption>ShareSurface workspace with sample files</figcaption>
+    </figure>
   </div>
 </section>
-
-<section class="benefits shell" aria-label="ShareSurface benefits">
-  <article class="benefit">
-    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 38a9 9 0 0 1-1.3-18 13 13 0 0 1 25.2 1.3A8.4 8.4 0 0 1 35 38Z"/></svg>
-    <h2>Runs where you want</h2>
-    <p class="benefit-lead">Your hardware. Your cloud. Or ours.</p>
-    <p>Use computers, servers, or VMs you control, or choose ShareSurface-managed storage.</p>
-  </article>
-  <article class="benefit">
-    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M38 19c0 7.5-14 23-14 23S10 26.5 10 19a14 14 0 1 1 28 0Z"/><circle cx="24" cy="19" r="5.5"/></svg>
-    <h2>Choose your country/region</h2>
-    <p class="benefit-lead">Your data. Your country. Your choice.</p>
-    <p>Choose where data lives to fit your residency, sovereignty, and performance needs.</p>
-  </article>
-  <article class="benefit">
-    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m24 5 18 10-18 10L6 15Zm18 18L24 33 6 23m36 8L24 41 6 31"/></svg>
-    <h2>Work with content, not folders</h2>
-    <p class="benefit-lead">Find what matters without hunting through folders.</p>
-    <p>Discover and organize files by their contents, meaning, and metadata.</p>
-  </article>
-  <article class="benefit">
-    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5c5 3 10 4.5 17 6v9c0 9-7 17-17 23C14 37 7 29 7 20v-9c7-1.5 12-3 17-6Z"/><path d="m17 23 5 5 9-10"/></svg>
-    <h2>Secure access for people and AI</h2>
-    <p class="benefit-lead">The right information. The right access.</p>
-    <p>Control what people and AI agents can access, with auditing where supported.</p>
-  </article>
-</section>
-<section class="platforms shell" aria-labelledby="platform-title">
-  <div class="platform-heading">
-    <p class="platform-plane">Deployment options</p>
-    <h2 id="platform-title">Your hardware, your cloud, <br>or our managed cloud.</h2>
+<section id="how-it-works" class="shell section split example" aria-labelledby="example-title">
+  <div>
+    <p class="eyebrow">Meet Surfaces</p>
+    <h2 id="example-title">One link for every approved file.</h2>
+    <p>A Surface brings files together by tag, even when they’re in different folders. Share it once. As the tags change, your client sees the latest matching files when they refresh.</p>
+    <p>Try adding <strong>Approved</strong> to the launch plan. Remove it to take the file out of the shared view. The original stays where it is.</p>
+    <a class="arrow" href="/features/surfaces/">Explore Surfaces</a>
+    <a class="arrow" href="/guides/#watch">Watch the walkthrough</a>
   </div>
-  <ul class="platform-list">
-    <li><img src="/images/platform-windows.png" width="67" height="60" alt="" loading="lazy">Windows</li>
-    <li><img src="/images/platform-linux.png" width="67" height="60" alt="" loading="lazy">Linux</li>
-    <li><img src="/images/platform-macos.png" width="67" height="60" alt="" loading="lazy">macOS</li>
-    <li><img src="/images/platform-aws.png" width="77" height="60" alt="" loading="lazy">AWS</li>
-    <li><img src="/images/platform-azure.png" width="67" height="60" alt="" loading="lazy">Azure</li>
-    <li><img src="/images/platform-google.png" width="67" height="60" alt="" loading="lazy">Google Cloud</li>
-    <li><img src="/images/platform-oracle.png" width="67" height="60" alt="" loading="lazy">Oracle Cloud</li>
-  </ul>
+  <div class="example-panel">
+    <div class="panel-head"><strong>Acme Client</strong><span>Sample cloud files</span></div>
+    <div class="rule">Include files tagged <b>Acme</b> and <b>Approved</b></div>
+    <form class="file-table">
+      <fieldset>
+        <legend class="sr-only">Change the Approved tag on these Acme files</legend>
+        <div class="file-head"><span>Files tagged Acme</span><span>Approved</span></div>
+        <label><span><i class="pdf">PDF</i> Project brief.pdf</span><input type="checkbox" checked disabled value="Project brief.pdf" aria-label="Approved tag for Project brief.pdf"></label>
+        <label><span><i class="doc">DOC</i> Launch plan.docx</span><input type="checkbox" disabled value="Launch plan.docx" aria-label="Approved tag for Launch plan.docx"></label>
+        <label><span><i class="xls">XLS</i> Budget.xlsx</span><input type="checkbox" disabled value="Budget.xlsx" aria-label="Approved tag for Budget.xlsx"></label>
+      </fieldset>
+      <div class="result">
+        <div><strong>Client view after refresh</strong><button type="reset" hidden>Reset example</button></div>
+        <p role="status" aria-live="polite" aria-atomic="true">Project brief.pdf</p>
+      </div>
+    </form>
+    <noscript><p>Enable JavaScript to try the tags. Adding Approved to the launch plan puts it alongside the project brief.</p></noscript>
+  </div>
 </section>
-
-<div class="marketing-sections">
-    <section id="how-it-works" class="workflow section-shell" aria-labelledby="workflow-title">
-      <div class="section-heading">
-        <h2 id="workflow-title">How ShareSurface works</h2>
-        <p>ShareSurface is in development. The platform is designed to bring the files you connect into a common workspace for finding, organizing, and sharing content.</p>
-      </div>
-      <ol class="workflow-grid" role="list">
-                  <li>
-            <span class="tile-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01M11 8.5h6M11 15.5h6" />
-              </svg>
-            </span>
-            <h3>Choose where your files live</h3>
-            <p>Start with a computer or server you own, a cloud virtual machine, or ShareSurface-managed storage.</p>
-          </li>
-          <li>
-            <span class="tile-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10 13.5a4 4 0 0 0 5.7 0l3.2-3.2a4 4 0 0 0-5.7-5.7L11.6 6.2M14 10.5a4 4 0 0 0-5.7 0l-3.2 3.2a4 4 0 0 0 5.7 5.7l1.6-1.6" />
-              </svg>
-            </span>
-            <h3>Connect your storage</h3>
-            <p>Set up ShareSurface where your files live. On your own infrastructure, the agent connects that storage to the platform.</p>
-          </li>
-          <li>
-            <span class="tile-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15.5 15.5 20 20M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM8.5 11h5M11 8.5v5" />
-              </svg>
-            </span>
-            <h3>Find and work with content</h3>
-            <p>Search by what a file is about. Use tags and collections to bring related information together.</p>
-          </li>
-          <li>
-            <span class="tile-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M8.6 10.5 15.4 7M8.6 13.5l6.8 3.5M20 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM9 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0ZM20 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" />
-              </svg>
-            </span>
-            <h3>Share securely</h3>
-            <p>Choose the content to share and set permissions for the people or AI systems that need it.</p>
-          </li>
-      </ol>
-    </section>
-
-    <section id="deployment" class="deployment section-band" aria-labelledby="deployment-title">
-      <div class="section-shell">
-        <div class="section-heading">
-          <h2 id="deployment-title">Choose where your files live</h2>
-          <p>Keep control of the infrastructure behind your workspace, from the computer you use today to the country or region you choose for managed storage.</p>
-        </div>
-        <div class="deployment-grid">
-                      <article class="deployment-card">
-              <span class="tile-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M3.5 5.5h17v11h-17zM9 20h6M12 16.5V20M7 13h.01" />
-                </svg>
-              </span>
-              <h3>Your hardware</h3>
-              <p>Run the ShareSurface agent on a computer or server you control.</p>
-              <ul class="deployment-logos" role="list" aria-label="Operating systems">
-                <li><img src="/images/deployment/windows.svg" width="29" height="29" alt="Windows" title="Windows" loading="lazy"></li>
-                <li><img src="/images/deployment/linux.svg" width="27" height="31" alt="Linux" title="Linux" loading="lazy"></li>
-                <li><img src="/images/deployment/macos.svg" width="65" height="27" alt="macOS" title="macOS" loading="lazy"></li>
-              </ul>
-            </article>
-            <article class="deployment-card">
-              <span class="tile-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M8 18h10a3.5 3.5 0 0 0 .5-7 6 6 0 0 0-11.4-1.4A4.3 4.3 0 0 0 8 18Z" />
-                </svg>
-              </span>
-              <h3>Your cloud</h3>
-              <p>Run the agent on a compatible virtual machine in your preferred cloud. Your data stays on infrastructure you manage.</p>
-              <ul class="deployment-logos" role="list" aria-label="Cloud providers">
-                <li><img src="/images/deployment/aws.svg" width="50" height="30" alt="AWS" title="AWS" loading="lazy"></li>
-                <li><img src="/images/deployment/azure.svg" width="28" height="28" alt="Microsoft Azure" title="Microsoft Azure" loading="lazy"></li>
-                <li><img src="/images/deployment/google-cloud.svg" width="34" height="34" alt="Google Cloud" title="Google Cloud" loading="lazy"></li>
-                <li><img src="/images/deployment/oracle.svg" width="80" height="18" alt="Oracle Cloud" title="Oracle Cloud" loading="lazy"></li>
-              </ul>
-            </article>
-            <article class="deployment-card">
-              <span class="tile-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Zm-4.5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" />
-                </svg>
-              </span>
-              <h3>Our managed cloud</h3>
-              <p>Choose where ShareSurface stores your files to meet your data residency and performance needs.</p>
-              <div class="region-example">
-                <p>Available countries</p>
-                <ul class="region-countries" role="list" aria-label="Available countries">
-                  <li><img src="/images/deployment/flag-ca.svg" width="20" height="15" alt="" loading="lazy">Canada</li>
-                  <li><img src="/images/deployment/flag-us.svg" width="20" height="15" alt="" loading="lazy">United States</li>
-                  <li><img src="/images/deployment/flag-au.svg" width="20" height="15" alt="" loading="lazy">Australia</li>
-                  <li><img src="/images/deployment/flag-de.svg" width="20" height="15" alt="" loading="lazy">Germany</li>
-                  <li><img src="/images/deployment/flag-jp.svg" width="20" height="15" alt="" loading="lazy">Japan</li>
-                  <li><img src="/images/deployment/flag-in.svg" width="20" height="15" alt="" loading="lazy">India</li>
-                </ul>
-              </div>
-            </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="docs" class="workflow section-shell" aria-labelledby="docs-title">
-      <div class="section-heading">
-        <h2 id="docs-title">Your documents. Your workspace. Your rules.</h2>
-        <p>ShareSurface Docs lets you create and edit Word documents and plain text in your browser. Start from Files, then save in your connected storage with your existing workspace permissions.</p>
-      </div>
-      <div class="deployment-grid">
-        <article class="deployment-card">
-          <h3>Write where you work</h3>
-          <p>Start a document in Files, format it in the browser, and return to the same workspace when you’re done.</p>
-        </article>
-        <article class="deployment-card">
-          <h3>Keep editing in your storage</h3>
-          <p>Autosave is available for eligible Word and text documents created in Docs on ShareSurface-managed storage in Canada Central. Other Word documents can be edited and saved as separate copies.</p>
-        </article>
-        <article class="deployment-card">
-          <h3>Review and sign PDFs</h3>
-          <p>Read PDFs in ShareSurface or create a separate PDF and open it in ShareSurface Sign.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="people-and-ai" class="people section-shell" aria-labelledby="people-title">
-      <div class="people-copy section-heading">
-        <p class="eyebrow">Product vision</p>
-        <h2 id="people-title">Shared knowledge for people and AI</h2>
-        <p>ShareSurface is designed around what your files contain and who can access them. Colleagues and AI systems can work from the same information according to the permissions you set.</p>
-        <ul class="example-list" role="list">
-                      <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m5 12 4 4L19 6" />
-              </svg>
-              <div><strong>Find files by meaning</strong><p>Describe the document you need and discover related files across connected storage.</p></div>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m5 12 4 4L19 6" />
-              </svg>
-              <div><strong>Share selected content</strong><p>Give a colleague, customer, or partner access to the files they need for their work.</p></div>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m5 12 4 4L19 6" />
-              </svg>
-              <div><strong>Set permissions for AI</strong><p>Limit an AI agent to files approved for its task, with auditing where supported.</p></div>
-            </li>
-        </ul>
-      </div>
-      <figure class="example-panel">
-        <figcaption>Example of content search and access</figcaption>
-        <div class="example-query">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="5.5" /><path d="m15 15 4.5 4.5" />
-          </svg>
-          <p>Find the report that explains why shipping costs rose last quarter.</p>
-        </div>
-        <div class="example-result">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" />
-          </svg>
-          <div>
-            <strong>Operations review.pdf</strong>
-            <p>Logistics collection · Cloud VM</p>
-          </div>
-        </div>
-        <div class="example-access">
-          <strong>File access</strong>
-          <ul role="list">
-            <li><span>Operations team</span><span class="access-label">Can edit</span></li>
-            <li><span>Reporting assistant</span><span class="access-label">Can view</span></li>
-          </ul>
-        </div>
-      </figure>
-    </section>
-
-    <section id="our-story" class="story section-band" aria-labelledby="story-title">
-      <div class="section-shell story-layout">
-        <div>
-          <p class="eyebrow">Our story</p>
-          <h2 id="story-title">We didn’t need another place to store files. <span>We needed a better way to work with them.</span></h2>
-        </div>
-        <div class="story-copy">
-          <h3>Built on what we’ve learned since 2013</h3>
-          <p>Cloud file sharing changed where we store files. The day-to-day work still looks familiar. We name files, put them into folders, and try to remember where we saved them.</p>
-          <p>ShareSurface began in 2013. What we learned since then led us to rebuild it from the ground up around file contents, flexible storage, and the permissions people and AI need to work together.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="get-started" class="section-shell start" aria-labelledby="start-title">
-      <div class="start-inner">
-        <div>
-          <h2 id="start-title">Apply for the private preview</h2>
-          <p>Connect an Amazon S3 bucket you own and give approved AI clients read-only access through MCP. Apply with your email to request an invitation. Your approval email includes instructions for signing in for the first time.</p>
-        </div>
-        <div class="start-actions">
-          <a class="start-link" href="https://app.sharesurface.com/apply.html">
-            Sign up
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 12h15m-6-6 6 6-6 6" />
-            </svg>
-          </a>
-          <a class="start-link start-login" href="https://app.sharesurface.com/api/auth/login">Log in</a>
-        </div>
-      </div>
-    </section>
-</div>
-
+<section class="band tint" id="deployment"><div class="shell section"><div class="intro"><p class="eyebrow">Storage options</p><h2>Choose where your files live.</h2><p>Use one location or connect several. You can open the originals without moving your files.</p><a class="arrow" href="/storage/">Compare storage options</a></div><div class="grid"><article><h3>ShareSurface-managed storage</h3><p>Choose a country and region. ShareSurface runs the storage for you. Get started in your browser without an AWS account.</p></article>
+<article><h3>Your computer</h3><p>Connect a folder on a Windows PC or Mac. Keep the originals on your device and leave it online for live access.</p></article>
+<article><h3>Your Amazon S3 bucket</h3><p>Use a bucket you own or create one in your AWS account. Choose a region, limit access to a folder and decide whether to allow changes.</p></article></div></div></section><section class="band "><div class="shell section"><div class="split reverse"><figure class="product-shot"><a class="enlarge" href="/images/discover.webp" aria-label="Enlarge screenshot of Discover showing a content match for summer in a project brief">
+  <img loading="lazy" decoding="async" src="/images/discover.webp" alt="Discover showing a content match for summer in a project brief" width="2480" height="2048"><span aria-hidden="true">⤢</span></a>
+  <figcaption>ShareSurface workspace with sample files</figcaption></figure><div class="intro"><p class="eyebrow">Discover</p><h2>Find the brief, even if you forgot its name.</h2><p>Search for a phrase from the project. See where it appears in a document, open the file and add a tag to bring it into the right Surface.</p><a class="arrow" href="/features/search/">Discover</a></div></div></div></section><section class="band tint" id="docs"><div class="shell section"><div class="intro"><p class="eyebrow">Inside the workspace</p><h2>From the first draft to the signed PDF.</h2><p>Write a proposal, work on the budget with a colleague and send the finished document for signature.</p><a class="arrow" href="/features/">View all features</a></div><div class="grid"><article><h3>Docs</h3><p>Write and edit Word documents and text files in your browser.</p><a class="arrow" href="/features/docs/">Explore Docs</a></article>
+<article><h3>Spreadsheets</h3><p>Build and update workbooks alongside the files behind the numbers.</p><a class="arrow" href="/features/spreadsheets/">Explore Spreadsheets</a></article>
+<article><h3>ShareSurface Sign</h3><p>Prepare PDFs, collect signatures and verify completed documents.</p><a class="arrow" href="/features/sign/">Explore ShareSurface Sign</a></article>
+<article><h3>Automations</h3><p>Tag incoming files and schedule recurring work.</p><a class="arrow" href="/features/automations/">Explore Automations</a></article>
+<article><h3>Backup and recovery</h3><p>Back up selected files and recover earlier versions when plans change.</p><a class="arrow" href="/features/recovery/">Explore Backup and recovery</a></article>
+<article><h3>File requests</h3><p>Collect files through an upload-only invitation.</p><a class="arrow" href="/features/requests/">Explore File requests</a></article></div></div></section><section class="band " id="people-and-ai"><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">People and AI</p><h2>See exactly what your AI assistant can read.</h2><p>Your client can download the approved artwork. Your research assistant can read the brief. Give each AI client read-only access to selected text, inspect the list and revoke access when the work is done.</p><a class="arrow" href="/features/ai/">AI connections</a><a class="arrow" href="/features/workspaces/">Client workspaces</a></div><figure class="product-shot"><a class="enlarge" href="/images/ai.webp" aria-label="Enlarge screenshot of An approved research assistant with read-only access to Project brief.txt">
+  <img loading="lazy" decoding="async" src="/images/ai.webp" alt="An approved research assistant with read-only access to Project brief.txt" width="2480" height="1874"><span aria-hidden="true">⤢</span></a>
+  <figcaption>ShareSurface workspace with sample files</figcaption></figure></div></div></section><section class="band navy" id="our-story"><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">Security and privacy</p><h2>Choose who gets access.</h2><p>Set sharing permissions and expiry dates, verify invited recipients by email and use approved desktop devices for encrypted workspace files.</p><a class="arrow" href="/security/">Explore security</a></div><div class="intro"><p class="eyebrow">Our story</p><h2>Built on experience since 2013.</h2><p>Untitled Software builds ShareSurface in Vancouver, Canada. We rebuilt it around what files contain, where they live and who needs them.</p><a class="arrow" href="/about/">Read our story</a></div></div></div></section><section class="band "><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">Comparisons</p><h2>How does ShareSurface fit your work?</h2><p>Compare common tasks, from collecting submissions to sharing a changing set of files.</p><a class="arrow" href="/use-cases/">Browse use cases</a></div><div class="directory"><a class="arrow" href="/compare/dropbox/">ShareSurface vs Dropbox</a>
+<a class="arrow" href="/compare/google-drive/">ShareSurface vs Google Drive</a>
+<a class="arrow" href="/compare/onedrive/">ShareSurface vs OneDrive</a>
+<a class="arrow" href="/compare/nextcloud/">ShareSurface vs Nextcloud</a>
+<a class="arrow" href="/compare/box/">ShareSurface vs Box</a>
+<a class="arrow" href="/compare/wetransfer/">ShareSurface vs WeTransfer</a></div></div></div></section><section class="band tint" id="get-started"><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">Pricing</p><h2>Currently free to use.</h2><p>No credit card required. If you connect your own S3 bucket, AWS charges for your account still apply.</p><a class="arrow" href="/pricing/">Pricing and access</a></div><div><h2 class="compact">Common questions</h2><div class="questions"><details><summary>Do I need an AWS account?</summary><p>Only if you choose your own Amazon S3 bucket. You can start with ShareSurface-managed storage or connect a folder on your computer without an AWS account.</p></details>
+<details><summary>How do I get access?</summary><p>We’re accepting a limited number of new users. <a href="https://app.sharesurface.com/apply.html">Request access</a> with your email. If accepted, you’ll receive sign-in instructions. Your temporary password expires after seven days.</p></details>
+<details><summary>Does a client need a ShareSurface account?</summary><p>A client invited by email to a live Surface can verify their email with a code and see matching cloud files without creating an account. Joining a workspace as a member requires an account.</p></details>
+<details><summary>What if my computer is off?</summary><p>Cloud files remain available. Live access to a folder on your computer requires it to be online. As the host, you can save selected files in a browser ahead of time. That browser still needs internet access and sign-in to check permissions.</p></details></div><a class="arrow" href="/help/">Visit the help centre</a></div></div></div></section><section class="cta"><div class="shell"><div><h2>Request access to ShareSurface</h2><p>We’re accepting new accounts selectively. ShareSurface is currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
 </main>
-<div class="marketing-footer">
-  <footer class="site-footer">
-    <div class="section-shell footer-inner">
-      <div class="footer-top">
-        <a href="/" class="footer-brand" aria-label="ShareSurface home">
-          <img src="/images/icon.png" alt="" width="34" height="34" loading="lazy" decoding="async" />
-          <img src="/images/wordmark.png" alt="" width="163" height="25" loading="lazy" decoding="async" />
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div>
+        <a href="/" class="brand" aria-label="ShareSurface home">
+          <img src="/images/icon.png" width="34" height="34" alt="">
+          <img src="/images/wordmark.png" width="163" height="25" alt="ShareSurface">
         </a>
-        <nav aria-label="Footer">
-          <a href="/#how-it-works">How It Works</a>
-          <a href="/#deployment">Deployment</a>
-          <a href="/#people-and-ai">People &amp; AI</a>
-          <a href="/#our-story">Our Story</a>
-        </nav>
+        <p>File sharing, on your terms.</p>
       </div>
-      <p class="copyright">© 2026 ShareSurface</p>
+      <nav aria-label="Product">
+        <strong>Product</strong>
+        <a href="/features/surfaces/">Surfaces</a>
+        <a href="/features/">All features</a>
+        <a href="/storage/">Storage options</a>
+        <a href="/features/ai/">AI connections</a>
+        <a href="/downloads/">Desktop apps</a>
+      </nav>
+      <nav aria-label="Explore">
+        <strong>Explore</strong>
+        <a href="/use-cases/">Use cases</a>
+        <a href="/compare/">Comparisons</a>
+        <a href="/security/">Security</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/about/">Our story</a>
+      </nav>
+      <nav aria-label="Resources">
+        <strong>Resources</strong>
+        <a href="/help/">Help centre</a>
+        <a href="/guides/">How-to guides</a>
+        <a href="/updates/">What’s new</a>
+        <a href="https://app.sharesurface.com/status.html">Service status</a>
+        <a href="/contact/">Contact us</a>
+      </nav>
     </div>
-  </footer>
-</div>
+    <div class="footer-end">
+      <span>© 2026 ShareSurface</span>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms of use</a>
+      <a href="/contact/#security">Report a security issue</a>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>

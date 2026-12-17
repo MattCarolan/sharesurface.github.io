@@ -11,6 +11,9 @@ const types = {
   '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png',
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt; charset=utf-8',
+  '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
   '.webp': 'image/webp',
   '.xml': 'application/xml; charset=utf-8',
@@ -24,7 +27,7 @@ const port = Number(process.env.PORT || 4321);
 
 createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
-  const path = resolve(root, pathname === '/' ? 'index.html' : `.${pathname}`);
+  const path = resolve(root, `.${pathname}${pathname.endsWith('/') ? 'index.html' : ''}`);
   const insideRoot = path.startsWith(`${resolve(root)}${sep}`);
   const file = insideRoot && (await stat(path).catch(() => null))?.isFile() ? path : join(root, '404.html');
   response.writeHead(file === path ? 200 : 404, { 'content-type': types[extname(file)] || 'application/octet-stream' });

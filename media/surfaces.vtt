@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.500
+The client sees files tagged both Acme and Approved.
+
+00:00:04.500 --> 00:00:08.400
+Add the Approved tag to Launch plan.docx.
+
+00:00:08.400 --> 00:00:13.200
+The client refreshes the same link and sees both approved files.
+
+00:00:13.200 --> 00:00:17.300
+Remove the Approved tag from Launch plan.docx.
+
+00:00:17.300 --> 00:00:22.000
+On refresh, only Project brief.pdf remains on the client’s list.

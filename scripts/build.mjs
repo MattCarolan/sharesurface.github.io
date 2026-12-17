@@ -1,115 +1,89 @@
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { pages } from '../src/pages.mjs';
+import '../src/resources.mjs';
 
-const project = new URL('../', import.meta.url);
-const source = new URL('src/', project);
-const output = new URL('dist/', project);
-const site = 'https://sharesurface.com';
+const root = new URL('../', import.meta.url);
+const dist = new URL('dist/', root);
+const domain = 'https://sharesurface.com';
+const read = async path => (await readFile(new URL(path, root), 'utf8')).replaceAll('\r\n', '\n');
+const [head, header, footer, css, script] = await Promise.all([
+  'src/head.html','src/header.html','src/footer.html','src/base.css','public/navigation.js'
+].map(read));
+const rev = value => createHash('sha256').update(value).digest('hex').slice(0,12);
+const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const output = new Map([['site.css', css]]);
+const routes = new Map();
 
-const text = (name) => readFile(new URL(name, source), 'utf8');
-const write = (name, content) => writeFile(new URL(name, output), content);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...pages.keys()].map(path => `  <url><loc>${domain}${path}</loc></url>`).join('\n')}
+</urlset>
+`;
+output.set('sitemap.xml', sitemap);
+pages.set('/404.html', {
+  title: 'Page not found | ShareSurface', description:'Find your way back to ShareSurface.',
+  body:'<section class="shell section"><h1>Page not found</h1><p>We couldn’t find that page. <a href="/">Return home</a> or <a href="/help/">visit the help centre</a>.</p></section>'
+});
 
-function escapeAttribute(value) {
-  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-}
-
-const [head, header, hero, preview, benefits, sections, footer, baseCss, previewCss, sectionCss] = await Promise.all([
-  'head.html', 'header.html', 'hero.html', 'preview.html', 'benefits.html', 'sections.html', 'footer.html',
-  'base.css', 'preview.css', 'sections.css',
-].map(text));
-
-const stylesheet = [baseCss, previewCss, sectionCss].join('\n');
-const styleRevision = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12);
-
-const home = {
-  title: 'ShareSurface | File sharing, on your terms',
-  description: 'A better way to work with files. ShareSurface is designed to help people and AI find, organize, and share content across the storage you choose.',
-};
-
-function renderPage({ title, description, body, isHome = false }) {
-  const safeTitle = escapeAttribute(title);
-  const safeDescription = escapeAttribute(description);
-  const meta = isHome ? `<link rel="canonical" href="${site}/">
+for (const [path, page] of pages) {
+  const title = escape(page.title), description = escape(page.description);
+  const meta = path === '/404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${domain}${path}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ShareSurface">
-  <meta property="og:title" content="${safeTitle}">
-  <meta property="og:description" content="${safeDescription}">
-  <meta property="og:url" content="${site}/">
-  <meta property="og:image" content="${site}/images/social.jpg">
-  <meta property="og:image:alt" content="A laptop user on a rocky ledge above a sunlit alpine valley">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${domain}${path}">
+  <meta property="og:image" content="${domain}/images/social.jpg">
+  <meta property="og:image:alt" content="A laptop user above a sunlit alpine valley">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${safeTitle}">
-  <meta name="twitter:description" content="${safeDescription}">
-  <meta name="twitter:image" content="${site}/images/social.jpg">
-  <meta name="twitter:image:alt" content="A laptop user on a rocky ledge above a sunlit alpine valley">` : '<meta name="robots" content="noindex">';
-
-  return `${head.replace('{{title}}', safeTitle).replace('{{description}}', safeDescription).replace('{{page-meta}}', meta).replace('{{stylesheet-url}}', `/site.css?v=${styleRevision}`)}
+  <meta name="twitter:title" content="${title}">
+  <meta name="twitter:description" content="${description}">
+  <meta name="twitter:image" content="${domain}/images/social.jpg">`;
+  const top = head.replace('{{title}}',title).replace('{{description}}',description).replace('{{page-meta}}',meta)
+    .replace('{{stylesheet-url}}','/site.css?v='+rev(css)).replace('{{script-url}}','/navigation.js?v='+rev(script));
+  const html = `${top}
 <body>
-${header}
+${path === '/' ? header : header.replace('href="'+path+'"','href="'+path+'" aria-current="page"')}
 <main id="main-content" tabindex="-1">
-${body}
+${page.body}
 </main>
 ${footer}
 </body>
 </html>
 `;
+  const file = path.substring(1) + (path.endsWith('/') ? 'index.html' : '');
+  routes.set(path,html);
+  output.set(file,html);
 }
 
-const homePage = renderPage({
-  ...home,
-  isHome: true,
-  body: `${hero.replace('{{preview}}', preview)}\n${benefits}\n${sections}`,
-});
-
-const notFoundPage = renderPage({
-  title: 'Page not found | ShareSurface',
-  description: 'Return to ShareSurface or learn how it works.',
-  body: `<div class="not-found">
-    <h1>Page not found</h1>
-    <p>The page you were looking for may have moved. You can return to the homepage or explore how ShareSurface works.</p>
-    <div class="hero-actions">
-      <a class="button button-primary" href="/">Back to homepage</a>
-      <a class="button button-secondary" href="/#how-it-works">See How It Works</a>
-    </div>
-  </div>`,
-});
-
-await mkdir(output, { recursive: true });
-await cp(new URL('public/', project), output, { recursive: true });
-await Promise.all([
-  write('index.html', homePage),
-  write('404.html', notFoundPage),
-  write('site.css', stylesheet),
-]);
-
-const publicFiles = new URL('public/', project);
-const generatedFiles = new Set(['site.css']);
-await readFile(new URL('images/social.jpg', publicFiles));
-
-for (const [page, html] of [['index.html', homePage], ['404.html', notFoundPage]]) {
-  const unresolved = html.match(/\{\{[\w-]+\}\}/g);
-  if (unresolved) throw new Error(`${page} contains unresolved content: ${unresolved.join(', ')}`);
-
-  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
-  if (ids.length !== new Set(ids).size) throw new Error(`${page} contains duplicate IDs`);
-
-  for (const [, url] of html.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g)) {
-    if (url.match(/^\/?#/)) {
-      const target = url.split('#')[1];
-      const targetHtml = url.startsWith('/#') ? homePage : html;
-      if (!targetHtml.includes(`id="${target}"`)) throw new Error(`${page} links to missing target ${url}`);
-    } else if (url.startsWith('/') && url !== '/') {
-      const file = url.slice(1).split('?')[0];
-      await readFile(new URL(file, generatedFiles.has(file) ? output : publicFiles));
+// Validate only this build's routes and source assets, never stale dist files.
+const assets = new Set(['images/social.jpg']);
+for (const [path, html] of routes) {
+  if (/\{\{|\u2014|&(?:mdash|#8212|#x2014);|\b(?:beta|demo|preview)\b/i.test(html)) throw Error('Review public copy on ' + path);
+  if ((html.match(/<h1\b/g) || []).length !== 1) throw Error('Check page title on ' + path);
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  if (ids.length !== new Set(ids).size) throw Error('Duplicate ID on ' + path);
+  for (const [, dest] of html.matchAll(/\b(?:href|src|srcset|poster)="([^"]+)"/g)) {
+    if (dest.startsWith('mailto:') && dest !== 'mailto:support@sharesurface.com') throw Error('Check contact ' + dest);
+    const url = new URL(dest,domain + path);
+    if (url.origin !== domain) continue;
+    if (routes.has(url.pathname)) {
+      if (url.hash && !routes.get(url.pathname).includes('id="'+url.hash.slice(1)+'"')) throw Error('Missing anchor '+dest+' on '+path);
+    } else if (!output.has(url.pathname.slice(1))) {
+      if (url.pathname.endsWith('/')) throw Error('Missing page '+dest+' on '+path);
+      assets.add(url.pathname.slice(1));
     }
   }
 }
-
-if (process.argv.includes('--publish-output')) {
-  const files = ['index.html', '404.html', 'site.css'];
-  for (const file of files) await cp(new URL(file, output), new URL(file, project));
-  await cp(publicFiles, project, { recursive: true });
-  console.log('Build verified. Updated the Pages publishing files in the repository root.');
-} else {
-  console.log('Build verified. Static site is in dist/.');
+await Promise.all([...assets].map(file=>readFile(new URL('public/'+file, root))));
+for (const target of process.argv.includes('--publish-output') ? [dist,root] : [dist]) {
+  await mkdir(target,{recursive:true});
+  await cp(new URL('public/',root),target,{recursive:true});
+  for (const [file,data] of output) {
+    const dest = new URL(file,target);
+    await mkdir(new URL('.',dest),{recursive:true});
+    await writeFile(dest,data);
+  }
 }
+console.log(`Verified ${routes.size} pages including the 404 page, ${assets.size} assets and all internal links.`);

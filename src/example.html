@@ -1,0 +1,28 @@
+<section id="how-it-works" class="shell section split example" aria-labelledby="example-title">
+  <div>
+    <p class="eyebrow">Meet Surfaces</p>
+    <h2 id="example-title">One link for every approved file.</h2>
+    <p>A Surface brings files together by tag, even when they’re in different folders. Share it once. As the tags change, your client sees the latest matching files when they refresh.</p>
+    <p>Try adding <strong>Approved</strong> to the launch plan. Remove it to take the file out of the shared view. The original stays where it is.</p>
+    <a class="arrow" href="/features/surfaces/">Explore Surfaces</a>
+    <a class="arrow" href="/guides/#watch">Watch the walkthrough</a>
+  </div>
+  <div class="example-panel">
+    <div class="panel-head"><strong>Acme Client</strong><span>Sample cloud files</span></div>
+    <div class="rule">Include files tagged <b>Acme</b> and <b>Approved</b></div>
+    <form class="file-table">
+      <fieldset>
+        <legend class="sr-only">Change the Approved tag on these Acme files</legend>
+        <div class="file-head"><span>Files tagged Acme</span><span>Approved</span></div>
+        <label><span><i class="pdf">PDF</i> Project brief.pdf</span><input type="checkbox" checked disabled value="Project brief.pdf" aria-label="Approved tag for Project brief.pdf"></label>
+        <label><span><i class="doc">DOC</i> Launch plan.docx</span><input type="checkbox" disabled value="Launch plan.docx" aria-label="Approved tag for Launch plan.docx"></label>
+        <label><span><i class="xls">XLS</i> Budget.xlsx</span><input type="checkbox" disabled value="Budget.xlsx" aria-label="Approved tag for Budget.xlsx"></label>
+      </fieldset>
+      <div class="result">
+        <div><strong>Client view after refresh</strong><button type="reset" hidden>Reset example</button></div>
+        <p role="status" aria-live="polite" aria-atomic="true">Project brief.pdf</p>
+      </div>
+    </form>
+    <noscript><p>Enable JavaScript to try the tags. Adding Approved to the launch plan puts it alongside the project brief.</p></noscript>
+  </div>
+</section>

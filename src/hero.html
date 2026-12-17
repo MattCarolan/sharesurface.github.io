@@ -1,23 +1,24 @@
 <section class="hero" aria-labelledby="hero-title">
-  <picture class="hero-photo">
-    <source media="(max-width: 690px)" srcset="/images/hero-mobile.webp">
-    <img src="/images/hero.webp" alt="A person working on a laptop on a rocky ledge above a sunlit alpine valley" width="1800" height="800" fetchpriority="high">
+  <picture>
+    <source media="(max-width: 650px)" srcset="/images/hero-mobile.webp">
+    <img src="/images/hero.webp" alt="A person working on a laptop above a sunlit alpine valley" width="1800" height="800" fetchpriority="high">
   </picture>
-  <div class="hero-shell">
-    <div class="hero-intro">
+  <div class="shell hero-inner">
+    <div>
       <h1 id="hero-title">File sharing,<br><span>on your terms.</span></h1>
-      <p class="hero-lead">A better way to work with files.</p>
-      <p class="hero-description">Apply for the invitation-only private preview. Connect your own Amazon S3 bucket and choose which AI clients can read your files.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="https://app.sharesurface.com/apply.html">Apply for preview <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-        <a class="button button-secondary" href="#how-it-works"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9.7"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></svg> See How It Works</a>
+      <p class="lead">Keep files on your computer, connect your Amazon S3 bucket or use our cloud. Find, edit and share files in one workspace. You decide what each person and AI tool can access.</p>
+      <div class="actions">
+        <a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="#how-it-works">See how Surfaces work</a>
       </div>
-      <ul class="hero-notes" aria-label="ShareSurface design priorities">
-        <li>On your hardware or cloud</li>
-        <li>In the country you choose</li>
-        <li>For people and AI</li>
-      </ul>
+      <p class="access-note">We’re accepting a limited number of new users.<br><strong>Currently free. No credit card required.</strong></p>
     </div>
-    <div class="hero-product">{{preview}}</div>
+    <figure class="product-shot">
+      <a class="enlarge" href="/images/surfaces.webp" aria-label="Enlarge the ShareSurface workspace screenshot">
+        <img src="/images/surfaces.webp" alt="ShareSurface showing Acme Client, Design studio and Planning collections with different tag rules" width="2480" height="1528" fetchpriority="high">
+        <span aria-hidden="true">⤢</span>
+      </a>
+      <figcaption>ShareSurface workspace with sample files</figcaption>
+    </figure>
   </div>
 </section>

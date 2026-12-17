@@ -1,35 +1,60 @@
-const toggle = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('#site-navigation');
+'use strict';
 
-if (toggle && navigation) {
-  const mobile = window.matchMedia('(max-width: 900px)');
-
-  function setMenu(open) {
-    toggle.setAttribute('aria-expanded', String(open));
-    navigation.hidden = mobile.matches && !open;
+const menu = document.querySelector('.menu-toggle');
+const nav = document.getElementById('site-navigation');
+const narrow = matchMedia('(max-width: 1080px)');
+function showMenu(open) {
+  menu.hidden = !narrow.matches;
+  menu.setAttribute('aria-expanded', String(open));
+  nav.hidden = narrow.matches && !open;
+}
+showMenu(false);
+narrow.addEventListener('change', () => showMenu(false));
+menu.addEventListener('click', () => {
+  showMenu(nav.hidden);
+  if (!nav.hidden) nav.querySelector('a').focus();
+});
+document.addEventListener('click', event => {
+  if (narrow.matches && !menu.contains(event.target) && (!nav.contains(event.target) || event.target.closest('a'))) showMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    showMenu(false);
+    menu.focus();
   }
-
-  function updateLayout() {
-    toggle.hidden = !mobile.matches;
-    navigation.classList.toggle('js-menu', mobile.matches);
-    setMenu(false);
+});
+document.querySelectorAll('.file-table').forEach(form => {
+  const inputs = [...form.querySelectorAll('input')];
+  inputs.forEach(input => { input.disabled = false; });
+  const reset = form.querySelector('button');
+  reset.hidden = false;
+  function update() {
+    const files = inputs.filter(input => input.checked).map(input => input.value);
+    form.querySelector('[role=status]').textContent = files.length ? files.join(' · ') : 'No files match both tags. The link is still the same.';
   }
-
-  toggle.addEventListener('click', () => {
-    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+  form.addEventListener('change', update);
+  form.addEventListener('reset', event => {
+    event.preventDefault();
+    inputs.forEach(input => { input.checked = input.defaultChecked; });
+    update();
   });
+  update();
+});
 
-  navigation.addEventListener('click', (event) => {
-    if (mobile.matches && event.target.closest('a')) setMenu(false);
+for (const link of document.querySelectorAll('.enlarge')) {
+  link.addEventListener('click', event => {
+    if (!window.HTMLDialogElement || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const dialog = document.createElement('dialog');
+    dialog.setAttribute('aria-label', link.getAttribute('aria-label'));
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'button';
+    close.textContent = 'Close';
+    dialog.append(close, link.querySelector('img').cloneNode());
+    document.body.append(dialog);
+    dialog.addEventListener('close', () => { dialog.remove(); link.focus({ preventScroll: true }); });
+    dialog.addEventListener('click', e => { if (e.target === dialog || e.target === close) dialog.close(); });
+    dialog.showModal();
   });
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-      setMenu(false);
-      toggle.focus();
-    }
-  });
-
-  mobile.addEventListener('change', updateLayout);
-  updateLayout();
 }

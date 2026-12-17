@@ -16,11 +16,12 @@ Open `http://127.0.0.1:4321`. The build assembles the HTML and CSS in `dist/`, c
 
 ## Editing the site
 
-- Edit the homepage content in `src/hero.html`, `src/benefits.html`, and `src/sections.html`.
+- Edit the homepage and feature pages in `src/pages.mjs`. The opening and interactive file example are in `src/hero.html` and `src/example.html`.
 - Edit the shared header and footer in `src/header.html` and `src/footer.html`.
-- Edit the illustrative product UI in `src/preview.html` and `src/preview.css`. Keep the example data synthetic and distinguish planned features from verified product behavior.
+- The product captures in `public/images/` and `public/media/` use the application with synthetic files. Use only non-customer data when replacing them. Keep captions and transcripts in sync.
+- The individual features, use cases, comparison sources and storage copy are in `src/features.mjs` and `src/content.mjs`. Update support, security and storage guides in `src/resources.mjs`, policy text in `src/legal.mjs` and layout in `src/base.css`.
 - Place source images in `public/images/`. The official icon and wordmark are separate brand assets. Preserve their aspect ratios and original lettering. The wordmark uses one color throughout. Keep the mountain hero's mobile composition readable and preserve its description when replacing the photo.
-- Edit page titles, descriptions, and social metadata in `scripts/build.mjs`. Update `public/sitemap.xml` when adding indexable routes.
+- The build generates the sitemap and social metadata from each page’s path, title and description. The static output includes directory indexes for all content pages.
 
 ## Deployment
 
@@ -35,6 +36,6 @@ Review and commit the generated HTML, stylesheet, script, images, and metadata f
 
 ## Application and infrastructure
 
-The private `sharesurface-app` repository contains application work for `https://app.sharesurface.com`. The marketing site links to the private preview application and app login. Before publishing these links, verify both entry points on the public app. The marketing website has no AWS runtime dependency.
+The private `sharesurface-app` repository contains the app for `https://app.sharesurface.com`. Check the request form, login redirect and status page when publishing a coordinated release. The marketing website has no AWS runtime dependency.
 
-For future AWS application work, apply the tag `Project=sharesurface` to every taggable ShareSurface resource. The planned managed-storage design uses one S3 bucket per customer account and lets that account choose its data region.
+For future AWS application work, apply the tag `Project=sharesurface` to every taggable ShareSurface resource. Verify available managed regions, desktop compatibility and feature limits against the current app release before changing public claims.
