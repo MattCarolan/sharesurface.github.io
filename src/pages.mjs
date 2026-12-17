@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { comparison } from './comparison.mjs';
 import { features } from './features.mjs';
 import { scenarios, comparisons, storage, faq } from './content.mjs';
 
@@ -87,7 +88,7 @@ const categories = [
   ['Connect &amp; protect', ['sync','recovery','google-drive']]
 ];
 const compareLinks = `<div class="directory">${join(Object.entries(comparisons), ([slug,[name]])=>link('/compare/'+slug+'/', 'ShareSurface vs '+name))}</div>`;
-const call = `<section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>We approve a limited number of requests at a time. Currently free, with no credit card required.</p></div>${access}</div></section>`;
+const call = `<section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div>${access}</div></section>`;
 const pages = new Map();
 function page(slug, name, description, html, withCall = true) {
   const path = slug ? '/' + slug + '/' : '/';
@@ -124,13 +125,12 @@ page('use-cases','Use cases','See how to share project files, collect statements
   title('Use cases','What’s on your list?','Choose a task to see how it works.') +
   band(`<div class="cases">${join(scenarios,([audience,heading,body,keys])=>`<details><summary><span><small class="eyebrow">${audience}</small>${heading}</span></summary><p>${body}</p>${featureLinks(keys)}</details>`)}</div>`));
 page('compare','Compare file sharing services','Compare six file sharing workflows with ShareSurface using each provider’s own documentation.',
-  title('Comparisons','Which sharing workflow fits?','Pick a service to compare how you share and collect files.') +
-  band(compareLinks + '<p>Each guide covers a specific task. Sharing options can depend on the plan and administrator settings.</p>'));
+  comparison() + band('<h2 class="compact">Compare one on one</h2>' + compareLinks));
 for (const [slug, [name, task, other, ours, question, url, source, related]] of Object.entries(comparisons)) {
   const heading = 'ShareSurface vs '+name;
   page('compare/'+slug, heading, task + '. Compare how '+name+' and ShareSurface handle it.',
-    title('<a href="/compare/">Comparisons</a>',heading,task) +
-    band(`<div class="split compare"><div><h2>${name}</h2><p>${other}</p>${link(url, source)}</div><div><h2>ShareSurface</h2><p>${ours}</p>${featureLinks(related)}</div></div>`) +
+    comparison(slug) +
+    band(`<h2 class="comparison-task">${task}</h2><div class="split compare"><div><h3>${name}</h3><p>${other}</p>${link(url, source)}</div><div><h3>ShareSurface</h3><p>${ours}</p>${featureLinks(related)}</div></div>`) +
     band(block('Choosing between them',question,'ShareSurface is currently free and requires no credit card. Check the other provider’s current plan and administrator settings for your requirements.',link('/storage/','Compare storage choices')),'tint'));
 }
 

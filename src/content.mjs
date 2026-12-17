@@ -27,7 +27,7 @@ export const storage = [
 export const faq = [
   ['Do I need my own cloud account?', 'Only if you bring your own cloud storage. You can start with our fully managed cloud or share from your computer or server without a separate cloud account.'],
   ['What does ShareSurface cost?', 'ShareSurface is currently free. No credit card required. All three storage options are available to new accounts.'],
-  ['How do I get access?', '<a href="https://app.sharesurface.com/apply.html">Request access</a> with your email address. We approve a limited number of requests at a time. If approved, you’ll receive sign-in instructions and a temporary password that expires after seven days.'],
+  ['How do I get access?', '<a href="https://app.sharesurface.com/apply.html">Request access</a> with your email address. Approvals are limited. If approved, you’ll receive sign-in instructions and a temporary password valid for seven days.'],
   ['Does a client need a ShareSurface account?', 'A client invited by email to a live Surface can verify their email with a code and see matching cloud files without creating an account. Joining a workspace as a member requires an account.'],
   ['What happens when I remove a tag?', 'If a file no longer matches the Surface’s rules, it drops out of that view on refresh. The original file, other permissions and previously downloaded copies are unaffected.'],
   ['What if my computer is off?', 'Cloud files remain available. Live access to a folder on your computer requires it to be online. As the host, you can save selected files in a browser ahead of time. That browser still needs internet access and sign-in to check permissions.'],

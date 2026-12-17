@@ -35,7 +35,7 @@ page('security','Security FAQ','Learn about post-quantum protection in transit, 
   ])}${link('/contact/#security','Report a security issue')}</div><div class="protect-art" aria-hidden="true"></div></div>`));
 
 page('pricing','Pricing and access','ShareSurface is currently free. No credit card required. Request access with your email address.',
-  title('Pricing','ShareSurface is currently free.','No credit card required. We approve a limited number of requests at a time.',`<div class="actions">${access}${link('/help/#access','How access works')}</div>`) +
+  title('Pricing','ShareSurface is currently free.','No credit card required. Limited access by approval.',`<div class="actions">${access}${link('/help/#access','How access works')}</div>`) +
   band(`<div class="pricing-storage">${block('Included','All three storage options.','Use our Fully Managed Cloud, share using your Own Computer/Server Storage or bring your own Cloud Storage.')}${storageChoices}${link('/storage/','Compare storage options')}</div>`), false);
 
 page('downloads','Desktop downloads','Get ShareSurface for Windows or Mac through your signed-in workspace. Connect, sync and back up selected folders.',

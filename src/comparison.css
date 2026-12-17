@@ -1,0 +1,116 @@
+/* The feature and ShareSurface columns stay together while rivals scroll. */
+.comparison { padding:clamp(30px,3.5vw,54px) 0 30px; background:linear-gradient(#eff9fc, #fff 78%) }
+.comparison h1 { max-width:none; font-size:clamp(2.1rem,4.1vw,3.45rem) }
+.comparison h1 span { color:var(--teal) }
+.comparison .eyebrow a { text-decoration:none }
+.comparison .eyebrow a:hover { text-decoration:underline }
+.pair .shell { max-width:1000px }
+.matrix-tools,.matrix-tools p,.matrix-controls { display:flex; align-items:center; gap:7px }
+.matrix-tools { justify-content:space-between; margin:22px 0 13px }
+.matrix-tools p,.matrix-guide,.matrix-controls { font-size:.84rem; color:var(--text); font-weight:550 }
+.matrix-guide { margin:16px 0 0; max-width:none }
+.matrix-guide span { color:var(--teal); font-weight:700 }
+.matrix-controls button { display:grid; place-items:center; padding:0; width:40px; height:40px; background:white; border-radius:50%; border:1px solid #b7d6da; font-size:1.3rem }
+.matrix-controls button:disabled { color:#8da1ac; cursor:default; border-color:var(--line) }
+.matrix-controls [role=status] { min-width:4em; text-align:center; font-size:.78rem; font-variant-numeric:tabular-nums }
+.matrix-frame { border-radius:20px; border:1px solid #cddfe4; background:white; box-shadow:0 12px 32px -16px #1c495633; container-type:inline-size }
+.matrix-view {
+  --feature:23cqw; --brand:15cqw; --count:6;
+  --rival:calc((100cqw - var(--feature) - var(--brand)) / var(--count));
+  overflow-x:auto; border-radius:inherit; position:relative;
+  scroll-snap-type:x mandatory; scrollbar-width:thin;
+}
+.pair .matrix-view { --feature:42cqw; --brand:29cqw; --count:1 }
+.matrix-view:focus-visible { outline-offset:2px }
+.matrix { width:100%; min-width:0; border-collapse:separate; border-spacing:0; line-height:1.32; table-layout:fixed; text-align:center; font-size:.91rem }
+.matrix thead { background:#f2f7fa; color:var(--ink) }
+.matrix th,.matrix td { width:auto; vertical-align:middle; padding:8px 5px; height:64px; border-bottom:1px solid #deeaee }
+.matrix tbody tr:nth-child(even) { background:#f6fafb }
+.matrix .result-row { cursor:pointer }
+.matrix .result-row td { background:white }
+.matrix .result-row:hover > :is(th,td) { background:#f6fafb }
+.matrix th:first-child { width:var(--feature); position:sticky; left:0; z-index:1; text-align:left; padding:0 20px; background:white }
+.matrix thead th:first-child { background:#f2f7fa; color:#3a5363 }
+.matrix thead th { height:70px; font-size:.88rem; font-weight:790; letter-spacing:-.024em }
+.matrix thead th:nth-child(n+3) { width:var(--rival); scroll-snap-align:start; scroll-margin-left:calc(var(--feature) + var(--brand)) }
+.matrix thead th a { display:block; padding-block:12px; color:var(--ink); text-decoration:none; scroll-margin-left:calc(var(--feature) + var(--brand)) }
+.matrix thead th a:hover { color:var(--teal); text-decoration:underline }
+.matrix thead th a span { color:var(--teal); font-size:.76rem; margin-left:.22em }
+.matrix thead th:nth-child(2),.matrix .result-row td:nth-child(2) {
+  position:sticky; left:var(--feature); z-index:1; width:var(--brand); border-inline:1px solid #b5e5de;
+  background:#e2f8f3; border-bottom-color:#bbe5df;
+}
+.matrix thead th:nth-child(2) { background:#006776; color:white; border-color:transparent; font-size:1rem; letter-spacing:-.04em }
+.matrix thead small { display:block; margin-top:3px; color:#c1fbeb; font-weight:650; font-size:.7rem; letter-spacing:0 }
+.matrix thead th:nth-child(2) img { display:inline-block; vertical-align:middle; margin-right:6px; border-radius:6px; background:white; padding:2px }
+.matrix .result-row:hover td:nth-child(2) { background:#cff4ec }
+.matrix .result-row th { padding:0; font-weight:690 }
+.matrix .result-row th :is(button,span) { display:flex; justify-content:space-between; align-items:center; width:100%; color:var(--ink); text-align:left; gap:9px; font-weight:inherit; padding:13px 17px 13px 20px; min-height:60px }
+.matrix button:focus-visible,.matrix thead th a:focus-visible { outline-offset:-3px }
+.matrix .result-row button::after { content:'+'; color:var(--teal); font-size:1.27rem; font-weight:500; line-height:1 }
+.matrix .result-row button[aria-expanded=true]::after { content:'−' }
+.matrix td small { display:block; font-size:.68rem; margin-top:1px; color:#4b6172; font-weight:600 }
+.verdict { display:inline-grid; place-items:center; vertical-align:middle; width:28px; height:28px }
+.verdict.yes { color:#007b63 }
+.verdict.no { color:#b04b52 }
+.matrix .result-row td:nth-child(2) .yes { background:#00775f; color:white; border-radius:50% }
+.matrix .result-row td:nth-child(2) svg { width:19px }
+.matrix-tools .verdict { width:18px; height:18px }
+.matrix-tools svg { width:18px; height:18px }
+.matrix-tools .no { margin-left:12px }
+.matrix tbody tr:nth-last-child(2):has(+ [hidden]) > *,.matrix tbody tr:last-child td { border-bottom:0 }
+.matrix .notes-row td { padding:0; text-align:left }
+.notes-row dl { width:100cqw; margin:0; padding:12px 20px; position:sticky; left:0; color:var(--text); font-size:.86rem; line-height:1.55 }
+.notes-row dl div { display:grid; grid-template-columns:calc(var(--feature) - 20px) 1fr; padding:6px 0 }
+.notes-row dt { font-weight:720 }
+.notes-row dd { margin:0 }
+.comparison-task { font-size:clamp(1.65rem,3vw,2.4rem); margin-bottom:32px; max-width:38ch }
+.comparison + .band .section { padding-top:1.7rem }
+.pair + .band .section { max-width:1000px }
+@container (max-width:1150px) {
+  .matrix thead th { font-size:.8rem }
+  .overview .matrix thead th:nth-child(2) img { display:none }
+  .matrix thead th a span { display:none }
+  .matrix { font-size:.86rem }
+  .matrix .result-row th :is(button,span) { padding-inline:14px }
+  .matrix thead th:first-child { padding-inline:14px }
+}
+@container (max-width:979px) {
+  .overview .matrix-view { --feature:27cqw; --brand:17cqw; --count:4 }
+}
+@container (max-width:799px) {
+  .overview .matrix-view { --feature:30cqw; --brand:20cqw; --count:3 }
+  .matrix thead th:nth-child(2) { font-size:.9rem }
+}
+@container (max-width:649px) {
+  .pair .matrix thead th:nth-child(2) img { display:none }
+  .overview .matrix-view { --feature:34cqw; --brand:23cqw; --count:2 }
+  .matrix .result-row th :is(button,span),.matrix thead th:first-child { padding-inline:11px; gap:5px }
+  .notes-row dl { padding-inline:12px }
+  .notes-row dl div { grid-template-columns:1fr; gap:2px }
+}
+@container (max-width:469px) {
+  .overview .matrix-view,.pair .matrix-view { --feature:39cqw; --brand:31cqw; --count:1 }
+  .matrix th,.matrix td { padding:7px 3px; height:61px }
+  .matrix thead th { height:60px; font-size:.81rem }
+  .matrix thead th:nth-child(2) { font-size:.84rem }
+  .matrix .result-row th :is(button,span) { font-size:.8rem; padding-inline:9px; min-height:57px }
+  .matrix .result-row button::after { font-size:1rem }
+  .matrix td small { font-size:.65rem }
+}
+@media(max-width:600px) {
+  .comparison .shell { width:94% }
+  .comparison h1 { font-size:clamp(1.85rem,7.8vw,2.5rem) }
+  .comparison .eyebrow { font-size:.71rem; margin-bottom:8px }
+  .matrix-tools { margin:17px 0 10px; gap:4px }
+  .matrix-tools p,.matrix-guide { font-size:.77rem }
+  .overview .matrix-tools p { display:grid; grid-template-columns:auto auto; gap:2px 4px }
+  .matrix-tools .no { margin-left:0 }
+  .matrix-frame { border-radius:13px }
+  .matrix-guide { margin-top:13px }
+}
+@media(max-width:360px) {
+  .matrix-controls { gap:3px }
+  .matrix-controls button { width:34px; height:34px }
+  .matrix thead th { font-size:.74rem }
+}

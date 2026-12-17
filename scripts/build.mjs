@@ -7,11 +7,11 @@ const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
 const domain = 'https://sharesurface.com';
 const read = async path => (await readFile(new URL(path, root), 'utf8')).replaceAll('\r\n', '\n');
-const [head, header, footer, base, visual, faqStyles, navigation, faqScript] = await Promise.all([
-  'src/head.html','src/header.html','src/footer.html','src/base.css','src/visual.css','src/faq.css','public/navigation.js','src/faq.js'
+const [head, header, footer, base, visual, faqStyles, comparisonStyles, navigation, faqScript, comparisonScript] = await Promise.all([
+  'src/head.html','src/header.html','src/footer.html','src/base.css','src/visual.css','src/faq.css','src/comparison.css','public/navigation.js','src/faq.js','src/comparison.js'
 ].map(read));
-const css = [base, visual, faqStyles].join('\n');
-const script = [navigation, faqScript].join('\n');
+const css = [base, visual, faqStyles, comparisonStyles].join('\n');
+const script = [navigation, faqScript, comparisonScript].join('\n');
 const rev = value => createHash('sha256').update(value).digest('hex').slice(0,12);
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const output = new Map([['site.css', css],['navigation.js', script]]);
