@@ -8,7 +8,8 @@ document.querySelectorAll('.faq-explorer').forEach(root => {
   const fillers = new Set(words('a an are can do does for how i in is it my of on the to what when where you'));
   const aliases = {
     pricing: 'price pricing fees payment charge how much',
-    invitation: 'signup login join invitation registration access apply approval',
+    access: 'signup login join registration access apply approval',
+    'post-quantum': 'security encryption quantum computing cryptography TLS 1.3 X25519 ML-KEM-768 X25519MLKEM768 PQC',
     signing: 'esign esignature signatures sign signature',
     'find-files': 'smart search find discover filename full text',
     editing: 'collaboration word excel docs editing',
@@ -53,7 +54,9 @@ document.querySelectorAll('.faq-explorer').forEach(root => {
     input.focus();
   });
   function openLinkedAnswer() {
-    const match = rows.find(({ row }) => row.id === location.hash.slice(1));
+    const fragment = location.hash.slice(1);
+    const target = fragment === 'invitation' ? 'access' : fragment === 'aws' ? 'cloud-account' : fragment;
+    const match = rows.find(({ row }) => row.id === target);
     if (!match) return;
     selected = filters[0];
     input.value = '';

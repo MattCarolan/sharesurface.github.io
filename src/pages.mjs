@@ -77,9 +77,9 @@ const tiles = `<div class="tiles">${join(highlights, ([key,label])=>
     <div class="popup-copy"><p class="eyebrow">${label}</p><h2 id="title-${key}">${headline}</h2><p>${body}</p>
     <div class="related">${link('/features/'+key+'/', 'Explore '+features[key][0])}${link(url, action)}</div></div>
   </dialog>`)}`;
-const storageChoices = `<div class="locations">${join(storage, ([heading, body], i) =>
+const storageChoices = `<div class="locations">${join(storage, ([heading, body]) =>
   `<details><summary><span class="location-art" aria-hidden="true"></span>${heading}${plus}</summary>
-  <p>${body}${i === 2 ? ' AWS charges apply to your account.' : ''}</p></details>`)}</div>`;
+  <p>${body}</p></details>`)}</div>`;
 const headingRow = (heading, action) => `<div class="heading-row"><h2>${heading}</h2>${action}</div>`;
 const categories = [
   ['Organise &amp; share', ['tags','workspaces','requests','embedding']],
@@ -87,7 +87,7 @@ const categories = [
   ['Connect &amp; protect', ['sync','recovery','google-drive']]
 ];
 const compareLinks = `<div class="directory">${join(Object.entries(comparisons), ([slug,[name]])=>link('/compare/'+slug+'/', 'ShareSurface vs '+name))}</div>`;
-const call = `<section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>We’re inviting new users selectively. Currently free, with no credit card required.</p></div>${access}</div></section>`;
+const call = `<section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>We approve a limited number of requests at a time. Currently free, with no credit card required.</p></div>${access}</div></section>`;
 const pages = new Map();
 function page(slug, name, description, html, withCall = true) {
   const path = slug ? '/' + slug + '/' : '/';
@@ -95,7 +95,7 @@ function page(slug, name, description, html, withCall = true) {
   pages.set(path, { title: slug ? name + ' | ShareSurface' : name, description, body: html + (withCall ? call : '') });
 }
 
-page('', 'ShareSurface | File sharing, on your terms', 'Work with files on your computer, in your own Amazon S3 bucket or in ShareSurface-managed storage. Share live collections with people and control AI access.',
+page('', 'ShareSurface | File sharing, on your terms', 'Share files from our fully managed cloud, your computer or server, or your own cloud storage. Share live collections with people and control AI access.',
 
   hero + tour +
   band(headingRow('Explore ShareSurface',link('/features/','All '+Object.keys(features).length+' features')) + tiles, 'highlights', 'people-and-ai') +
@@ -131,7 +131,7 @@ for (const [slug, [name, task, other, ours, question, url, source, related]] of 
   page('compare/'+slug, heading, task + '. Compare how '+name+' and ShareSurface handle it.',
     title('<a href="/compare/">Comparisons</a>',heading,task) +
     band(`<div class="split compare"><div><h2>${name}</h2><p>${other}</p>${link(url, source)}</div><div><h2>ShareSurface</h2><p>${ours}</p>${featureLinks(related)}</div></div>`) +
-    band(block('Choosing between them',question,'ShareSurface is currently free and requires no credit card. If you bring your own S3 bucket, your AWS costs still apply. Check the other provider’s current plan and administrator settings for your requirements.',link('/storage/','Compare storage choices')),'tint'));
+    band(block('Choosing between them',question,'ShareSurface is currently free and requires no credit card. Check the other provider’s current plan and administrator settings for your requirements.',link('/storage/','Compare storage choices')),'tint'));
 }
 
 export { storageChoices, folds, pages, page, title, band, block, list, access, contact, video, shot, link };

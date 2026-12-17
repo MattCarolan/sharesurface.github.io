@@ -42,7 +42,7 @@ export const features = {
   ], 'surfaces tags search'],
   recovery: ['Backup and recovery', 'Back up selected files and recover earlier versions when plans change.', '', [
     ['Choose what to protect', 'Use the desktop app to select backup sources and a destination. Check that the computer is connected when the backup is scheduled.'],
-    ['Recover a cloud file', 'Check Trash or version history. Where available, Restore as lets you recover a copy alongside the current file. Recovery on your own S3 bucket requires versioning and the right permissions.'],
+    ['Recover a cloud file', 'Check Trash or version history. Where available, Restore as lets you recover a copy alongside the current file. To recover files in your own cloud storage, you need versioning and the right permissions.'],
     ['Recover a computer file', 'Check Version History and the desktop Trash for earlier protected saves and deletions. Availability depends on the host and the copies it still holds.']
   ], 'sync docs workspaces'],
   sync: ['Desktop sync', 'Keep selected folders in sync across computers or with cloud storage.', 'files', [

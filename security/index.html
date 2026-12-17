@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Security and access | ShareSurface</title>
-  <meta name="description" content="Control workspace access, link permissions, AI connections, storage location and desktop encryption.">
+  <title>Security FAQ | ShareSurface</title>
+  <meta name="description" content="Learn about post-quantum protection in transit, desktop file encryption, access controls and privacy.">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://sharesurface.com/security/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ShareSurface">
-  <meta property="og:title" content="Security and access | ShareSurface">
-  <meta property="og:description" content="Control workspace access, link permissions, AI connections, storage location and desktop encryption.">
+  <meta property="og:title" content="Security FAQ | ShareSurface">
+  <meta property="og:description" content="Learn about post-quantum protection in transit, desktop file encryption, access controls and privacy.">
   <meta property="og:url" content="https://sharesurface.com/security/">
   <meta property="og:image" content="https://sharesurface.com/images/social.jpg">
   <meta property="og:image:alt" content="A laptop user above a sunlit alpine valley">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Security and access | ShareSurface">
-  <meta name="twitter:description" content="Control workspace access, link permissions, AI connections, storage location and desktop encryption.">
+  <meta name="twitter:title" content="Security FAQ | ShareSurface">
+  <meta name="twitter:description" content="Learn about post-quantum protection in transit, desktop file encryption, access controls and privacy.">
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=f49af51f0277">
-  <script defer src="/navigation.js?v=b11c90ba0bf9"></script>
+  <link rel="stylesheet" href="/site.css?v=f155941ee89a">
+  <script defer src="/navigation.js?v=693118698252"></script>
 </head>
 
 <body>
@@ -51,12 +51,13 @@
 </header>
 
 <main id="main-content" tabindex="-1">
-<div class="page-title"><div class="shell"><p class="eyebrow">Security</p><h1>Who gets access?</h1><p class="lead">Set permissions for people, devices and AI tools.</p></div></div><section class="band "><div class="shell section"><div class="split"><div><div class="folds"><details><summary>Verified invitations</summary><p>ShareSurface uses Amazon Cognito for sign-in. External Surface recipients verify their email with a code. Choose what they can do and when their invitation expires.</p></details>
-<details><summary>Read-only AI access</summary><p>Approve each client and inspect the text files it can read. Live rules can include future matches. <a href="/features/ai/">Explore AI connections</a>.</p></details>
-<details><summary>Desktop encryption</summary><p>Workspace owners can encrypt files and approve additional devices. Keep the recovery key separate. Resetting your password won’t recover encrypted files.</p></details>
-<details><summary>Storage permissions</summary><p>Choose the folders your computer serves. For your S3 bucket, restrict access to a prefix and allow writes only when needed.</p></details>
-<details><summary>Data location</summary><p>You choose where managed files live. Account records, permission checks and transfers may use other regions. See the <a href="/privacy/">privacy policy</a>.</p></details>
-<details><summary>Revoking access</summary><p>Review workspace membership, shared links, public embeds and AI connections separately. Revoking a grant leaves other permissions and existing downloads intact.</p></details></div><a class="arrow" href="/contact/#security">Report a security issue</a></div><div class="protect-art" aria-hidden="true"></div></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>We’re inviting new users selectively. Currently free, with no credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
+<div class="page-title"><div class="shell"><p class="eyebrow">Security FAQ</p><h1>How we protect your files</h1><p class="lead">Explore encryption and access controls for your files, devices and AI tools.</p></div></div><section class="band "><div class="shell section"><div class="split"><div><div class="folds"><details id="post-quantum"><summary>How do you protect against quantum attacks?</summary><p>Our website and web app support hybrid post-quantum key exchange. On compatible connections, this helps protect traffic recorded today from decryption by future quantum computers.</p><p>We verified hybrid TLS 1.3 connections to our website and web app. Before a server release, we test the app and selected cloud services for <a href="https://www.rfc-editor.org/rfc/rfc10024.html#section-4">X25519 with ML-KEM-768</a>.</p><p>Support depends on the device and connection. Hybrid key exchange doesn’t cover every sign-in or internal connection. Stored files and digital signatures use separate safeguards.</p></details>
+<details><summary>How do you verify recipients?</summary><p>External recipients verify their email with a code before opening a shared Surface. You choose what they can do and when their access expires.</p></details>
+<details><summary>What can an AI tool read?</summary><p>Approve each client and inspect the text files it can read. Live rules can include future matches. <a href="/features/ai/">Explore AI connections</a>.</p></details>
+<details><summary>Can I encrypt workspace files?</summary><p>Workspace owners can encrypt files in the desktop app and approve additional devices. Keep the recovery key separate. Resetting your password won’t recover encrypted files.</p></details>
+<details><summary>How do I limit storage access?</summary><p>Choose which folders your computer shares. For your own cloud storage, restrict access to a folder and allow writes only when needed.</p></details>
+<details><summary>Where does my data go?</summary><p>You choose where managed files live. Account records, permission checks and transfers may use other regions. See the <a href="/privacy/">privacy policy</a>.</p></details>
+<details><summary>Can I revoke access?</summary><p>Yes. Review workspace membership, shared links, public embeds and AI connections separately. Revoking a grant leaves other permissions and existing downloads intact.</p></details></div><a class="arrow" href="/contact/#security">Report a security issue</a></div><div class="protect-art" aria-hidden="true"></div></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>We approve a limited number of requests at a time. Currently free, with no credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="shell">

@@ -213,7 +213,7 @@ details p { padding:0 0 1.3em }
 .hero .button:first-child { background:#007581 }
 .hero .button:first-child:hover { background:#005664 }
 .watch { border-color:#aecddf; color:var(--ink); gap:.46rem }
-.access-note { font-size:clamp(.77rem,1.03vw,.9rem); letter-spacing:.003em; margin-top:1rem; font-weight:630; color:#244459 }
+.access-note { font-size:clamp(.77rem,1.03vw,.9rem); letter-spacing:.003em; margin-top:1rem; font-weight:630; line-height:1.65; color:#244459 }
 .access-note span { margin-inline:.25em }
 @media(min-width:1680px) {
   .hero-inner { width:83%; max-width:1680px }
@@ -369,6 +369,10 @@ html:has(dialog[open]) { overflow:hidden }
 .locations details:nth-child(3) .location-art { background-position:left bottom }
 .protect-art { background-position:right bottom; width:min(100%,350px); margin:auto }
 .locations+.folds { margin-top:2rem; max-width:none }
+.folds details p+p { margin-top:0 }
+.pricing-storage .intro,.pricing-storage .intro p { max-width:100% }
+.pricing-storage .locations { margin-block:1.5rem .55rem }
+.page-title .actions .arrow { margin:0 .5rem }
 .answers { align-items:start }
 .answers .questions { margin:0 }
 .folds { max-width:850px }
@@ -388,6 +392,10 @@ summary:hover, details[open]>summary { color:var(--teal) }
 .cases .eyebrow { display:block; font-size:.71rem; margin-bottom:6px }
 .cases .related { margin:0 0 1.5rem }
 .cases details p { padding-bottom:.5rem }
+@media(min-width:971px) {
+  .locations summary { gap:12px; font-size:clamp(1rem,1.35vw,1.12rem) }
+  .location-art { width:26% }
+}
 @media(max-width:970px) {
   .locations { grid-template-columns:1fr; gap:.75rem }
   .locations summary { padding:6px 16px 6px 10px; font-size:1.1rem; gap:18px }

@@ -63,6 +63,8 @@ ${footer}
 const assets = new Set(['images/social.jpg', ...Array.from(css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g), m => m[1])]);
 for (const [path, html] of routes) {
   if (/\{\{|\u2014|&(?:mdash|#8212|#x2014);|\b(?:beta|demo|preview)\b/i.test(html)) throw Error('Review public copy on ' + path);
+  if (/\b(?:by invitation|invitation.only|request an invitation|provider fees)\b/i.test(html)) throw Error('Review access and pricing copy on ' + path);
+  if (path !== '/privacy/' && /\b(?:AWS|Amazon|S3)\b/i.test(html)) throw Error('Keep storage marketing provider-neutral on ' + path);
   if ((html.match(/<h1\b/g) || []).length !== 1) throw Error('Check page title on ' + path);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   if (ids.length !== new Set(ids).size) throw Error('Duplicate ID on ' + path);

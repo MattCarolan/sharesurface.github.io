@@ -7,18 +7,25 @@ const topics = {
   storage: 'Storage',
   sharing: 'Sharing',
   files: 'File tools',
-  ai: 'AI &amp; privacy'
+  ai: 'AI &amp; privacy',
+  security: 'Security'
 };
+
+export const quantum = [
+  'How do you protect against quantum attacks?',
+  'Our website and web app support hybrid post-quantum key exchange. On compatible connections, this helps protect traffic recorded today from decryption by future quantum computers.'
+];
 
 const questions = [
   ['pricing', 'access', faq[1], '/pricing/', 'Pricing details'],
   ['files', 'storage', [
     'Where can I keep my files?',
-    'Use ShareSurface-managed storage, connect a folder on a Windows PC or Mac, or bring your own Amazon S3 bucket. All three options are available to new accounts.'
+    'Choose our fully managed cloud, share from your computer or a compatible server, or bring your own supported cloud storage. You can combine all three in one workspace.'
   ], '/storage/', 'Compare storage options'],
   ['clients', 'sharing', faq[3], '/features/surfaces/', 'Explore Surfaces'],
   ['ai-access', 'ai', faq[6], '/features/ai/', 'Manage AI connections'],
-  ['invitation', 'access', faq[2], '/contact/', 'Get help with access'],
+  ['access', 'access', faq[2], '/contact/', 'Get help with access'],
+  ['post-quantum', 'security', quantum, '/security/#post-quantum', 'What we test and where it applies'],
   ['find-files', 'files', [
     'Can I search inside documents?',
     'Yes. Enter a phrase in Discover to see matches inside supported files. Some file types and sizes only support searches by name or metadata.'
@@ -39,7 +46,7 @@ const questions = [
     'How does a Surface work?',
     'A Surface collects files by tag. For example, tag a file with both Acme and Approved to add it to a collection that requires both. A client with a live invitation sees matching cloud files when they refresh the same link.'
   ], '/#how-it-works', 'Try changing a tag'],
-  ['aws', 'storage', faq[0], '/guides/', 'Set up storage'],
+  ['cloud-account', 'storage', faq[0], '/guides/', 'Set up storage'],
   ['regions', 'storage', [
     'Can I choose a storage region?',
     'Yes. Choose a managed file region in Canada, the United States, Australia, Germany, Japan or India. Account records and some processing can take place outside your chosen file region.'
@@ -55,7 +62,7 @@ const questions = [
     'How do I disconnect an AI tool?',
     'Open AI connections in Settings. Revoke one approved client or remove the connection to stop future access for all its clients. The AI provider may retain material it has already received.'
   ], '/security/', 'Review access controls'],
-  ['encryption', 'ai', [
+  ['encryption', 'security', [
     'Can I encrypt workspace files?',
     'Yes. The workspace owner can set up encrypted files in the Windows or Mac app and approve devices. Keep the recovery key separate from your files. A password reset cannot restore the key.'
   ], '/security/', 'Explore security']

@@ -19,8 +19,8 @@
   <meta name="twitter:description" content="Find answers about sign-in, invitations, storage and file access. Contact ShareSurface support.">
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=f49af51f0277">
-  <script defer src="/navigation.js?v=b11c90ba0bf9"></script>
+  <link rel="stylesheet" href="/site.css?v=f155941ee89a">
+  <script defer src="/navigation.js?v=693118698252"></script>
 </head>
 
 <body>
@@ -70,7 +70,8 @@
 <button type="button" data-filter="storage" aria-pressed="false" aria-controls="faq-list">Storage</button>
 <button type="button" data-filter="sharing" aria-pressed="false" aria-controls="faq-list">Sharing</button>
 <button type="button" data-filter="files" aria-pressed="false" aria-controls="faq-list">File tools</button>
-<button type="button" data-filter="ai" aria-pressed="false" aria-controls="faq-list">AI &amp; privacy</button></div>
+<button type="button" data-filter="ai" aria-pressed="false" aria-controls="faq-list">AI &amp; privacy</button>
+<button type="button" data-filter="security" aria-pressed="false" aria-controls="faq-list">Security</button></div>
       <div class="faq-results">
         <div class="faq-summary">
           <h2>All questions</h2>
@@ -78,12 +79,12 @@
         </div>
         <div id="faq-list"><details id="pricing" data-topic="access">
       <summary>What does ShareSurface cost?</summary>
-      <p>ShareSurface is currently free. No credit card is required. If you choose your own S3 bucket, AWS bills your account for its services. Other providers you use may have their own fees.</p>
+      <p>ShareSurface is currently free. No credit card required. All three storage options are available to new accounts.</p>
       <a href="/pricing/">Pricing details <span aria-hidden="true">→</span></a>
     </details>
 <details id="files" data-topic="storage">
       <summary>Where can I keep my files?</summary>
-      <p>Use ShareSurface-managed storage, connect a folder on a Windows PC or Mac, or bring your own Amazon S3 bucket. All three options are available to new accounts.</p>
+      <p>Choose our fully managed cloud, share from your computer or a compatible server, or bring your own supported cloud storage. You can combine all three in one workspace.</p>
       <a href="/storage/">Compare storage options <span aria-hidden="true">→</span></a>
     </details>
 <details id="clients" data-topic="sharing">
@@ -96,10 +97,15 @@
       <p>You choose what each AI client can read. It can access eligible text in the Surfaces or hosted folder you connect, including future matches. In AI connections, choose View accessible files to check the list. You can revoke access there.</p>
       <a href="/features/ai/">Manage AI connections <span aria-hidden="true">→</span></a>
     </details>
-<details id="invitation" data-topic="access">
+<details id="access" data-topic="access">
       <summary>How do I get access?</summary>
-      <p>We’re accepting a limited number of new users. <a href="https://app.sharesurface.com/apply.html">Request access</a> with your email. If accepted, you’ll receive sign-in instructions. Your temporary password expires after seven days.</p>
+      <p><a href="https://app.sharesurface.com/apply.html">Request access</a> with your email address. We approve a limited number of requests at a time. If approved, you’ll receive sign-in instructions and a temporary password that expires after seven days.</p>
       <a href="/contact/">Get help with access <span aria-hidden="true">→</span></a>
+    </details>
+<details id="post-quantum" data-topic="security">
+      <summary>How do you protect against quantum attacks?</summary>
+      <p>Our website and web app support hybrid post-quantum key exchange. On compatible connections, this helps protect traffic recorded today from decryption by future quantum computers.</p>
+      <a href="/security/#post-quantum">What we test and where it applies <span aria-hidden="true">→</span></a>
     </details>
 <details id="find-files" data-topic="files">
       <summary>Can I search inside documents?</summary>
@@ -126,9 +132,9 @@
       <p>A Surface collects files by tag. For example, tag a file with both Acme and Approved to add it to a collection that requires both. A client with a live invitation sees matching cloud files when they refresh the same link.</p>
       <a href="/#how-it-works">Try changing a tag <span aria-hidden="true">→</span></a>
     </details>
-<details id="aws" data-topic="storage">
-      <summary>Do I need an AWS account?</summary>
-      <p>Only if you choose your own Amazon S3 bucket. You can start with ShareSurface-managed storage or connect a folder on your computer without an AWS account.</p>
+<details id="cloud-account" data-topic="storage">
+      <summary>Do I need my own cloud account?</summary>
+      <p>Only if you bring your own cloud storage. You can start with our fully managed cloud or share from your computer or server without a separate cloud account.</p>
       <a href="/guides/">Set up storage <span aria-hidden="true">→</span></a>
     </details>
 <details id="regions" data-topic="storage">
@@ -161,7 +167,7 @@
       <p>Open AI connections in Settings. Revoke one approved client or remove the connection to stop future access for all its clients. The AI provider may retain material it has already received.</p>
       <a href="/security/">Review access controls <span aria-hidden="true">→</span></a>
     </details>
-<details id="encryption" data-topic="ai">
+<details id="encryption" data-topic="security">
       <summary>Can I encrypt workspace files?</summary>
       <p>Yes. The workspace owner can set up encrypted files in the Windows or Mac app and approve devices. Keep the recovery key separate from your files. A password reset cannot restore the key.</p>
       <a href="/security/">Explore security <span aria-hidden="true">→</span></a>
