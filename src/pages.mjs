@@ -6,7 +6,7 @@ import { scenarios, comparisons, storage, faq } from './content.mjs';
 const fragment = async name => (await readFile(new URL(name + '.html', import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
 const [hero, example] = await Promise.all(['hero', 'example'].map(fragment));
 const access = '<a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a>';
-const contact = '<a href="mailto:support@sharesurface.com">support@sharesurface.com</a>';
+const contact = '<a href="/contact/">submit a support ticket</a>';
 const link = (url, label) => `<a class="arrow" href="${url}">${label}</a>`;
 const join = (rows, render) => rows.map(render).join('\n');
 const pictures = {

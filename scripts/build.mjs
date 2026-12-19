@@ -66,10 +66,10 @@ for (const [path, html] of routes) {
   if (/\b(?:by invitation|invitation.only|request an invitation|provider fees)\b/i.test(html)) throw Error('Review access and pricing copy on ' + path);
   if (path !== '/privacy/' && /\b(?:AWS|Amazon|S3)\b/i.test(html)) throw Error('Keep storage marketing provider-neutral on ' + path);
   if ((html.match(/<h1\b/g) || []).length !== 1) throw Error('Check page title on ' + path);
+  if (/mailto:|[\w.+%-]+@[\w.-]+\.[a-z]{2,}/i.test(html)) throw Error('Public email address on ' + path);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   if (ids.length !== new Set(ids).size) throw Error('Duplicate ID on ' + path);
   for (const [, dest] of html.matchAll(/\b(?:href|src|srcset|poster)="([^"]+)"/g)) {
-    if (dest.startsWith('mailto:') && dest !== 'mailto:support@sharesurface.com') throw Error('Check contact ' + dest);
     const url = new URL(dest,domain + path);
     if (url.origin !== domain) continue;
     if (routes.has(url.pathname)) {

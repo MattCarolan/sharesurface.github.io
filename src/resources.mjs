@@ -52,7 +52,7 @@ page('about','About ShareSurface','The story of ShareSurface, which began in 201
   band(`<div class="split">${list([
     ['It started in 2013', 'Cloud storage still left us hunting through folders for the right version of a file.'],
     ['One brief, three audiences', 'We rebuilt ShareSurface so a design brief could appear in team, client and launch collections. Just change the tags.'],
-    ['Vancouver, Canada', `Untitled Software operates ShareSurface. Reach us at ${contact}.`]
+    ['Vancouver, Canada', `Untitled Software operates ShareSurface. For help, sign in to ${contact}.`]
   ])}${shot('surfaces')}</div>`));
 
 page('guides','How-to guides','Watch a client handover and learn to connect storage, share a Surface, restore a version and approve AI access.',
@@ -61,11 +61,11 @@ page('guides','How-to guides','Watch a client handover and learn to connect stor
 page('help','FAQ and help centre','Find answers about sign-in, invitations, storage and file access. Contact ShareSurface support.',
   helpPage(),false);
 page('contact','Contact and support','Get help from Untitled Software with ShareSurface access, storage, privacy or security questions.',
-  title('Contact','Talk to support',`Email ${contact} or sign in and choose Help Desk, then New ticket.`) +
+  title('Contact','Submit a support ticket','Sign in to ShareSurface, open <strong>Help Desk</strong> and select <strong>New ticket</strong>.','<div class="actions"><a class="button" href="https://app.sharesurface.com/">Sign in to ShareSurface</a></div>') +
   band(folds([
     ['Account and product help', 'Include your operating system, the time of the issue and any error message. Leave out passwords, verification codes, recovery keys and private files.'],
-    ['Report a security issue', `Email ${contact} with “Security” in the subject line. Describe the affected feature and what you observed. Redact sensitive details and ask how to transfer any private evidence before sending it.`,'security'],
-    ['Privacy requests', `Email ${contact} with “Privacy” in the subject line. Include the account or workspace involved and the request you want us to consider. See our <a href="/privacy/">privacy policy</a>.`],
+    ['Report a security issue', `Start your ticket subject with “Security”. Describe the affected feature and what you observed. Redact sensitive details and ask how to transfer any private evidence before sending it.`,'security'],
+    ['Privacy requests', `Start your ticket subject with “Privacy”. Include the account or workspace involved and the request you want us to consider. See our <a href="/privacy/">privacy policy</a>.`],
     ['Service status', 'Check whether your browser can reach the <a href="https://app.sharesurface.com/status.html">ShareSurface app</a>.']
   ]) + link('/help/','Search the FAQ')),false);
 page('updates','What’s new','Recent improvements to ShareSurface storage, editing, recovery and file browsing.',
