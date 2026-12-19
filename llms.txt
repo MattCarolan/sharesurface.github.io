@@ -1,0 +1,65 @@
+# ShareSurface
+
+> Share files from our fully managed cloud, your computer or server, or your own cloud storage. Share live collections with people and control AI access.
+
+A Surface is a collection selected by tags. Live sharing can include future matches. File storage regions do not determine where all processing happens. See the Trust Center for scope and limitations.
+
+## Product and access
+
+- [ShareSurface](https://sharesurface.com/) Share files from our fully managed cloud, your computer or server, or your own cloud storage. Share live collections with people and control AI access.
+- [Pricing and access](https://sharesurface.com/pricing/) ShareSurface is currently free. No credit card required. Request access with your email address.
+- [Storage options](https://sharesurface.com/storage/) Compare fully managed cloud storage, your computer or server and your own cloud storage. See available managed storage regions.
+- [Desktop downloads](https://sharesurface.com/downloads/) Get ShareSurface for Windows or Mac through your signed-in workspace. Connect, sync and back up selected folders.
+- [How-to guides](https://sharesurface.com/guides/) Watch a client handover and learn to connect storage, share a Surface, restore a version and approve AI access.
+- [FAQ and help centre](https://sharesurface.com/help/) Find answers about sign-in, invitations, storage and file access. Contact ShareSurface support.
+- [What’s new](https://sharesurface.com/updates/) Recent improvements to ShareSurface storage, editing, recovery and file browsing.
+
+## Security and privacy
+
+- [Trust Center for security, privacy and data residency](https://sharesurface.com/trust/) Review ShareSurface storage regions, encryption, SAML, SCIM, external sharing, recovery and AI access. Download the vendor security questionnaire.
+- [Security FAQ](https://sharesurface.com/security/) Learn about post-quantum protection in transit, desktop file encryption, access controls and privacy.
+- [Security Center for workspace administrators](https://sharesurface.com/security/center/) Set up passkey MFA, approved email domains, sharing rules, activity alerts, audit exports, retention dates and legal holds in ShareSurface.
+- [Privacy policy](https://sharesurface.com/privacy/) Privacy policy for ShareSurface, operated by Untitled Software in Vancouver, British Columbia, Canada.
+- [Terms of use](https://sharesurface.com/terms/) Terms of use for ShareSurface, operated by Untitled Software in Vancouver, British Columbia, Canada.
+- [Contact and support](https://sharesurface.com/contact/) Get help from Untitled Software with ShareSurface access, storage, privacy or security questions.
+- [About ShareSurface](https://sharesurface.com/about/) The story of ShareSurface, which began in 2013 and is operated by Untitled Software in Vancouver, Canada.
+
+## Workflows
+
+- [Use cases](https://sharesurface.com/use-cases/) See how to share project files, collect statements, maintain a press kit and connect an AI client.
+- [File sharing by industry](https://sharesurface.com/industries/) Try file sharing examples for accounting, law, financial advice, architecture, engineering, consulting and creative work. Review the controls each workflow needs.
+- [File sharing for accountants](https://sharesurface.com/industries/accounting/) Collect statements through an upload-only link. Keep working papers in a client workspace and send back a month-end package through a separate link.
+- [Document sharing for law firms](https://sharesurface.com/industries/law-firms/) Separate matter files, collect evidence from a client and share selected documents with a reviewer for a limited time.
+- [File sharing for financial advisors](https://sharesurface.com/industries/financial-advisors/) Gather documents before a client meeting and give the client one link for the reports you approve after each review.
+- [File sharing for architects and engineers](https://sharesurface.com/industries/architecture-engineering/) Give contractors a link to the latest issued drawing set. Keep working files in project storage and remove superseded PDFs from the live collection.
+- [Client file sharing for consultants](https://sharesurface.com/industries/consulting/) Draft a report with your team, send approved PDFs to a client and decide exactly which research notes an AI assistant can read.
+- [Asset sharing for creative agencies](https://sharesurface.com/industries/creative-agencies/) Give a client a private review link and publish a separate collection for the press. Update each collection by changing the tags on your cloud files.
+
+## Features
+
+- [Features](https://sharesurface.com/features/) Explore Surfaces, document editing, storage, collaboration, automation and controlled AI access.
+- [Surfaces](https://sharesurface.com/features/surfaces/) Share one collection that updates as files gain or lose tags.
+- [Tags](https://sharesurface.com/features/tags/) Organise a file by client, project and status without moving it.
+- [Discover](https://sharesurface.com/features/search/) Find files by their contents, related words, names and tags.
+- [Docs](https://sharesurface.com/features/docs/) Write and edit Word documents and text files in your browser.
+- [Spreadsheets](https://sharesurface.com/features/spreadsheets/) Build and update workbooks alongside the files behind the numbers.
+- [ShareSurface Sign](https://sharesurface.com/features/sign/) Prepare PDFs, collect signatures and verify completed documents.
+- [Automations](https://sharesurface.com/features/automations/) Tag incoming files and schedule recurring work.
+- [AI connections](https://sharesurface.com/features/ai/) Give each approved AI client read-only access to selected text.
+- [Backup and recovery](https://sharesurface.com/features/recovery/) Back up selected files and recover earlier versions when plans change.
+- [Desktop sync](https://sharesurface.com/features/sync/) Keep selected folders in sync across computers or with cloud storage.
+- [Client workspaces](https://sharesurface.com/features/workspaces/) Separate personal files, client projects and team access under one account.
+- [My Receipts](https://sharesurface.com/features/receipts/) Scan receipts, capture expenses and keep evidence with each entry.
+- [Website embeds](https://sharesurface.com/features/embedding/) Publish an up-to-date library of downloads on your own website.
+- [File requests](https://sharesurface.com/features/requests/) Collect files through an upload-only invitation.
+- [Google Drive import](https://sharesurface.com/features/google-drive/) Copy selected Google Drive files into the storage you choose.
+
+## Comparisons
+
+- [Compare file sharing services](https://sharesurface.com/compare/) Compare six file sharing workflows with ShareSurface using each provider’s own documentation.
+- [ShareSurface vs Dropbox](https://sharesurface.com/compare/dropbox/) Sharing a folder of deliverables. Compare how Dropbox and ShareSurface handle it.
+- [ShareSurface vs Google Drive](https://sharesurface.com/compare/google-drive/) Collaborating on a draft. Compare how Google Drive and ShareSurface handle it.
+- [ShareSurface vs OneDrive](https://sharesurface.com/compare/onedrive/) Keeping the client and the team in sync. Compare how OneDrive and ShareSurface handle it.
+- [ShareSurface vs Nextcloud](https://sharesurface.com/compare/nextcloud/) Collecting files without exposing other submissions. Compare how Nextcloud and ShareSurface handle it.
+- [ShareSurface vs Box](https://sharesurface.com/compare/box/) Working with a long-term client. Compare how Box and ShareSurface handle it.
+- [ShareSurface vs WeTransfer](https://sharesurface.com/compare/wetransfer/) Sending a delivery or keeping a link current. Compare how WeTransfer and ShareSurface handle it.

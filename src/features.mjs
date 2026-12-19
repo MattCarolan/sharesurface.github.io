@@ -53,7 +53,7 @@ export const features = {
   workspaces: ['Client workspaces', 'Separate personal files, client projects and team access under one account.', 'surfaces', [
     ['Give each client a home', 'Create a workspace for each project or organisation. Select the right workspace before connecting storage or inviting members. Your personal storage remains separate.'],
     ['Choose who belongs', 'Invite team members and set roles. Grant guests access to the files or Surfaces they need. For a client who only needs a handover, use a verified email invitation to a live Surface.'],
-    ['Finish the engagement', 'Review members, individual shares, public links and AI connections separately. Revoke the access paths that are no longer needed.']
+    ['Review access in the Security Center', 'Require a passkey, approve email domains and choose sharing and retention rules by storage type. Review alerts and export activity before closing an engagement. Revoke unneeded permissions separately.']
   ], 'surfaces requests ai'],
   receipts: ['My Receipts', 'Scan receipts, capture expenses and keep evidence with each entry.', '', [
     ['Capture the original', 'Open My Receipts in a mobile browser to scan a receipt, add a batch of files or select an existing file you can read.'],

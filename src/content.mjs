@@ -45,6 +45,7 @@ export const guides = [
 ];
 
 export const updates = [
+  ['19 December 2026', 'Connect multiple managed locations, including London. The <a href="/security/center/">Security Center</a> adds workspace MFA, approved email domains, sharing policies, security alerts, audit exports, retention dates and legal holds. Find the downloadable security questionnaire in the <a href="/trust/">Trust Center</a>.'],
   ['17 December 2026', 'Open a compatible private storage server from a connected computer. Keep selected hosted files in your browser for times when the host is off. Link locations to open the originals from Files.'],
   ['16 December 2026', 'Choose where Files opens for each workspace. Browse computer folders in pages, collaborate on eligible documents and spreadsheets, and recover earlier versions of managed files.'],
   ['15 December 2026', 'Browse long file lists more easily, use a compact folder path on narrow phones and open cloud folders independently of file pagination.'],

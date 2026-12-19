@@ -2,19 +2,22 @@ import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { pages } from '../src/pages.mjs';
 import '../src/resources.mjs';
+import '../src/industries.mjs';
+import { questionnaire } from '../src/trust.mjs';
+import { pageIndex, structuredData } from './discovery.mjs';
 
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
 const domain = 'https://sharesurface.com';
 const read = async path => (await readFile(new URL(path, root), 'utf8')).replaceAll('\r\n', '\n');
-const [head, header, footer, base, visual, faqStyles, comparisonStyles, navigation, faqScript, comparisonScript] = await Promise.all([
-  'src/head.html','src/header.html','src/footer.html','src/base.css','src/visual.css','src/faq.css','src/comparison.css','public/navigation.js','src/faq.js','src/comparison.js'
+const [head, header, footer, base, visual, faqStyles, comparisonStyles, organisationStyles, navigation, faqScript, comparisonScript] = await Promise.all([
+  'src/head.html','src/header.html','src/footer.html','src/base.css','src/visual.css','src/faq.css','src/comparison.css','src/organisations.css','public/navigation.js','src/faq.js','src/comparison.js'
 ].map(read));
-const css = [base, visual, faqStyles, comparisonStyles].join('\n');
+const css = [base, visual, faqStyles, comparisonStyles, organisationStyles].join('\n');
 const script = [navigation, faqScript, comparisonScript].join('\n');
 const rev = value => createHash('sha256').update(value).digest('hex').slice(0,12);
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const output = new Map([['site.css', css],['navigation.js', script]]);
+const output = new Map([['site.css', css],['navigation.js', script],questionnaire(domain),['llms.txt',pageIndex(domain,pages)]]);
 const routes = new Map();
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -41,7 +44,8 @@ for (const [path, page] of pages) {
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${description}">
-  <meta name="twitter:image" content="${domain}/images/social.jpg">`;
+  <meta name="twitter:image" content="${domain}/images/social.jpg">
+  ${structuredData(domain,pages,path)}`;
   const top = head.replace('{{title}}',title).replace('{{description}}',description).replace('{{page-meta}}',meta)
     .replace('{{stylesheet-url}}','/site.css?v='+rev(css)).replace('{{script-url}}','/navigation.js?v='+rev(script));
   const html = `${top}

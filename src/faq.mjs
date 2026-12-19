@@ -1,4 +1,5 @@
 import { faq } from './content.mjs';
+import { countryNames } from './regions.mjs';
 
 // Each question has a stable fragment so a product page can link to an answer.
 const topics = {
@@ -49,8 +50,12 @@ const questions = [
   ['cloud-account', 'storage', faq[0], '/guides/', 'Set up storage'],
   ['regions', 'storage', [
     'Can I choose a storage region?',
-    'Yes. Choose a managed file region in Canada, the United States, Australia, Germany, Japan or India. Account records and some processing can take place outside your chosen file region.'
-  ], '/privacy/', 'How we handle data'],
+    `Yes. Choose a managed file region in ${countryNames}. Use Add storage to connect one managed location per available region in a workspace. Adding London leaves existing files where they are. Account records and some processing can take place outside your chosen file region.`
+  ], '/storage/#regions', 'See managed storage regions'],
+  ['workspace-security', 'security', [
+    'Where do I manage workspace security?',
+    'Choose People and access, then Security Center. Owners can require a passkey, approve email domains and protect files through a date or with a legal hold. Owners and admins can check alerts and export recorded events.'
+  ], '/security/center/', 'Read the Security Center guide'],
   ['file-requests', 'sharing', [
     'Can clients upload files without seeing other submissions?',
     'Yes. Give the contributor Upload permission only. Leave View and Download off so they can add files without browsing the collection.'

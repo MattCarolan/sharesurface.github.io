@@ -116,13 +116,13 @@ for (const [key, [name, blurb, image, details, related]] of Object.entries(featu
     : key === 'sign' ? `<div class="sign popup-art">${tileArt}</div>`
     : key === 'recovery' ? '<div class="protect-art" aria-hidden="true"></div>' : '';
   page('features/'+key, name, blurb,
-    title('<a href="/features/">Features</a>',name,blurb) +
+    title('<a href="/features/">Features</a>',name,blurb,key === 'workspaces' ? link('/security/center/','Explore the Security Center') : '') +
     band(art ? `<div class="split feature-body">${folds(details,true)}${art}</div>` : folds(details,true)) + extra +
     band(`<h2 class="compact">Related features</h2>${featureLinks(related)}`,'tint'));
 }
 
 page('use-cases','Use cases','See how to share project files, collect statements, maintain a press kit and connect an AI client.',
-  title('Use cases','What’s on your list?','Choose a task to see how it works.') +
+  title('Use cases','What’s on your list?','Choose a task to see how it works.',link('/industries/','Browse by industry')) +
   band(`<div class="cases">${join(scenarios,([audience,heading,body,keys])=>`<details><summary><span><small class="eyebrow">${audience}</small>${heading}</span></summary><p>${body}</p>${featureLinks(keys)}</details>`)}</div>`));
 page('compare','Compare file sharing services','Compare six file sharing workflows with ShareSurface using each provider’s own documentation.',
   comparison() + band('<h2 class="compact">Compare one on one</h2>' + compareLinks));
@@ -134,4 +134,4 @@ for (const [slug, [name, task, other, ours, question, url, source, related]] of 
     band(block('Choosing between them',question,'ShareSurface is currently free and requires no credit card. Check the other provider’s current plan and administrator settings for your requirements.',link('/storage/','Compare storage choices')),'tint'));
 }
 
-export { storageChoices, folds, pages, page, title, band, block, list, access, contact, video, shot, link };
+export { storageChoices, folds, pages, page, title, band, block, list, access, contact, video, shot, link, featureLinks };

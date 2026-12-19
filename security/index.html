@@ -18,8 +18,9 @@
   <meta name="twitter:title" content="Security FAQ | ShareSurface">
   <meta name="twitter:description" content="Learn about post-quantum protection in transit, desktop file encryption, access controls and privacy.">
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharesurface.com/security/#page","url":"https://sharesurface.com/security/","name":"Security FAQ","description":"Learn about post-quantum protection in transit, desktop file encryption, access controls and privacy.","inLanguage":"en","isPartOf":{"@id":"https://sharesurface.com/#site"},"publisher":{"@id":"https://sharesurface.com/#publisher"},"about":{"@id":"https://sharesurface.com/#product"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShareSurface","item":"https://sharesurface.com/"},{"@type":"ListItem","position":2,"name":"Security FAQ","item":"https://sharesurface.com/security/"}]}}]}</script>
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=02d21cfbb9e1">
+  <link rel="stylesheet" href="/site.css?v=d6597da27a71">
   <script defer src="/navigation.js?v=718c3a4ba30a"></script>
 </head>
 
@@ -35,7 +36,7 @@
       <a href="/features/">Features</a>
       <a href="/use-cases/">Use cases</a>
       <a href="/storage/">Storage</a>
-      <a href="/security/" aria-current="page">Security</a>
+      <a href="/trust/">Trust</a>
       <a href="/compare/">Compare</a>
       <a href="/pricing/">Pricing</a>
       <a href="/help/">FAQ</a>
@@ -52,10 +53,12 @@
 </header>
 
 <main id="main-content" tabindex="-1">
-<div class="page-title"><div class="shell"><p class="eyebrow">Security FAQ</p><h1>How we protect your files</h1><p class="lead">Explore encryption and access controls for your files, devices and AI tools.</p></div></div><section class="band "><div class="shell section"><div class="split"><div><div class="folds"><details id="post-quantum"><summary>How do you protect against quantum attacks?</summary><p>Our website and web app support hybrid post-quantum key exchange. On compatible connections, this helps protect traffic recorded today from decryption by future quantum computers.</p><p>We verified hybrid TLS 1.3 connections to our website and web app. Before a server release, we test the app and selected cloud services for <a href="https://www.rfc-editor.org/rfc/rfc10024.html#section-4">X25519 with ML-KEM-768</a>.</p><p>Support depends on the device and connection. Hybrid key exchange doesn’t cover every sign-in or internal connection. Stored files and digital signatures use separate safeguards.</p></details>
+<div class="page-title"><div class="shell"><p class="eyebrow">Security FAQ</p><h1>How we protect your files</h1><p class="lead">Explore encryption and access controls for your files, devices and AI tools.</p><a class="arrow" href="/trust/">Trust Center and security questionnaire</a><a class="arrow" href="/security/center/">Security Center for admins</a></div></div><section class="band "><div class="shell section"><div class="split"><div><div class="folds"><details id="post-quantum"><summary>How do you protect against quantum attacks?</summary><p>Our website and web app support hybrid post-quantum key exchange. On compatible connections, this helps protect traffic recorded today from decryption by future quantum computers.</p><p>We verified hybrid TLS 1.3 connections to our website and web app. Before a server release, we test the app and selected cloud services for <a href="https://www.rfc-editor.org/rfc/rfc10024.html#section-4">X25519 with ML-KEM-768</a>.</p><p>Support depends on the device and connection. Hybrid key exchange doesn’t cover every sign-in or internal connection. Stored files and digital signatures use separate safeguards.</p></details>
 <details><summary>How do you verify recipients?</summary><p>External recipients verify their email with a code before opening a shared Surface. You choose what they can do and when their access expires.</p></details>
+<details id="identity"><summary>Can we connect our identity provider?</summary><p>SAML single sign-on requires setup with ShareSurface for a verified organisation domain. Supported providers include Microsoft Entra ID, Okta and Google Workspace. Existing account sign-in remains available. A workspace owner can separately configure SCIM 2.0 with one Entra ID or Okta directory to manage membership. Deactivation removes workspace membership and leaves the account and stored files intact.</p></details>
+<details id="networks"><summary>Can we restrict networks and computers?</summary><p>Owners can limit account or workspace access by IP address. Include any required hosting computers and directory services. Workspace owners can block a registered desktop for that workspace. These settings cannot stop independent access to your own storage or recall downloaded files.</p></details>
 <details><summary>What can an AI tool read?</summary><p>Approve each client and inspect the text files it can read. Live rules can include future matches. <a href="/features/ai/">Explore AI connections</a>.</p></details>
-<details><summary>Can I encrypt workspace files?</summary><p>Workspace owners can encrypt files in the desktop app and approve additional devices. Keep the recovery key separate. Resetting your password won’t recover encrypted files.</p></details>
+<details id="encryption"><summary>Can I encrypt workspace files?</summary><p>Managed cloud storage uses server-side encryption. Workspace owners can also set up Encrypted files in the desktop app and approve devices. This mode encrypts the content, names and tags of files you upload through it. Keep the recovery key separate. Resetting your password won’t recover encrypted files. Use ordinary Files for browser editing and live Surfaces.</p></details>
 <details><summary>How do I limit storage access?</summary><p>Choose which folders your computer shares. For your own cloud storage, restrict access to a folder and allow writes only when needed.</p></details>
 <details><summary>Where does my data go?</summary><p>You choose where managed files live. Account records, permission checks and transfers may use other regions. See the <a href="/privacy/">privacy policy</a>.</p></details>
 <details><summary>Can I revoke access?</summary><p>Yes. Review workspace membership, shared links, public embeds and AI connections separately. Revoking a grant leaves other permissions and existing downloads intact.</p></details></div><a class="arrow" href="/contact/#security">Report a security issue</a></div><div class="protect-art" aria-hidden="true"></div></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
@@ -81,6 +84,7 @@
       <nav aria-label="Explore">
         <strong>Explore</strong>
         <a href="/use-cases/">Use cases</a>
+        <a href="/industries/">Industries</a>
         <a href="/compare/">Comparisons</a>
         <a href="/security/">Security</a>
         <a href="/pricing/">Pricing</a>
@@ -88,6 +92,7 @@
       </nav>
       <nav aria-label="Resources">
         <strong>Resources</strong>
+        <a href="/trust/">Trust Center</a>
         <a href="/help/">FAQ and help</a>
         <a href="/guides/">How-to guides</a>
         <a href="/updates/">What’s new</a>
