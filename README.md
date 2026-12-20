@@ -16,7 +16,7 @@ Open `http://127.0.0.1:4321`. The build assembles the HTML and CSS in `dist/`, c
 
 ## Editing the site
 
-- Edit the homepage and feature pages in `src/pages.mjs`. The opening and interactive file example are in `src/hero.html` and `src/example.html`.
+- Edit the homepage and feature pages in `src/pages.mjs`. The opening and interactive file example are in `src/hero.html` and `src/example.html`. The homepage sections, examples and feature directory use `src/showcase.mjs`, `src/showcase.css` and `src/showcase.js`. Add each new feature to one directory group. The directory works without JavaScript. Search, invitation settings and brand choices run locally using sample content.
 - Edit the shared header and footer in `src/header.html` and `src/footer.html`.
 - The overview and all six comparison pages use the same feature rows in `src/comparison.mjs`. Check the linked provider guides when updating a mark, plan label or explanation. The mobile controls and expandable rows use `src/comparison.js` and `src/comparison.css`.
 - The product captures in `public/images/` and `public/media/` use the application with synthetic files. Use only non-customer data when replacing them. Keep captions and transcripts in sync.

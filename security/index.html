@@ -20,8 +20,8 @@
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharesurface.com/security/#page","url":"https://sharesurface.com/security/","name":"Security FAQ","description":"Learn about post-quantum protection in transit, desktop file encryption, access controls and privacy.","inLanguage":"en","isPartOf":{"@id":"https://sharesurface.com/#site"},"publisher":{"@id":"https://sharesurface.com/#publisher"},"about":{"@id":"https://sharesurface.com/#product"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShareSurface","item":"https://sharesurface.com/"},{"@type":"ListItem","position":2,"name":"Security FAQ","item":"https://sharesurface.com/security/"}]}}]}</script>
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=d6597da27a71">
-  <script defer src="/navigation.js?v=718c3a4ba30a"></script>
+  <link rel="stylesheet" href="/site.css?v=ff1c67cb7b1b">
+  <script defer src="/navigation.js?v=da2984af7e9e"></script>
 </head>
 
 <body>
@@ -54,9 +54,11 @@
 
 <main id="main-content" tabindex="-1">
 <div class="page-title"><div class="shell"><p class="eyebrow">Security FAQ</p><h1>How we protect your files</h1><p class="lead">Explore encryption and access controls for your files, devices and AI tools.</p><a class="arrow" href="/trust/">Trust Center and security questionnaire</a><a class="arrow" href="/security/center/">Security Center for admins</a></div></div><section class="band "><div class="shell section"><div class="split"><div><div class="folds"><details id="post-quantum"><summary>How do you protect against quantum attacks?</summary><p>Our website and web app support hybrid post-quantum key exchange. On compatible connections, this helps protect traffic recorded today from decryption by future quantum computers.</p><p>We verified hybrid TLS 1.3 connections to our website and web app. Before a server release, we test the app and selected cloud services for <a href="https://www.rfc-editor.org/rfc/rfc10024.html#section-4">X25519 with ML-KEM-768</a>.</p><p>Support depends on the device and connection. Hybrid key exchange doesn’t cover every sign-in or internal connection. Stored files and digital signatures use separate safeguards.</p></details>
-<details><summary>How do you verify recipients?</summary><p>External recipients verify their email with a code before opening a shared Surface. You choose what they can do and when their access expires.</p></details>
+<details><summary>How do you verify recipients?</summary><p>External recipients verify their email with a code before opening a shared Surface. You can require a passkey as a second check, add personalised watermarks for supported view-only files and set an expiry. <a href="/features/sharing/">Compare invitation settings</a>.</p></details>
+<details><summary>Can we stop sensitive material going into a shared link?</summary><p>Use data loss prevention to audit or block external workspace links and public embeds. Block mode stops the whole link if a file is restricted or cannot be checked. <a href="/security/center/#dlp">Check which files the rules cover</a>.</p></details>
+<details><summary>How does ransomware recovery work?</summary><p>Pause ShareSurface access to the affected location and check versions from before the incident. Review copies before restoring selected files. This works across managed locations, your own cloud and computers or servers with retained history. <a href="/features/ransomware/">Explore ransomware protection</a>.</p></details>
 <details id="identity"><summary>Can we connect our identity provider?</summary><p>SAML single sign-on requires setup with ShareSurface for a verified organisation domain. Supported providers include Microsoft Entra ID, Okta and Google Workspace. Existing account sign-in remains available. A workspace owner can separately configure SCIM 2.0 with one Entra ID or Okta directory to manage membership. Deactivation removes workspace membership and leaves the account and stored files intact.</p></details>
-<details id="networks"><summary>Can we restrict networks and computers?</summary><p>Owners can limit account or workspace access by IP address. Include any required hosting computers and directory services. Workspace owners can block a registered desktop for that workspace. These settings cannot stop independent access to your own storage or recall downloaded files.</p></details>
+<details id="networks"><summary>Can we restrict networks and computers?</summary><p>Owners can limit access by IP address and block a registered desktop for a workspace. Include hosting computers and directory services when setting allowed addresses. In My devices, you can revoke your own device and queue a remote wipe of eligible local copies. A compatible app must reconnect to receive the request. Original files and edited copies remain.</p></details>
 <details><summary>What can an AI tool read?</summary><p>Approve each client and inspect the text files it can read. Live rules can include future matches. <a href="/features/ai/">Explore AI connections</a>.</p></details>
 <details id="encryption"><summary>Can I encrypt workspace files?</summary><p>Managed cloud storage uses server-side encryption. Workspace owners can also set up Encrypted files in the desktop app and approve devices. This mode encrypts the content, names and tags of files you upload through it. Keep the recovery key separate. Resetting your password won’t recover encrypted files. Use ordinary Files for browser editing and live Surfaces.</p></details>
 <details><summary>How do I limit storage access?</summary><p>Choose which folders your computer shares. For your own cloud storage, restrict access to a folder and allow writes only when needed.</p></details>
@@ -76,8 +78,10 @@
       <nav aria-label="Product">
         <strong>Product</strong>
         <a href="/features/surfaces/">Surfaces</a>
+        <a href="/features/portals/">Client portals</a>
         <a href="/features/">All features</a>
         <a href="/storage/">Storage options</a>
+        <a href="/storage/#migration">Migration</a>
         <a href="/features/ai/">AI connections</a>
         <a href="/downloads/">Desktop apps</a>
       </nav>
@@ -87,12 +91,14 @@
         <a href="/industries/">Industries</a>
         <a href="/compare/">Comparisons</a>
         <a href="/security/">Security</a>
+        <a href="/features/ransomware/">Ransomware protection</a>
         <a href="/pricing/">Pricing</a>
         <a id="our-story" href="/about/">Our story</a>
       </nav>
       <nav aria-label="Resources">
         <strong>Resources</strong>
         <a href="/trust/">Trust Center</a>
+        <a href="/security/center/">Security Center</a>
         <a href="/help/">FAQ and help</a>
         <a href="/guides/">How-to guides</a>
         <a href="/updates/">What’s new</a>

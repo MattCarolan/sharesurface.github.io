@@ -20,8 +20,8 @@
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharesurface.com/help/#page","url":"https://sharesurface.com/help/","name":"FAQ and help centre","description":"Find answers about sign-in, invitations, storage and file access. Contact ShareSurface support.","inLanguage":"en","isPartOf":{"@id":"https://sharesurface.com/#site"},"publisher":{"@id":"https://sharesurface.com/#publisher"},"about":{"@id":"https://sharesurface.com/#product"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShareSurface","item":"https://sharesurface.com/"},{"@type":"ListItem","position":2,"name":"FAQ and help centre","item":"https://sharesurface.com/help/"}]}}]}</script>
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=d6597da27a71">
-  <script defer src="/navigation.js?v=718c3a4ba30a"></script>
+  <link rel="stylesheet" href="/site.css?v=ff1c67cb7b1b">
+  <script defer src="/navigation.js?v=da2984af7e9e"></script>
 </head>
 
 <body>
@@ -86,13 +86,28 @@
     </details>
 <details id="files" data-topic="storage">
       <summary>Where can I keep my files?</summary>
-      <p>Choose our fully managed cloud, share from your computer or a compatible server, or bring your own supported cloud storage. You can combine all three in one workspace.</p>
+      <p>Use our managed cloud, connect a computer or server, or bring your own Amazon S3 or Microsoft Azure Blob Storage. You can combine all three storage options in one workspace.</p>
       <a href="/storage/">Compare storage options <span aria-hidden="true">→</span></a>
     </details>
 <details id="clients" data-topic="sharing">
       <summary>Does a client need a ShareSurface account?</summary>
-      <p>A client invited by email to a live Surface can verify their email with a code and see matching cloud files without creating an account. Joining a workspace as a member requires an account.</p>
+      <p>No. Clients can open a Surface invitation with an email code. You can also require a passkey. Clients only need an account if they join your workspace.</p>
       <a href="/features/surfaces/">Explore Surfaces <span aria-hidden="true">→</span></a>
+    </details>
+<details id="migration" data-topic="storage">
+      <summary>Can I migrate from Microsoft OneDrive or Google Drive?</summary>
+      <p>Yes. Import the whole drive or selected folders, keep the folder structure and add tags. Start now or schedule a single run within 30 days. Repeat for new or changed files only and choose whether to overwrite existing copies. The originals stay in your drive. Later edits in the drive need another import.</p>
+      <a href="/storage/#migration">Compare migration options <span aria-hidden="true">→</span></a>
+    </details>
+<details id="ransomware" data-topic="security">
+      <summary>Which storage options include ransomware protection?</summary>
+      <p>All three. For managed storage, your own cloud or a connected computer or server, pause ShareSurface access to the affected location. Choose a time before the incident, check the available versions and restore the files you select. Recovery depends on the history you retain.</p>
+      <a href="/features/ransomware/">See how recovery works <span aria-hidden="true">→</span></a>
+    </details>
+<details id="folders" data-topic="files">
+      <summary>Can I use Surfaces instead of browsing folders in Windows File Explorer?</summary>
+      <p>Yes. Connect your folder, then use tags to organise the same files in several Surfaces. A design can appear in your own project list and your team’s review queue. Choose a separate Surface for an outside organisation and share only the files it needs.</p>
+      <a href="/features/surfaces/">Organise with Surfaces <span aria-hidden="true">→</span></a>
     </details>
 <details id="ai-access" data-topic="ai">
       <summary>Can an AI tool read all my files?</summary>
@@ -122,17 +137,42 @@
 <details id="editing" data-topic="files">
       <summary>Can we edit the same document?</summary>
       <p>Yes. You can collaborate on eligible documents and spreadsheets in the browser. Editing the original depends on file type, permissions and storage support. Use Save a copy when you can’t update the original.</p>
-      <a href="/features/docs/">Explore Docs <span aria-hidden="true">→</span></a>
+      <a href="/features/collaboration/">Explore collaboration <span aria-hidden="true">→</span></a>
     </details>
 <details id="automations" data-topic="files">
       <summary>Can I tag files automatically?</summary>
-      <p>Yes. Use an upload rule to label incoming files or schedule a search that adds a tag to matching files. Check which live shares use that tag before you switch on the rule.</p>
+      <p>Yes. Use text recognition (OCR) to suggest names and tags for supported scans. Apply tags on upload or schedule a search to tag matching files. Check which live shares use a tag before you switch on the rule.</p>
       <a href="/features/automations/">Explore automations <span aria-hidden="true">→</span></a>
+    </details>
+<details id="email-files" data-topic="files">
+      <summary>Can I send files to ShareSurface by email?</summary>
+      <p>Yes. Send attachments from your account email to your upload address and use rules to route and tag them. For eligible expense inboxes, enable forwarding in My Receipts and use the separate receipt address to keep evidence private.</p>
+      <a href="/features/email/">Set up email uploads <span aria-hidden="true">→</span></a>
     </details>
 <details id="surfaces" data-topic="sharing">
       <summary>How does a Surface work?</summary>
       <p>A Surface collects files by tag. For example, tag a file with both Acme and Approved to add it to a collection that requires both. A client with a live invitation sees matching cloud files when they refresh the same link.</p>
       <a href="/#how-it-works">Try changing a tag <span aria-hidden="true">→</span></a>
+    </details>
+<details id="portal" data-topic="sharing">
+      <summary>Can I use my logo on a client portal?</summary>
+      <p>Yes. Owners and administrators can set a logo and colours for live Surfaces across a workspace. You can customise the appearance for one client. The ShareSurface name stays visible. Single-file links and snapshots keep their existing design.</p>
+      <a href="/features/portals/">Explore branded client portals <span aria-hidden="true">→</span></a>
+    </details>
+<details id="snapshot" data-topic="sharing">
+      <summary>When should I choose a snapshot instead of a live Surface?</summary>
+      <p>Use a live Surface for a link that keeps up with your work. For a one-off review, share a snapshot of up to 25 selected cloud files. Later matches and replacement versions stay out. A changed or removed version becomes unavailable, so keep a separate copy for your records.</p>
+      <a href="/features/sharing/">Choose sharing options <span aria-hidden="true">→</span></a>
+    </details>
+<details id="watermarks" data-topic="sharing">
+      <summary>Can I share a file for viewing only?</summary>
+      <p>Yes. Leave View on and disable Download and Edit. For supported files, add a watermark with the recipient’s email address. A watermark discourages redistribution but cannot prevent screenshots.</p>
+      <a href="/features/sharing/">Protect a link <span aria-hidden="true">→</span></a>
+    </details>
+<details id="history" data-topic="sharing">
+      <summary>Can I see who accessed a shared file?</summary>
+      <p>Open Surfaces, then All shares. The file access log covers the last 90 days of invitation activity, including views, downloads and denied requests. It shows what ShareSurface served. It cannot tell you whether someone read the file.</p>
+      <a href="/security/center/#history">Review invitation activity <span aria-hidden="true">→</span></a>
     </details>
 <details id="cloud-account" data-topic="storage">
       <summary>Do I need my own cloud account?</summary>
@@ -146,8 +186,13 @@
     </details>
 <details id="workspace-security" data-topic="security">
       <summary>Where do I manage workspace security?</summary>
-      <p>Choose People and access, then Security Center. Owners can require a passkey, approve email domains and protect files through a date or with a legal hold. Owners and admins can check alerts and export recorded events.</p>
+      <p>Choose People and access, then Security Center. Owners can require a passkey, approve email domains and set retention dates or legal holds. Owners and admins can check alerts and export recorded events. Requiring passkey MFA blocks AI connections through MCP for that workspace.</p>
       <a href="/security/center/">Read the Security Center guide <span aria-hidden="true">→</span></a>
+    </details>
+<details id="dlp" data-topic="security">
+      <summary>Can we block sensitive files on external links?</summary>
+      <p>Owners can set data loss prevention (DLP) rules for workspace links to external recipients and public embeds. Start with Audit only. Block mode stops the whole link if a file is restricted, matches a rule or cannot be checked. Text inspection covers eligible TXT and CSV files up to 2 MiB.</p>
+      <a href="/security/center/#dlp">Check DLP coverage <span aria-hidden="true">→</span></a>
     </details>
 <details id="file-requests" data-topic="sharing">
       <summary>Can clients upload files without seeing other submissions?</summary>
@@ -166,8 +211,13 @@
     </details>
 <details id="multiple-locations" data-topic="storage">
       <summary>Can I use more than one storage location?</summary>
-      <p>Yes. Set a default in Settings, then switch between connected locations. Linking locations lets you open the originals without moving files. Sync and backup are separate actions.</p>
-      <a href="/features/sync/">How sync works <span aria-hidden="true">→</span></a>
+      <p>Yes. Combine managed regions, connected computers, Amazon S3 buckets and Azure Blob containers. Choose where Files opens for each workspace. Linking a location leaves the originals in place.</p>
+      <a href="/features/cloud-storage/">Connect your own cloud <span aria-hidden="true">→</span></a>
+    </details>
+<details id="recovery" data-topic="files">
+      <summary>How can I recover a deleted file or undo an edit?</summary>
+      <p>Open Trash to restore a file or folder, or choose Version History to roll back one file. Restore as lets you keep both versions where available. Recovery depends on retained versions and your storage permissions.</p>
+      <a href="/features/recovery/">Explore backup and recovery <span aria-hidden="true">→</span></a>
     </details>
 <details id="revoke" data-topic="ai">
       <summary>How do I disconnect an AI tool?</summary>
@@ -205,8 +255,10 @@
       <nav aria-label="Product">
         <strong>Product</strong>
         <a href="/features/surfaces/">Surfaces</a>
+        <a href="/features/portals/">Client portals</a>
         <a href="/features/">All features</a>
         <a href="/storage/">Storage options</a>
+        <a href="/storage/#migration">Migration</a>
         <a href="/features/ai/">AI connections</a>
         <a href="/downloads/">Desktop apps</a>
       </nav>
@@ -216,12 +268,14 @@
         <a href="/industries/">Industries</a>
         <a href="/compare/">Comparisons</a>
         <a href="/security/">Security</a>
+        <a href="/features/ransomware/">Ransomware protection</a>
         <a href="/pricing/">Pricing</a>
         <a id="our-story" href="/about/">Our story</a>
       </nav>
       <nav aria-label="Resources">
         <strong>Resources</strong>
         <a href="/trust/">Trust Center</a>
+        <a href="/security/center/">Security Center</a>
         <a href="/help/">FAQ and help</a>
         <a href="/guides/">How-to guides</a>
         <a href="/updates/">What’s new</a>

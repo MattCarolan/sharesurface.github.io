@@ -21,9 +21,21 @@ const questions = [
   ['pricing', 'access', faq[1], '/pricing/', 'Pricing details'],
   ['files', 'storage', [
     'Where can I keep my files?',
-    'Choose our fully managed cloud, share from your computer or a compatible server, or bring your own supported cloud storage. You can combine all three in one workspace.'
+    'Use our managed cloud, connect a computer or server, or bring your own Amazon S3 or Microsoft Azure Blob Storage. You can combine all three storage options in one workspace.'
   ], '/storage/', 'Compare storage options'],
   ['clients', 'sharing', faq[3], '/features/surfaces/', 'Explore Surfaces'],
+  ['migration', 'storage', [
+    'Can I migrate from Microsoft OneDrive or Google Drive?',
+    'Yes. Import the whole drive or selected folders, keep the folder structure and add tags. Start now or schedule a single run within 30 days. Repeat for new or changed files only and choose whether to overwrite existing copies. The originals stay in your drive. Later edits in the drive need another import.'
+  ], '/storage/#migration', 'Compare migration options'],
+  ['ransomware', 'security', [
+    'Which storage options include ransomware protection?',
+    'All three. For managed storage, your own cloud or a connected computer or server, pause ShareSurface access to the affected location. Choose a time before the incident, check the available versions and restore the files you select. Recovery depends on the history you retain.'
+  ], '/features/ransomware/', 'See how recovery works'],
+  ['folders', 'files', [
+    'Can I use Surfaces instead of browsing folders in Windows File Explorer?',
+    'Yes. Connect your folder, then use tags to organise the same files in several Surfaces. A design can appear in your own project list and your team’s review queue. Choose a separate Surface for an outside organisation and share only the files it needs.'
+  ], '/features/surfaces/', 'Organise with Surfaces'],
   ['ai-access', 'ai', faq[6], '/features/ai/', 'Manage AI connections'],
   ['access', 'access', faq[2], '/contact/', 'Get help with access'],
   ['post-quantum', 'security', quantum, '/security/#post-quantum', 'What we test and where it applies'],
@@ -38,15 +50,35 @@ const questions = [
   ['editing', 'files', [
     'Can we edit the same document?',
     'Yes. You can collaborate on eligible documents and spreadsheets in the browser. Editing the original depends on file type, permissions and storage support. Use Save a copy when you can’t update the original.'
-  ], '/features/docs/', 'Explore Docs'],
+  ], '/features/collaboration/', 'Explore collaboration'],
   ['automations', 'files', [
     'Can I tag files automatically?',
-    'Yes. Use an upload rule to label incoming files or schedule a search that adds a tag to matching files. Check which live shares use that tag before you switch on the rule.'
+    'Yes. Use text recognition (OCR) to suggest names and tags for supported scans. Apply tags on upload or schedule a search to tag matching files. Check which live shares use a tag before you switch on the rule.'
   ], '/features/automations/', 'Explore automations'],
+  ['email-files', 'files', [
+    'Can I send files to ShareSurface by email?',
+    'Yes. Send attachments from your account email to your upload address and use rules to route and tag them. For eligible expense inboxes, enable forwarding in My Receipts and use the separate receipt address to keep evidence private.'
+  ], '/features/email/', 'Set up email uploads'],
   ['surfaces', 'sharing', [
     'How does a Surface work?',
     'A Surface collects files by tag. For example, tag a file with both Acme and Approved to add it to a collection that requires both. A client with a live invitation sees matching cloud files when they refresh the same link.'
   ], '/#how-it-works', 'Try changing a tag'],
+  ['portal', 'sharing', [
+    'Can I use my logo on a client portal?',
+    'Yes. Owners and administrators can set a logo and colours for live Surfaces across a workspace. You can customise the appearance for one client. The ShareSurface name stays visible. Single-file links and snapshots keep their existing design.'
+  ], '/features/portals/', 'Explore branded client portals'],
+  ['snapshot', 'sharing', [
+    'When should I choose a snapshot instead of a live Surface?',
+    'Use a live Surface for a link that keeps up with your work. For a one-off review, share a snapshot of up to 25 selected cloud files. Later matches and replacement versions stay out. A changed or removed version becomes unavailable, so keep a separate copy for your records.'
+  ], '/features/sharing/', 'Choose sharing options'],
+  ['watermarks', 'sharing', [
+    'Can I share a file for viewing only?',
+    'Yes. Leave View on and disable Download and Edit. For supported files, add a watermark with the recipient’s email address. A watermark discourages redistribution but cannot prevent screenshots.'
+  ], '/features/sharing/', 'Protect a link'],
+  ['history', 'sharing', [
+    'Can I see who accessed a shared file?',
+    'Open Surfaces, then All shares. The file access log covers the last 90 days of invitation activity, including views, downloads and denied requests. It shows what ShareSurface served. It cannot tell you whether someone read the file.'
+  ], '/security/center/#history', 'Review invitation activity'],
   ['cloud-account', 'storage', faq[0], '/guides/', 'Set up storage'],
   ['regions', 'storage', [
     'Can I choose a storage region?',
@@ -54,15 +86,23 @@ const questions = [
   ], '/storage/#regions', 'See managed storage regions'],
   ['workspace-security', 'security', [
     'Where do I manage workspace security?',
-    'Choose People and access, then Security Center. Owners can require a passkey, approve email domains and protect files through a date or with a legal hold. Owners and admins can check alerts and export recorded events.'
+    'Choose People and access, then Security Center. Owners can require a passkey, approve email domains and set retention dates or legal holds. Owners and admins can check alerts and export recorded events. Requiring passkey MFA blocks AI connections through MCP for that workspace.'
   ], '/security/center/', 'Read the Security Center guide'],
+  ['dlp', 'security', [
+    'Can we block sensitive files on external links?',
+    'Owners can set data loss prevention (DLP) rules for workspace links to external recipients and public embeds. Start with Audit only. Block mode stops the whole link if a file is restricted, matches a rule or cannot be checked. Text inspection covers eligible TXT and CSV files up to 2 MiB.'
+  ], '/security/center/#dlp', 'Check DLP coverage'],
   ['file-requests', 'sharing', [
     'Can clients upload files without seeing other submissions?',
     'Yes. Give the contributor Upload permission only. Leave View and Download off so they can add files without browsing the collection.'
   ], '/features/requests/', 'Set up a file request'],
   ['tags', 'sharing', faq[4], '/features/tags/', 'Explore tags'],
   ['offline', 'storage', faq[5], '/downloads/', 'Get the desktop app'],
-  ['multiple-locations', 'storage', faq[7], '/features/sync/', 'How sync works'],
+  ['multiple-locations', 'storage', faq[7], '/features/cloud-storage/', 'Connect your own cloud'],
+  ['recovery', 'files', [
+    'How can I recover a deleted file or undo an edit?',
+    'Open Trash to restore a file or folder, or choose Version History to roll back one file. Restore as lets you keep both versions where available. Recovery depends on retained versions and your storage permissions.'
+  ], '/features/recovery/', 'Explore backup and recovery'],
   ['revoke', 'ai', [
     'How do I disconnect an AI tool?',
     'Open AI connections in Settings. Revoke one approved client or remove the connection to stop future access for all its clients. The AI provider may retain material it has already received.'

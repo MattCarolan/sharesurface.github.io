@@ -1,10 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import { comparison } from './comparison.mjs';
+import { audiences, portals, portalSample, locations, workflow, defence, directory, sharingSample, recoverySteps } from './showcase.mjs';
 import { features } from './features.mjs';
 import { scenarios, comparisons, storage, faq } from './content.mjs';
 
 const fragment = async name => (await readFile(new URL(name + '.html', import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
-const [hero, example] = await Promise.all(['hero', 'example'].map(fragment));
+const [hero, exampleMarkup] = await Promise.all(['hero', 'example'].map(fragment));
+const example = action => exampleMarkup.replace('{{learn-more}}', action);
 const access = '<a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a>';
 const contact = '<a href="/contact/">submit a support ticket</a>';
 const link = (url, label) => `<a class="arrow" href="${url}">${label}</a>`;
@@ -53,40 +55,14 @@ const featureLinks = keys => `<div class="related">${join(keys.split(' '), featu
 const folds = (rows, firstOpen = false) => `<div class="folds">${join(rows, ([heading, body, id], i) =>
   `<details${id ? ` id="${id}"` : ''}${firstOpen && i === 0 ? ' open' : ''}><summary>${heading}</summary><p>${body}</p></details>`)}</div>`;
 
-const highlights = [
-  ['surfaces','Live sharing','Share the link once.',
-    'Share a Surface that matches cloud files tagged Approved. Give the next file that tag and your client sees it when they refresh the same link.',
-    '/#how-it-works','Try it with sample files'],
-  ['ai','AI access','Choose what AI can read.',
-    'Connect a compatible AI assistant through MCP. Give it read-only access to selected text, check the list and revoke access when you like.',
-    '/help/#ai-access','AI access FAQ'],
-  ['search','Smart search','Forgot the filename?',
-    'Search for “summer” to find a brief that mentions your summer launch. Discover looks inside supported files and recognises related words like “invoice” and “bill”.',
-    '/guides/#watch','Watch a search'],
-  ['sign','E-signatures','From PDF to signed copy.',
-    'Place signature fields, invite signers and set a deadline. Keep the completed PDF with its certificate and verification evidence.',
-    '/help/#signing','Signing FAQ']
-];
 const close = '<button type="button" class="dismiss" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="m5 5 14 14M19 5 5 19"/></svg></button>';
 const tour = `<dialog id="tour" class="popup film" aria-label="30 second workspace tour">${close}${video('walkthrough')}</dialog>`;
 const tileArt = '<span class="tile-art" aria-hidden="true"></span>';
 const plus = '<span class="plus" aria-hidden="true"></span>';
-const tiles = `<div class="tiles">${join(highlights, ([key,label])=>
-  `<a class="feature-tile ${key}" ${key === 'sign' ? 'id="docs" ' : ''}href="/features/${key}/" data-modal="detail-${key}">${tileArt}<span>${label}</span>${plus}</a>`)}</div>
-  ${join(highlights, ([key,label,headline,body,url,action]) => `<dialog class="popup feature-info ${key}" id="detail-${key}" aria-labelledby="title-${key}">
-    ${close}<div class="popup-art">${tileArt}</div>
-    <div class="popup-copy"><p class="eyebrow">${label}</p><h2 id="title-${key}">${headline}</h2><p>${body}</p>
-    <div class="related">${link('/features/'+key+'/', 'Explore '+features[key][0])}${link(url, action)}</div></div>
-  </dialog>`)}`;
 const storageChoices = `<div class="locations">${join(storage, ([heading, body]) =>
   `<details><summary><span class="location-art" aria-hidden="true"></span>${heading}${plus}</summary>
   <p>${body}</p></details>`)}</div>`;
 const headingRow = (heading, action) => `<div class="heading-row"><h2>${heading}</h2>${action}</div>`;
-const categories = [
-  ['Organise &amp; share', ['tags','workspaces','requests','embedding']],
-  ['Create &amp; automate', ['docs','spreadsheets','receipts','automations']],
-  ['Connect &amp; protect', ['sync','recovery','google-drive']]
-];
 const compareLinks = `<div class="directory">${join(Object.entries(comparisons), ([slug,[name]])=>link('/compare/'+slug+'/', 'ShareSurface vs '+name))}</div>`;
 const call = `<section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div>${access}</div></section>`;
 const pages = new Map();
@@ -96,28 +72,49 @@ function page(slug, name, description, html, withCall = true) {
   pages.set(path, { title: slug ? name + ' | ShareSurface' : name, description, body: html + (withCall ? call : '') });
 }
 
-page('', 'ShareSurface | File sharing, on your terms', 'Share files from our fully managed cloud, your computer or server, or your own cloud storage. Share live collections with people and control AI access.',
+const toolbox = [
+  ['search','Discover','Find a brief by a phrase inside it.'],
+  ['docs','Docs','Write and edit a proposal together.'],
+  ['spreadsheets','Spreadsheets','Build the project budget as a team.'],
+  ['sign','ShareSurface Sign','Collect signatures and verify the PDF.']
+];
+const everyday = `${headingRow('Work together in one place.',link('/features/','Explore all '+Object.keys(features).length+' features'))}
+  <div class="tools-row">${join(toolbox,([key,name,body])=>`<a href="/features/${key}/" class="${key}"><span class="tool-art" aria-hidden="true">${pictures[key] && key !== 'search' ? `<img loading="lazy" decoding="async" src="/images/${key}.webp" alt="" width="${pictures[key][1]}" height="${pictures[key][2]}">` : tileArt}</span>
+    <strong>${name}</strong><span>${body}</span></a>`)}</div>
+  <div class="industry-links">
+    <div><h3>See how other teams share files.</h3>${link('/industries/','Explore all industries')}</div>
+    <div>${link('/industries/accounting/','Collect client statements')}
+${link('/industries/architecture-engineering/','Issue updated drawings')}
+${link('/industries/creative-agencies/','Publish a press kit')}</div>
+  </div>`;
 
-  hero + tour +
-  band(headingRow('Explore ShareSurface',link('/features/','All '+Object.keys(features).length+' features')) + tiles, 'highlights', 'people-and-ai') +
-  example +
-  band(headingRow('Choose where files live.',link('/storage/', 'Compare storage')) + storageChoices, 'storage-band', 'deployment') +
+page('', 'ShareSurface | File sharing, on your terms', 'Organise files across folders, share a live link with clients and control AI access. Use your computer, your own cloud or ShareSurface managed storage.',
+  hero + tour + example(link('/features/surfaces/','Explore Surfaces')) + audiences + portals + locations + workflow + defence +
+  band(everyday, 'everyday', 'docs') +
   band(`<div class="split answers"><div><h2>Quick answers</h2>${link('/help/', 'Search all FAQs')}</div>${faqBlock([faq[1],faq[2],faq[3],faq[6]])}</div>`,'tint','get-started')
 );
 
-page('features','Features','Explore Surfaces, document editing, storage, collaboration, automation and controlled AI access.',
-  `<section class="shell section catalogue"><div class="heading-row"><h1>Explore features</h1>${link('/guides/#watch','Watch the tour')}</div>
-  ${tiles}<div class="feature-groups">${join(categories, ([heading, keys])=>
-    `<section><h2 class="compact">${heading}</h2>${folds(keys.map(key => [features[key][0], features[key][1]+'<br>'+link('/features/'+key+'/', 'Learn more')]))}</section>`)}</div></section>`);
+page('features','Features','Explore live Surfaces, branded portals, storage, migration, secure sharing, editing, automation, AI and ransomware protection.',
+  title('ShareSurface','Explore features','Find the tools to organise your files, work with clients and keep control of access.',link('/guides/#watch','Watch the tour')) + directory);
+
+const featureActions = {
+  protection: link('/security/center/#dlp','Set up data loss prevention'),
+  workspaces: link('/security/center/','Explore the Security Center'),
+  ransomware: link('/security/center/#ransomware','Open the recovery guide'),
+  'cloud-storage': link('/storage/','Compare storage options'),
+  'google-drive': link('/storage/#migration','Choose a destination'),
+  onedrive: link('/storage/#migration','Choose a destination'),
+  surfaces: link('#how-it-works','Try a live Surface')
+};
 for (const [key, [name, blurb, image, details, related]] of Object.entries(features)) {
-  const extra = key === 'surfaces' ? example + band(`<div class="split reverse">${shot('recipient','Client view with sample files')}${video('surfaces')}</div>`,'tint')
+  const extra = key === 'surfaces' ? example(link('/features/sharing/','Explore secure sharing')) + band(`<div class="split reverse">${shot('recipient','Client view with sample files')}${video('surfaces')}</div>`,'tint')
     : ['sync','recovery'].includes(key) ? '<div class="shell">' + link('/downloads/', 'Get the desktop app') + '</div>' : '';
-  const art = image ? shot(image)
+  const art = key === 'portals' ? portalSample : key === 'sharing' ? sharingSample : key === 'ransomware' ? recoverySteps : image ? shot(image)
     : key === 'sign' ? `<div class="sign popup-art">${tileArt}</div>`
-    : key === 'recovery' ? '<div class="protect-art" aria-hidden="true"></div>' : '';
+    : ['protection','recovery'].includes(key) ? '<div class="protect-art" aria-hidden="true"></div>' : '';
   page('features/'+key, name, blurb,
-    title('<a href="/features/">Features</a>',name,blurb,key === 'workspaces' ? link('/security/center/','Explore the Security Center') : '') +
-    band(art ? `<div class="split feature-body">${folds(details,true)}${art}</div>` : folds(details,true)) + extra +
+    title('<a href="/features/">Features</a>',name,blurb,featureActions[key] || '') +
+    band(art ? `<div class="split feature-body">${folds(details,true)}${art}</div>` : '<div class="feature-steps">'+folds(details,true)+'</div>') + extra +
     band(`<h2 class="compact">Related features</h2>${featureLinks(related)}`,'tint'));
 }
 

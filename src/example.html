@@ -1,32 +1,39 @@
-<section id="how-it-works" class="try-product" aria-labelledby="example-title">
-  <div class="shell section split example">
-  <div class="try-copy">
-    <p class="eyebrow">Try a live Surface</p>
-    <h2 id="example-title">New files. <br>Same link.</h2>
-    <p>Tick <strong>Approved</strong> on the launch plan. See how a single tag changes what your client gets on refresh.</p>
-    <a class="enlarge" href="/images/surfaces.webp" aria-label="Enlarge screenshot of the Surfaces workspace">
-      <img loading="lazy" src="/images/surfaces.webp" alt="ShareSurface workspace with three live collections and their tags" width="2480" height="1528">
-      View workspace
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg>
-    </a>
-  </div>
-  <div class="example-panel">
-    <div class="panel-head"><strong>Acme Client</strong><span>Sample cloud files</span></div>
-    <div class="rule">Include files tagged <b>Acme</b> and <b>Approved</b></div>
-    <form class="file-table">
-      <fieldset>
-        <legend class="sr-only">Change the Approved tag on these Acme files</legend>
-        <div class="file-head"><span>Files tagged Acme</span><span>Approved</span></div>
-        <label><span><i class="pdf">PDF</i> Project brief.pdf</span><input type="checkbox" checked disabled value="Project brief.pdf" aria-label="Approved tag for Project brief.pdf"></label>
-        <label><span><i class="doc">DOC</i> Launch plan.docx</span><input type="checkbox" disabled value="Launch plan.docx" aria-label="Approved tag for Launch plan.docx"></label>
-        <label><span><i class="xls">XLS</i> Budget.xlsx</span><input type="checkbox" disabled value="Budget.xlsx" aria-label="Approved tag for Budget.xlsx"></label>
-      </fieldset>
-      <div class="result">
-        <div><strong>Client view after refresh</strong><button type="reset" hidden>Reset example</button></div>
-        <p role="status" aria-live="polite" aria-atomic="true">Project brief.pdf</p>
+<section id="how-it-works" class="surface-lab" aria-labelledby="example-title" data-highlight="surfaces">
+  <div class="shell section split">
+    <div class="lab-copy">
+      <p class="eyebrow">Live Surfaces</p>
+      <h2 id="example-title">New files. <br><span>Same link.</span></h2>
+      <p>A Surface gathers files by tag, even when they live in different folders. Tag a file as <strong>Approved</strong> and your client sees it at the link they already have.</p>
+      <p class="try-hint"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m8 8 5 14 2-6 6-2Z M4 4l1.5 1.5 M9 1v3 M1 9h3 M14 5l2-2 M3 16l2-2"/></svg>Try tagging the launch plan.</p>
+      {{learn-more}}
+    </div>
+    <form class="surface-sample sample" aria-label="Try a Surface with sample files">
+      <div class="sample-bar">
+        <strong>Acme launch</strong>
+        <button type="reset" hidden>Reset example</button>
       </div>
+      <fieldset class="sample-files">
+        <legend class="sr-only">Choose which Acme cloud files have the Approved tag</legend>
+        <div class="sample-head"><span>Project files</span><span>Approved</span></div>
+        <label><span><i class="pdf">PDF</i>Project brief.pdf</span><input type="checkbox" checked disabled value="Project brief.pdf" aria-label="Approved tag for Project brief.pdf"></label>
+        <label><span><i class="doc">DOC</i>Launch plan.docx</span><input type="checkbox" disabled value="Launch plan.docx" aria-label="Approved tag for Launch plan.docx"></label>
+        <label><span><i class="xls">XLS</i>Budget.xlsx</span><input type="checkbox" disabled value="Budget.xlsx" aria-label="Approved tag for Budget.xlsx"></label>
+      </fieldset>
+      <div class="sample-output">
+        <div class="sample-bar">
+          <strong>Client view</strong>
+          <fieldset class="mode" hidden>
+            <legend class="sr-only">Choose the invitation type</legend>
+            <label><input type="radio" class="sr-only" name="mode" value="live" checked><span>Live</span></label>
+            <label><input type="radio" class="sr-only" name="mode" value="snapshot"><span>Snapshot</span></label>
+          </fieldset>
+        </div>
+        <div role="status" aria-atomic="true">
+          <p class="sample-result">Project brief.pdf</p>
+          <p class="sample-explanation">The live link follows the Approved tag.</p>
+        </div>
+      </div>
+      <noscript>The client sees the project brief. Adding Approved to another file puts it on the same live link.</noscript>
     </form>
-    <noscript><p>Enable JavaScript to try the tags. Adding Approved to the launch plan puts it alongside the project brief.</p></noscript>
-  </div>
   </div>
 </section>

@@ -1,7 +1,7 @@
 import { comparisons } from './content.mjs';
 
 const sharing = {
-  sharesurface: '/features/surfaces/',
+  sharesurface: '/features/sharing/',
   dropbox: 'https://help.dropbox.com/share/share-outside-dropbox',
   'google-drive': comparisons['google-drive'][5],
   onedrive: comparisons.onedrive[5],
@@ -23,7 +23,7 @@ const storage = {
 // A cross applies only to the named built-in sharing method.
 const checks = [
   ['link', 'Share files by link', {
-    sharesurface: [true, 'Invite a client to a Surface. They open the link with an email code.', sharing.sharesurface],
+    sharesurface: [true, 'Invite a client to a branded live Surface or send a snapshot of selected cloud files. They verify their email without creating an account.', sharing.sharesurface],
     dropbox: [true, 'Send a view-only link to a file or folder.', sharing.dropbox],
     'google-drive': [true, 'Share a folder link and choose who can open it.', sharing['google-drive']],
     onedrive: [true, 'Send a link to a file or folder and choose the permissions.', sharing.onedrive],
@@ -32,7 +32,7 @@ const checks = [
     wetransfer: [true, 'Upload files and send a download link.', sharing.wetransfer]
   }],
   ['tags', 'Live links based on tags', {
-    sharesurface: [true, 'Tag cloud files across folders. Clients see the latest matches when they refresh the same link.', '/#how-it-works'],
+    sharesurface: [true, 'Keep cloud files in their original folders. Tag them for your team, then add Approved to include them in a client’s live Surface.', '/#how-it-works'],
     dropbox: [false, 'A folder link follows the folder. <a href="https://help.dropbox.com/organize/dropbox-tags">Tags</a> help you find files.', sharing.dropbox],
     'google-drive': [false, 'The folder determines what’s shared. <a href="https://support.google.com/drive/answer/13495216?hl=en">Label searches</a> find files you can already access.', sharing['google-drive']],
     onedrive: [false, 'The link points to the file or folder you select.', sharing.onedrive],
@@ -50,7 +50,7 @@ const checks = [
     wetransfer: [false, 'Verifying an email for a file request creates a free account if the sender needs one.', 'https://wetransfer.com/help-center/how-to/upload-to-file-request']
   }],
   ['expiry', 'Set access to expire', {
-    sharesurface: [true, 'Choose when a client’s access to a shared Surface ends.', '/security/'],
+    sharesurface: [true, 'Give a reviewer an hour, a day, a week or 30 days. You can change the expiry or revoke the invitation early.', sharing.sharesurface],
     dropbox: [true, 'Eligible paid plans let you set an end date for shared links.', 'https://help.dropbox.com/share/set-link-permissions', 'Paid plans'],
     'google-drive': [true, 'Eligible accounts can set an expiry date for a recipient’s access.', 'https://support.google.com/drive/answer/2494822?hl=en', 'Work or school'],
     onedrive: [true, 'Subscribers can set an expiration date on supported links.', sharing.onedrive, 'Microsoft 365'],
@@ -68,7 +68,7 @@ const checks = [
     wetransfer: [false, 'Sending a transfer uploads a copy to WeTransfer.', storage.wetransfer]
   }],
   ['cloud', 'Bring your own cloud storage', {
-    sharesurface: [true, 'Connect supported storage in your own cloud account and share files where they are.', storage.sharesurface],
+    sharesurface: [true, 'Connect multiple Amazon S3 buckets and Microsoft Azure Blob containers. Choose permissions separately for each location.', '/features/cloud-storage/'],
     dropbox: [false, 'Shared files are stored in your Dropbox account.', storage.dropbox],
     'google-drive': [false, 'Standard Drive sharing uses items stored in Drive.', sharing['google-drive']],
     onedrive: [false, 'OneDrive shares files in Microsoft’s cloud storage.', 'https://learn.microsoft.com/en-us/compliance/assurance/assurance-sharepoint-onedrive-data-resiliency'],

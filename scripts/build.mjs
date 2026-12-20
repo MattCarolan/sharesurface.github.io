@@ -13,8 +13,8 @@ const read = async path => (await readFile(new URL(path, root), 'utf8')).replace
 const [head, header, footer, base, visual, faqStyles, comparisonStyles, organisationStyles, navigation, faqScript, comparisonScript] = await Promise.all([
   'src/head.html','src/header.html','src/footer.html','src/base.css','src/visual.css','src/faq.css','src/comparison.css','src/organisations.css','public/navigation.js','src/faq.js','src/comparison.js'
 ].map(read));
-const css = [base, visual, faqStyles, comparisonStyles, organisationStyles].join('\n');
-const script = [navigation, faqScript, comparisonScript].join('\n');
+const css = [base, visual, faqStyles, comparisonStyles, organisationStyles, await read('src/showcase.css')].join('\n');
+const script = [navigation, faqScript, comparisonScript, await read('src/showcase.js')].join('\n');
 const rev = value => createHash('sha256').update(value).digest('hex').slice(0,12);
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const output = new Map([['site.css', css],['navigation.js', script],questionnaire(domain),['llms.txt',pageIndex(domain,pages)]]);
@@ -66,9 +66,8 @@ ${footer}
 // Validate only this build's routes and source assets, never stale dist files.
 const assets = new Set(['images/social.jpg', ...Array.from(css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g), m => m[1])]);
 for (const [path, html] of routes) {
-  if (/\{\{|\u2014|&(?:mdash|#8212|#x2014);|\b(?:beta|demo|preview)\b/i.test(html)) throw Error('Review public copy on ' + path);
+  if (/\{\{|\u2014|&(?:mdash|#8212|#x2014);|\b(?:beta|demo|preview|coming\s+soon)\b/i.test(html)) throw Error('Review public copy on ' + path);
   if (/\b(?:by invitation|invitation.only|request an invitation|provider fees)\b/i.test(html)) throw Error('Review access and pricing copy on ' + path);
-  if (path !== '/privacy/' && /\b(?:AWS|Amazon|S3)\b/i.test(html)) throw Error('Keep storage marketing provider-neutral on ' + path);
   if ((html.match(/<h1\b/g) || []).length !== 1) throw Error('Check page title on ' + path);
   if (/mailto:|[\w.+%-]+@[\w.-]+\.[a-z]{2,}/i.test(html)) throw Error('Public email address on ' + path);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);

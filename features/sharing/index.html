@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure sharing | ShareSurface</title>
+  <meta name="description" content="Decide who can open a link, which files they see and what they can do with them.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://sharesurface.com/features/sharing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ShareSurface">
+  <meta property="og:title" content="Secure sharing | ShareSurface">
+  <meta property="og:description" content="Decide who can open a link, which files they see and what they can do with them.">
+  <meta property="og:url" content="https://sharesurface.com/features/sharing/">
+  <meta property="og:image" content="https://sharesurface.com/images/social.jpg">
+  <meta property="og:image:alt" content="A laptop user above a sunlit alpine valley">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Secure sharing | ShareSurface">
+  <meta name="twitter:description" content="Decide who can open a link, which files they see and what they can do with them.">
+  <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharesurface.com/features/sharing/#page","url":"https://sharesurface.com/features/sharing/","name":"Secure sharing","description":"Decide who can open a link, which files they see and what they can do with them.","inLanguage":"en","isPartOf":{"@id":"https://sharesurface.com/#site"},"publisher":{"@id":"https://sharesurface.com/#publisher"},"about":{"@id":"https://sharesurface.com/#product"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShareSurface","item":"https://sharesurface.com/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://sharesurface.com/features/"},{"@type":"ListItem","position":3,"name":"Secure sharing","item":"https://sharesurface.com/features/sharing/"}]}}]}</script>
+  <link rel="icon" href="/images/icon.png" type="image/png">
+  <link rel="stylesheet" href="/site.css?v=ff1c67cb7b1b">
+  <script defer src="/navigation.js?v=da2984af7e9e"></script>
+</head>
+
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="shell topbar">
+    <a class="brand" href="/" aria-label="ShareSurface home">
+      <img src="/images/icon.png" width="40" height="40" alt="">
+      <img src="/images/wordmark.png" width="184" height="28" alt="ShareSurface">
+    </a>
+    <nav id="site-navigation" aria-label="Main navigation">
+      <a href="/features/">Features</a>
+      <a href="/use-cases/">Use cases</a>
+      <a href="/storage/">Storage</a>
+      <a href="/trust/">Trust</a>
+      <a href="/compare/">Compare</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/help/">FAQ</a>
+      <a class="small-only" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
+    </nav>
+    <div class="header-actions">
+      <a class="sign-in" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
+      <a class="button" href="https://app.sharesurface.com/apply.html">Request access</a>
+      <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation" hidden>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">
+<div class="page-title"><div class="shell"><p class="eyebrow"><a href="/features/">Features</a></p><h1>Secure sharing</h1><p class="lead">Decide who can open a link, which files they see and what they can do with them.</p></div></div><section class="band "><div class="shell section"><div class="split feature-body"><div class="folds"><details open><summary>Choose Live Surface or Snapshot</summary><p>Use a live link for current and future matches. For a single review, select up to 25 cloud files in a Snapshot. New files and replacements stay out. If an approved version changes or disappears, it becomes unavailable through the snapshot.</p></details>
+<details><summary>Set permissions and expiry</summary><p>Choose who can view, comment, edit, download or upload. Set an expiry from one hour to 30 days, or leave access open where policy allows. Save defaults for a workspace or Surface and adjust each invitation before sending.</p></details>
+<details><summary>Protect a sensitive document</summary><p>External recipients verify their email. You can also require a passkey. For view-only sharing, watermark supported pages with the recipient’s email address. That invitation disables editing and downloading.</p></details>
+<details><summary>See what changed</summary><p>Get an email when new or updated files become available through a live external invitation. Under All shares, review 90 days of file activity, including views, downloads and denied requests.</p></details>
+<details><summary>Change or end access</summary><p>In Shared by you, update permissions, adjust the expiry or revoke a link. Recipients keep copies they already downloaded. Check other invitations and public embeds separately.</p></details></div><form class="sample invitation" hidden aria-labelledby="invitation-title">
+  <div class="sample-bar"><strong id="invitation-title">Try a client invitation</strong><button type="reset">Reset</button></div>
+  <fieldset class="sample-files">
+    <legend class="sr-only">Example sharing settings for a cloud document</legend>
+    <label>Share as
+      <select name="type"><option>Live Surface</option><option>Snapshot</option></select>
+    </label>
+    <label>Expires after
+      <select name="expiry"><option>1 hour</option><option>24 hours</option><option selected>7 days</option><option>30 days</option></select>
+    </label>
+    <label>Require a passkey<input type="checkbox" name="key"></label>
+    <label>Watermark with recipient’s email<input type="checkbox" name="watermark"></label>
+    <label>Allow downloads<input type="checkbox" name="download"></label>
+  </fieldset>
+  <div class="sample-output">
+    <strong>Recipient access</strong>
+    <p class="sample-result" role="status" aria-atomic="true"></p>
+    <p class="sample-explanation">Sample settings only. No invitation will be sent.</p>
+  </div>
+</form></div></div></section><section class="band tint"><div class="shell section"><h2 class="compact">Related features</h2><div class="related"><a class="arrow" href="/features/portals/">Branded client portals</a>
+<a class="arrow" href="/features/protection/">Data protection</a>
+<a class="arrow" href="/features/requests/">File requests</a></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
+</main>
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div>
+        <a href="/" class="brand" aria-label="ShareSurface home">
+          <img src="/images/icon.png" width="34" height="34" alt="">
+          <img src="/images/wordmark.png" width="163" height="25" alt="ShareSurface">
+        </a>
+        <p>File sharing, on your terms.</p>
+      </div>
+      <nav aria-label="Product">
+        <strong>Product</strong>
+        <a href="/features/surfaces/">Surfaces</a>
+        <a href="/features/portals/">Client portals</a>
+        <a href="/features/">All features</a>
+        <a href="/storage/">Storage options</a>
+        <a href="/storage/#migration">Migration</a>
+        <a href="/features/ai/">AI connections</a>
+        <a href="/downloads/">Desktop apps</a>
+      </nav>
+      <nav aria-label="Explore">
+        <strong>Explore</strong>
+        <a href="/use-cases/">Use cases</a>
+        <a href="/industries/">Industries</a>
+        <a href="/compare/">Comparisons</a>
+        <a href="/security/">Security</a>
+        <a href="/features/ransomware/">Ransomware protection</a>
+        <a href="/pricing/">Pricing</a>
+        <a id="our-story" href="/about/">Our story</a>
+      </nav>
+      <nav aria-label="Resources">
+        <strong>Resources</strong>
+        <a href="/trust/">Trust Center</a>
+        <a href="/security/center/">Security Center</a>
+        <a href="/help/">FAQ and help</a>
+        <a href="/guides/">How-to guides</a>
+        <a href="/updates/">What’s new</a>
+        <a href="https://app.sharesurface.com/status.html">Service status</a>
+        <a href="/contact/">Contact us</a>
+      </nav>
+    </div>
+    <div class="footer-end">
+      <span>© 2026 ShareSurface
+        <a class="untitled" href="https://untitledsoftware.com/" title="Owned and made by Untitled Software">
+          <img src="/images/un-black.svg" width="24" height="13" alt="Owned and made by Untitled Software" loading="lazy">
+        </a>
+      </span>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms of use</a>
+      <a href="/contact/#security">Report a security issue</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
