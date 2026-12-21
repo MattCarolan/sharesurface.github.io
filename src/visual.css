@@ -98,13 +98,11 @@
 html:has(dialog[open]) { overflow:hidden }
 .popup { width:min(92vw,540px); padding:0; color:var(--ink); border-radius:20px; max-height:91dvh; overscroll-behavior:contain }
 .popup::backdrop { background:#041b32ac; backdrop-filter:blur(6px) }
-.dismiss { position:absolute; z-index:1; top:15px; right:15px; width:42px; height:42px; display:grid; place-items:center; color:var(--ink); border-radius:50%; background:#fffffff2; box-shadow:0 2px 8px #1632541a }
+.dismiss { position:sticky; z-index:1; top:10px; margin:10px 0 10px auto; width:42px; height:42px; padding:0; display:grid; place-items:center; color:var(--ink); font:1.7rem/1 system-ui,sans-serif; border-radius:50%; background:#eef5f7; box-shadow:0 2px 8px #1632541a }
 .dismiss:hover { background:var(--ink); color:white }
 .popup-art { height:clamp(122px,27vh,235px); border-radius:0; display:grid; place-items:center }
 .popup-art .tile-art { position:static; height:100%; width:auto; mask-image:linear-gradient(to right,transparent,#000 14% 86%,transparent) }
-.film { width:min(94vw,880px,92dvh); padding:62px 14px 4px }
-.film .dismiss { top:10px; right:12px; background:#eef5f7 }
-.film .dismiss:hover { background:var(--ink) }
+.film { width:min(94vw,880px,92dvh); padding:0 14px 4px }
 .film .movie video { width:100%; max-height:62dvh }
 .film .movie details { margin-top:10px }
 .film .movie summary { padding:11px 0 }

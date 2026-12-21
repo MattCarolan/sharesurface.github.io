@@ -49,8 +49,9 @@ for (const link of document.querySelectorAll('.enlarge')) {
     dialog.setAttribute('aria-label', link.getAttribute('aria-label'));
     const close = document.createElement('button');
     close.type = 'button';
-    close.className = 'button';
-    close.textContent = 'Close';
+    close.className = 'dismiss';
+    close.setAttribute('aria-label', 'Close');
+    close.textContent = '×';
     dialog.append(close, link.querySelector('img').cloneNode());
     document.body.append(dialog);
     dialog.addEventListener('close', () => { dialog.remove(); link.focus({ preventScroll: true }); });

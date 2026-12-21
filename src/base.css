@@ -69,10 +69,9 @@ h3,.compact,.reading h2 { font-size:clamp(1.29rem,1.7vw,1.55rem); line-height:1.
 .enlarge span { position:absolute; right:8px; bottom:8px; background:var(--ink); color:white; border-radius:6px; padding:0 8px 2px; opacity:0 }
 .enlarge:hover span,.enlarge:focus span { opacity:1 }
 figcaption { margin-top:.78rem; line-height:1.45; font-size:.82rem; color:var(--text); text-align:center }
-dialog { width:fit-content; max-width:96vw; padding:14px; border:0; border-radius:13px; max-height:94dvh }
+dialog { width:fit-content; max-width:96vw; padding:0 14px 14px; border:0; border-radius:13px; max-height:94dvh }
 dialog::backdrop { background:#061629bf }
 dialog img { max-height:78dvh; max-width:90vw; width:auto; object-fit:contain }
-dialog .button { display:flex; margin:0 0 10px auto; min-height:36px; font-size:.85rem }
 .example-panel { border:1px solid #ccdee2; border-radius:18px; box-shadow:0 12px 42px -17px #183d5a36; background:white; overflow:hidden }
 .panel-head,.file-head,.file-table label,.result>div { display:flex; align-items:center; justify-content:space-between; gap:10px }
 .panel-head { background:var(--ink); color:white; padding:19px 26px; font-size:1.12rem }
