@@ -23,23 +23,6 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-document.querySelectorAll('.file-table').forEach(form => {
-  const inputs = [...form.querySelectorAll('input')];
-  inputs.forEach(input => { input.disabled = false; });
-  const reset = form.querySelector('button');
-  reset.hidden = false;
-  function update() {
-    const files = inputs.filter(input => input.checked).map(input => input.value);
-    form.querySelector('[role=status]').textContent = files.length ? files.join(' · ') : 'No files match both tags. The link is still the same.';
-  }
-  form.addEventListener('change', update);
-  form.addEventListener('reset', event => {
-    event.preventDefault();
-    inputs.forEach(input => { input.checked = input.defaultChecked; });
-    update();
-  });
-  update();
-});
 
 for (const link of document.querySelectorAll('.enlarge')) {
   link.addEventListener('click', event => {
@@ -253,45 +236,9 @@ for (const section of document.querySelectorAll('.comparison')) {
   reflectPosition();
 }
 
-// Each example freezes at the moment the visitor switches modes.
 const freezeTime = () => new Date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'long' });
-for (const form of document.querySelectorAll('.surface-sample')) {
-  const boxes = [...form.querySelectorAll('input[type=checkbox]')];
-  const mode = form.elements.namedItem('mode');
-  const result = form.querySelector('.sample-result');
-  const stamp = form.querySelector('.sample-frozen');
-  const hint = form.querySelector('.sample-explanation');
-  const selected = () => boxes.filter(box => box.checked).map(box => box.value);
-  let frozen;
-  function render() {
-    const live = mode.value === 'live';
-    const matches = selected();
-    const snapshotOption = form.querySelector('[value=snapshot]');
-    snapshotOption.disabled = live && !matches.length;
-    if (live) frozen = undefined;
-    else frozen ??= { files: matches, at: freezeTime() };
-    result.textContent = (frozen?.files || matches).join(' · ') || 'No approved files';
-    stamp.hidden = live;
-    stamp.textContent = frozen ? 'Frozen on ' + frozen.at : '';
-    hint.textContent = frozen ? 'Only the selected versions are shared. New files stay out. Replacing or deleting a file makes it unavailable. No backup copy is created.'
-      : matches.length ? 'The live link follows the Approved tag.'
-      : 'Add an Approved tag to share a file or freeze a selection.';
-  }
-  boxes.forEach(box => { box.disabled = false; });
-  form.querySelector('.mode').hidden = false;
-  form.querySelector('[type=reset]').hidden = false;
-  form.addEventListener('change', render);
-  form.addEventListener('reset', event => {
-    event.preventDefault();
-    for (const input of form.querySelectorAll('input')) input.checked = input.defaultChecked;
-    render();
-  });
-  form.addEventListener('submit', event => event.preventDefault());
-  render();
-}
-
-for (const studio of document.querySelectorAll('.portal-studio')) {
-  const palette = studio.querySelector('fieldset');
+for (const palette of document.querySelectorAll('.brand-choices')) {
+  const studio = palette.closest('[data-colour]');
   palette.hidden = false;
   const changeColour = () => { studio.dataset.colour = palette.querySelector(':checked').value; };
   palette.addEventListener('change', changeColour);
@@ -370,4 +317,214 @@ for (const catalogue of document.querySelectorAll('.feature-directory')) {
   });
   search.addEventListener('input', filter);
   filter();
+}
+
+// Work only with the example's own files and rules, never the visitor's data.
+for (const sample of document.querySelectorAll('.surface-example')) {
+  const required = [...sample.querySelectorAll('.surface-rule .file-tag')];
+  const files = [...sample.querySelectorAll('.source-file')].map(row => ({
+    name: row.querySelector('.file-name').textContent,
+    icon: row.querySelector('.file-type'),
+    labels: row.querySelector('.tags-on-file'),
+    edit: row.querySelector('.edit-tags'),
+    initial: [...row.querySelectorAll('.file-tag')].map(el => el.textContent)
+  }));
+  const choices = required.map(chip => chip.textContent);
+  const output = sample.querySelector('.client-output');
+  const hint = sample.querySelector('.file-hint');
+  const initialHint = hint.cloneNode(true);
+  const reset = sample.querySelector('.start-over');
+  const editor = sample.querySelector('.tag-editor');
+  const input = editor.querySelector('input');
+  const compare = sample.querySelector('.freeze-compare');
+  const matches = tags => required.every(chip => tags.has(chip.textContent));
+  const matchingFiles = () => files.filter(file => matches(file.tags));
+  let editing, draft, frozen;
+
+  function updatePortal() {
+    const visible = matchingFiles();
+    output.replaceChildren();
+    for (const file of visible) {
+      const row = document.createElement('div');
+      row.append(file.icon.cloneNode(true), file.name);
+      output.append(row);
+    }
+    if (!visible.length) output.textContent = 'No files match both tags.';
+    if (compare) compare.querySelector('button').disabled = !visible.length && !frozen;
+  }
+
+  function renderTags(file) {
+    file.labels.replaceChildren();
+    for (const text of file.tags) {
+      const index = choices.indexOf(text);
+      const tag = required[index]?.cloneNode(true) || document.createElement('span');
+      tag.classList.add('file-tag');
+      tag.textContent = text;
+      file.labels.append(tag);
+    }
+    if (!file.tags.size) file.labels.textContent = 'No tags';
+  }
+
+  // File tags in the app are comma-separated, suggested from the catalogue
+  // and matched without regard to case. Keep unsaved changes inside the dialog.
+  function renderEditor() {
+    const catalogue = new Set([...choices, ...files.flatMap(file => [...file.tags])]);
+    const byKey = new Map([...catalogue].map(tag => [tag.toLowerCase(), tag]));
+    const unique = new Map();
+    for (const raw of input.value.split(',')) {
+      const label = raw.trim().normalize('NFC');
+      const key = label.toLowerCase();
+      if (label && !unique.has(key)) unique.set(key, byKey.get(key) || label);
+    }
+    draft = new Set(unique.values());
+    const invalid = draft.size > 12 || [...draft].some(tag => tag.length > 48);
+    input.setCustomValidity(invalid ? 'Use up to 12 tags, with at most 48 characters each.' : '');
+    const available = editor.querySelector('.available-tags');
+    available.replaceChildren();
+    for (const text of catalogue) {
+      if (draft.has(text)) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Add ' + text);
+      button.textContent = text;
+      button.addEventListener('click', () => {
+        input.value = [...draft, text].join(', ');
+        renderEditor();
+        input.focus();
+      });
+      available.append(button);
+    }
+    available.parentElement.hidden = !available.childElementCount;
+    editor.querySelector('.match-note').textContent = matches(draft)
+      ? 'Both tags match. This file will appear in the shared Surface.'
+      : 'This Surface includes files tagged with both ' + choices[0] + ' and ' + choices[1] + '.';
+  }
+
+  input.addEventListener('input', renderEditor);
+  for (const file of files) {
+    file.edit.hidden = false;
+    file.edit.addEventListener('click', () => {
+      editing = file;
+      input.value = [...file.tags].join(', ');
+      editor.querySelector('.editing-file').textContent = file.name;
+      renderEditor();
+      editor.showModal();
+      input.setSelectionRange(input.value.length, input.value.length);
+    });
+  }
+  editor.querySelector('[value=cancel]').addEventListener('click', () => editor.close());
+  editor.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    editing.tags = draft;
+    renderTags(editing);
+    updatePortal();
+    hint.textContent = editing.name + (matches(draft) ? ' matches both tags.' : ' is outside this Surface.');
+    editor.close();
+  });
+
+  function clearFrozen() {
+    frozen = null;
+    if (!compare) return;
+    const button = compare.querySelector('button');
+    button.setAttribute('aria-pressed', 'false');
+    button.textContent = 'Compare a frozen selection';
+    compare.querySelector('p').textContent = 'See how a separate invitation keeps the versions selected now.';
+  }
+  if (compare) {
+    compare.hidden = false;
+    compare.querySelector('button').addEventListener('click', event => {
+      if (frozen) clearFrozen();
+      else {
+        frozen = matchingFiles().map(file => file.name);
+        event.currentTarget.setAttribute('aria-pressed', 'true');
+        event.currentTarget.textContent = 'End comparison';
+        compare.querySelector('p').textContent = 'Frozen on ' + freezeTime() + ' · ' + frozen.join(' · ') +
+          '. Changing tags updates the live Surface only. Replacing or deleting a selected file makes its frozen version unavailable.';
+      }
+    });
+  }
+
+  function startOver() {
+    for (const file of files) {
+      file.tags = new Set(file.initial);
+      renderTags(file);
+    }
+    clearFrozen();
+    updatePortal();
+    hint.replaceChildren(...initialHint.cloneNode(true).childNodes);
+    const defaultBrand = sample.querySelector('.brand-choices input[checked]');
+    defaultBrand.checked = true;
+    sample.dataset.colour = defaultBrand.value;
+  }
+  reset.hidden = false;
+  reset.addEventListener('click', startOver);
+  startOver();
+}
+
+// All changes stay within the two examples, including the simulated restore.
+for (const demo of document.querySelectorAll('[data-recovery-example]')) {
+  const times = demo.querySelector('[name="recovery-time"]').closest('fieldset');
+  const files = demo.querySelector('.defence-files');
+  const boxes = [...files.querySelectorAll('[data-saves]')];
+  const outcome = demo.querySelector('.defence-outcome');
+  const status = outcome.querySelector('[role=status]');
+  const action = outcome.querySelector('button');
+  const selected = () => boxes.filter(box => box.checked);
+
+  function countFiles() {
+    const count = selected().length;
+    status.textContent = count ? count + (count === 1 ? ' file selected' : ' files selected') : 'Choose a file to restore.';
+    action.disabled = !count;
+  }
+
+  function showVersions() {
+    const time = times.querySelector(':checked').value;
+    for (const box of boxes) {
+      const version = box.dataset.saves.split(' ').filter(save => save <= time).at(-1);
+      box.disabled = !version;
+      box.checked = !!version;
+      box.parentElement.lastElementChild.textContent = version ? 'Saved ' + version : 'No version';
+    }
+    countFiles();
+  }
+
+  function start() {
+    times.disabled = files.disabled = false;
+    times.querySelector('input[checked]').checked = true;
+    action.textContent = 'Restore sample files';
+    showVersions();
+  }
+
+  times.addEventListener('change', showVersions);
+  files.addEventListener('change', countFiles);
+  action.addEventListener('click', () => {
+    if (files.disabled) return start();
+    const count = selected().length;
+    times.disabled = files.disabled = true;
+    status.textContent = count + (count === 1 ? ' sample file restored.' : ' sample files restored.');
+    action.textContent = 'Reset example';
+  });
+  start();
+  outcome.hidden = false;
+}
+
+for (const demo of document.querySelectorAll('[data-policy-example]')) {
+  const policy = demo.querySelector('fieldset');
+  const event = demo.querySelector('li:last-child');
+  const outcome = demo.querySelector('.defence-outcome');
+  const audit = outcome.querySelector('p').cloneNode(true);
+  function showPolicy() {
+    const block = policy.querySelector(':checked').value === 'block';
+    event.hidden = !block;
+    outcome.classList.toggle('defence-blocked', block);
+    if (!block) return outcome.replaceChildren(audit);
+    const result = document.createElement('p');
+    const state = document.createElement('strong');
+    state.textContent = 'Link blocked. ';
+    result.append(state, 'Counsel can’t open either file through this link. Earlier downloads remain on their devices.');
+    outcome.replaceChildren(result);
+  }
+  policy.disabled = false;
+  policy.addEventListener('change', showPolicy);
+  showPolicy();
 }

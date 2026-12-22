@@ -32,7 +32,7 @@ const checks = [
     wetransfer: [true, 'Upload files and send a download link.', sharing.wetransfer]
   }],
   ['tags', 'Live links based on tags', {
-    sharesurface: [true, 'Keep cloud files in their original folders. Tag them for your team, then add Approved to include them in a client’s live Surface.', '/#how-it-works'],
+    sharesurface: [true, 'Keep cloud files in their original folders. Share a live Surface with a client. Add the matching tags to reports in different folders to include them.', '/#how-it-works'],
     dropbox: [false, 'A folder link follows the folder. <a href="https://help.dropbox.com/organize/dropbox-tags">Tags</a> help you find files.', sharing.dropbox],
     'google-drive': [false, 'The folder determines what’s shared. <a href="https://support.google.com/drive/answer/13495216?hl=en">Label searches</a> find files you can already access.', sharing['google-drive']],
     onedrive: [false, 'The link points to the file or folder you select.', sharing.onedrive],

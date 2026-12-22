@@ -20,8 +20,8 @@
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharesurface.com/features/ransomware/#page","url":"https://sharesurface.com/features/ransomware/","name":"Ransomware protection","description":"Pause access and recover files after an incident on managed storage, your own cloud or a computer or server you host.","inLanguage":"en","isPartOf":{"@id":"https://sharesurface.com/#site"},"publisher":{"@id":"https://sharesurface.com/#publisher"},"about":{"@id":"https://sharesurface.com/#product"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShareSurface","item":"https://sharesurface.com/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://sharesurface.com/features/"},{"@type":"ListItem","position":3,"name":"Ransomware protection","item":"https://sharesurface.com/features/ransomware/"}]}}]}</script>
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=547d76e9036c">
-  <script defer src="/navigation.js?v=13eb607e8ae3"></script>
+  <link rel="stylesheet" href="/site.css?v=3d269e2034b3">
+  <script defer src="/navigation.js?v=d91b77dff1e6"></script>
 </head>
 
 <body>
@@ -34,6 +34,7 @@
     </a>
     <nav id="site-navigation" aria-label="Main navigation">
       <a href="/features/">Features</a>
+      <a href="/industries/">Industries</a>
       <a href="/use-cases/">Use cases</a>
       <a href="/storage/">Storage</a>
       <a href="/trust/">Trust</a>
@@ -56,15 +57,34 @@
 <div class="page-title"><div class="shell"><p class="eyebrow"><a href="/features/">Features</a></p><h1>Ransomware protection</h1><p class="lead">Pause access and recover files after an incident on managed storage, your own cloud or a computer or server you host.</p><a class="arrow" href="/security/center/#ransomware">Open the recovery guide</a></div></div><section class="band "><div class="shell section"><div class="split feature-body"><div class="folds"><details open><summary>Contain unusual changes</summary><p>If you see a burst of unexpected changes, isolate affected devices. From a clean device, pause ShareSurface access to the affected location. Secure any direct access to the storage separately.</p></details>
 <details><summary>Find the last good versions</summary><p>Choose a time before the incident. Review which files changed or disappeared and which earlier versions are available. Narrow the recovery to a folder if needed.</p></details>
 <details><summary>Inspect copies before restoring</summary><p>Check selected copies in isolation for unwanted changes or malware. Restore the files you trust, then review connected devices, sharing and sync before resuming access.</p></details>
-<details><summary>Keep a separate backup</summary><p>Recovery depends on the history your storage still holds. Keep an independent offline backup and practise restoring a few files before you need it.</p></details></div><div class="recovery-timeline">
-  <p class="eyebrow">Example recovery</p>
-  <h3>Finding the last good copy</h3>
-  <ol>
-    <li><time>09:12</time><div><strong>The team saves its budget</strong><p>Version history keeps a copy.</p></div></li>
-    <li><time>09:32</time><div><strong>Unexpected edits appear</strong><p>The budget and other files change within minutes.</p></div></li>
-    <li><time>09:40</time><div><strong>The owner pauses access</strong><p>With affected devices isolated, the owner chooses 09:25 as the recovery point.</p></div></li>
-    <li><time>10:15</time><div><strong>The team gets its budget back</strong><p>After checking the 09:12 copy, the owner restores it.</p></div></li>
-  </ol>
+<details><summary>Keep a separate backup</summary><p>Recovery depends on the history your storage still holds. Keep an independent offline backup and practise restoring a few files before you need it.</p></details></div><div class="defence-example" data-recovery-example>
+  <div class="defence-title"><h3><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></svg> Pier 4 drawings</h3><span>Example</span></div>
+  <div class="defence-body">
+    <fieldset disabled>
+      <legend>Choose a time before the attack</legend>
+      <div class="defence-track">
+        <label><input type="radio" name="recovery-time" value="08:30"><span>08:30</span></label><label><input type="radio" name="recovery-time" value="09:00"><span>09:00</span></label><label><input type="radio" name="recovery-time" value="09:30" checked><span>09:30</span></label>
+        <span>09:40 <b>Attack</b></span>
+      </div>
+    </fieldset>
+    <fieldset class="defence-files" disabled>
+      <legend>Available versions</legend>
+      <label>
+        <input type="checkbox" checked data-saves="08:12 08:51 09:14" aria-label="Restore Site plan.pdf">
+        <span>Site plan.pdf</span><span>Saved 09:14</span>
+      </label><label>
+        <input type="checkbox" checked data-saves="08:44 09:22" aria-label="Restore Elevations.pdf">
+        <span>Elevations.pdf</span><span>Saved 09:22</span>
+      </label><label>
+        <input type="checkbox" checked data-saves="09:26" aria-label="Restore Markups.pdf">
+        <span>Markups.pdf</span><span>Saved 09:26</span>
+      </label>
+    </fieldset>
+  </div>
+  <div class="defence-outcome" hidden>
+    <p role="status" aria-atomic="true"></p>
+    <button type="button">Restore sample files</button>
+  </div>
 </div></div></div></section><section class="band tint"><div class="shell section"><h2 class="compact">Related features</h2><div class="related"><a class="arrow" href="/features/recovery/">Backup and recovery</a>
 <a class="arrow" href="/features/protection/">Data protection</a>
 <a class="arrow" href="/features/sync/">Desktop sync</a></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>

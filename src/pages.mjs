@@ -1,12 +1,16 @@
 import { readFile } from 'node:fs/promises';
 import { comparison } from './comparison.mjs';
-import { audiences, portals, portalSample, locations, workflow, defence, directory, sharingSample, recoverySteps } from './showcase.mjs';
+import { clientSharing, locations, workflow, directory, sharingSample } from './showcase.mjs';
+import { defence, recovery } from './defence.mjs';
+import { industries } from './industry-data.mjs';
+import { surfaceDemo } from './surface-demo.mjs';
 import { features } from './features.mjs';
 import { scenarios, comparisons, storage, faq } from './content.mjs';
 
 const fragment = async name => (await readFile(new URL(name + '.html', import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
-const [hero, exampleMarkup] = await Promise.all(['hero', 'example'].map(fragment));
-const example = action => exampleMarkup.replace('{{learn-more}}', action);
+const accounting = industries.find(item => item.slug === 'accounting');
+const creative = industries.find(item => item.slug === 'creative-agencies');
+const hero = (await fragment('hero')).replace('{{surface}}', surfaceDemo(accounting));
 const access = '<a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a>';
 const contact = '<a href="/contact/">submit a support ticket</a>';
 const link = (url, label) => `<a class="arrow" href="${url}">${label}</a>`;
@@ -29,18 +33,14 @@ function shot(name, label = 'ShareSurface workspace with sample files') {
   <figcaption>${label}</figcaption></figure>`;
 }
 
-function video(name) {
-  const tour = name === 'walkthrough';
-  const title = tour ? 'From a search to a client handover' : 'How a live Surface changes';
+function video() {
   return `<figure class="movie">
-    <video aria-label="${title}" width="${tour ? 1360 : 1600}" height="${tour ? 1020 : 900}" controls playsinline preload="none" poster="/media/${name}-poster.webp" src="/media/${name}.mp4">
-      <track ${tour ? 'default ' : ''}kind="captions" src="/media/${name}.vtt" srclang="en" label="English">
-      <a href="/media/${name}.mp4">Watch ${title}</a>
+    <video aria-label="From a search to a client handover" width="1360" height="1020" controls playsinline preload="none" poster="/media/walkthrough-poster.webp" src="/media/walkthrough.mp4">
+      <track default kind="captions" src="/media/walkthrough.vtt" srclang="en" label="English">
+      <a href="/media/walkthrough.mp4">Watch From a search to a client handover</a>
     </video>
-    <figcaption>${title} · ${tour ? '30' : '22'} seconds · Sample files</figcaption>
-    <details><summary>Read transcript</summary><p>${tour
-    ? 'Search the contents of your files for “summer”. Select Project brief.txt to see the matching text. In Surfaces, open Acme Client. Four files match the Acme and Approved tags. Choose Share, enter the recipient’s email address and choose a link. Check the permissions and expiry. After email verification the client can return to the same link for the current files.'
-    : 'The client sees only files tagged both Acme and Approved. Add Approved to Launch plan.docx. The client refreshes the same link and sees both approved files. Remove Approved from the plan. On refresh, only Project brief.pdf remains on the client’s list.'}</p></details>
+    <figcaption>From a search to a client handover · 30 seconds · Sample files</figcaption>
+    <details><summary>Read transcript</summary><p>Search the contents of your files for “summer”. Select Project brief.txt to see the matching text. In Surfaces, open Acme Client. Four files match the Acme and Approved tags. Choose Share, enter the recipient’s email address and choose a link. Check the permissions and expiry. After email verification the client can return to the same link for the current files.</p></details>
   </figure>`;
 }
 
@@ -56,7 +56,7 @@ const folds = (rows, firstOpen = false) => `<div class="folds">${join(rows, ([he
   `<details${id ? ` id="${id}"` : ''}${firstOpen && i === 0 ? ' open' : ''}><summary>${heading}</summary><p>${body}</p></details>`)}</div>`;
 
 const close = '<button type="button" class="dismiss" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="m5 5 14 14M19 5 5 19"/></svg></button>';
-const tour = `<dialog id="tour" class="popup film" aria-label="30 second workspace tour">${close}${video('walkthrough')}</dialog>`;
+const tour = `<dialog id="tour" class="popup film" aria-label="30 second workspace tour">${close}${video()}</dialog>`;
 const tileArt = '<span class="tile-art" aria-hidden="true"></span>';
 const plus = '<span class="plus" aria-hidden="true"></span>';
 const storageChoices = `<div class="locations">${join(storage, ([heading, body]) =>
@@ -73,23 +73,36 @@ function page(slug, name, description, html, withCall = true) {
 }
 
 const toolbox = [
-  ['search','Discover','Find a brief by a phrase inside it.'],
-  ['docs','Docs','Write and edit a proposal together.'],
-  ['spreadsheets','Spreadsheets','Build the project budget as a team.'],
-  ['sign','ShareSurface Sign','Collect signatures and verify the PDF.']
+  ['docs','Document editor','Write a proposal together and export it as a PDF.'],
+  ['spreadsheets','Spreadsheet editor','Build a budget with formulas, filters and charts.'],
+  ['images','Image editor','Crop, rotate or resize artwork for a client.'],
+  ['sign','ShareSurface Sign','Request signatures and verify the signed PDF.']
 ];
-const everyday = `${headingRow('Work together in one place.',link('/features/','Explore all '+Object.keys(features).length+' features'))}
-  <div class="tools-row">${join(toolbox,([key,name,body])=>`<a href="/features/${key}/" class="${key}"><span class="tool-art" aria-hidden="true">${pictures[key] && key !== 'search' ? `<img loading="lazy" decoding="async" src="/images/${key}.webp" alt="" width="${pictures[key][1]}" height="${pictures[key][2]}">` : tileArt}</span>
+const cropArt = `<span class="crop-art"><img loading="lazy" decoding="async" src="/images/hero.webp" alt="" width="1800" height="800"><i></i></span>`;
+const everyday = `${headingRow('Edit and sign right in ShareSurface.',link('/features/','Explore all '+Object.keys(features).length+' features'))}
+  <p>ShareSurface has its own document, spreadsheet and image editors, plus built-in electronic signatures. No third-party plugins or extensions required.</p>
+  <div class="tools-row">${join(toolbox,([key,name,body])=>`<a href="/features/${key}/" class="${key}"><span class="tool-art" aria-hidden="true">${pictures[key] ? `<img loading="lazy" decoding="async" src="/images/${key}.webp" alt="" width="${pictures[key][1]}" height="${pictures[key][2]}">` : key === 'images' ? cropArt : tileArt}</span>
     <strong>${name}</strong><span>${body}</span></a>`)}</div>
-  <div class="industry-links">
-    <div><h3>See how other teams share files.</h3>${link('/industries/','Explore all industries')}</div>
-    <div>${link('/industries/accounting/','Collect client statements')}
-${link('/industries/architecture-engineering/','Issue updated drawings')}
-${link('/industries/creative-agencies/','Publish a press kit')}</div>
-  </div>`;
+  ${link('/features/search/','Find files by their contents with Discover')}`;
 
-page('', 'ShareSurface | File sharing, on your terms', 'Organise files across folders, share a live link with clients and control AI access. Use your computer, your own cloud or ShareSurface managed storage.',
-  hero + tour + example(link('/features/surfaces/','Explore Surfaces')) + audiences + portals + locations + workflow + defence +
+const industryPaths = {
+  accounting:'M5 2h14v20H5z M8 6h8 M9 11h.1 M12 11h.1 M15 11h.1 M9 15h.1 M12 15h.1 M15 15v3 M9 18h3',
+  'law-firms':'M12 3v17 M6 21h12 M3 6h18 M5 6l-4 9a5 5 0 0 0 8 0L5 6 M19 6l-4 9a5 5 0 0 0 8 0l-4-9 M1 15h8 M15 15h8',
+  'financial-advisors':'M3 3v18h18 M6 15l5-5 3 3 7-8 M15 5h6v6',
+  'architecture-engineering':'M3 21h18L3 3v18Z M8 16h3l-3-3z M3 10h2 M3 15h2 M14 4l6 6 M18 2l4 4-6 6-4-4z',
+  consulting:'M2 7h20v14H2z M8 7V3h8v4 M2 12q10 4 20 0 M12 12v4',
+  'creative-agencies':'M3 4h18v16H3z M3 17l6-6 6 6 3-3 3 3 M14 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0'
+};
+const sectors = `<section class="sectors" id="industries"><div class="shell section">
+  ${headingRow('How does your industry share files?',link('/industries/','Explore industries'))}
+  <div class="sector-list">${join(industries,({slug,audience,task})=>`<a href="/industries/${slug}/">
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${industryPaths[slug]}"/></svg>
+    <span><strong>${audience}</strong><span>${task}</span></span>
+  </a>`)}</div>
+</div></section>`;
+
+page('', 'ShareSurface | File sharing, on your terms', 'Bring project files together across folders, computers and cloud storage in multiple countries. Share a live Surface and control who sees what.',
+  hero + tour + locations + sectors + clientSharing + workflow + defence +
   band(everyday, 'everyday', 'docs') +
   band(`<div class="split answers"><div><h2>Quick answers</h2>${link('/help/', 'Search all FAQs')}</div>${faqBlock([faq[1],faq[2],faq[3],faq[6]])}</div>`,'tint','get-started')
 );
@@ -104,12 +117,17 @@ const featureActions = {
   'cloud-storage': link('/storage/','Compare storage options'),
   'google-drive': link('/storage/#migration','Choose a destination'),
   onedrive: link('/storage/#migration','Choose a destination'),
+  portals: link('#how-it-works','Try a brand colour'),
   surfaces: link('#how-it-works','Try a live Surface')
 };
 for (const [key, [name, blurb, image, details, related]] of Object.entries(features)) {
-  const extra = key === 'surfaces' ? example(link('/features/sharing/','Explore secure sharing')) + band(`<div class="split reverse">${shot('recipient','Client view with sample files')}${video('surfaces')}</div>`,'tint')
+  const extra = key === 'surfaces' || key === 'portals' ? band(`<div class="industry-intro">
+      <h2>${key === 'surfaces' ? 'See how a shared Surface works' : 'Give your client a branded view'}</h2>
+      <p>${key === 'surfaces' ? 'Oak Ledger has shared its monthly reports Surface with Harbour. Change the tags on a file to see what Harbour can open on the next visit.' : 'North Studio has already shared its brand library with Solstice. Try a brand colour, then add the Brand assets tag to the guidelines.'}</p>
+    </div>${surfaceDemo(key === 'surfaces' ? accounting : creative, {freeze:key === 'surfaces'})}
+    ${link('/features/sharing/','Explore secure sharing')}`,'tint','how-it-works')
     : ['sync','recovery'].includes(key) ? '<div class="shell">' + link('/downloads/', 'Get the desktop app') + '</div>' : '';
-  const art = key === 'portals' ? portalSample : key === 'sharing' ? sharingSample : key === 'ransomware' ? recoverySteps : image ? shot(image)
+  const art = key === 'sharing' ? sharingSample : key === 'ransomware' ? recovery : key === 'portals' ? '' : image ? shot(image)
     : key === 'sign' ? `<div class="sign popup-art">${tileArt}</div>`
     : ['protection','recovery'].includes(key) ? '<div class="protect-art" aria-hidden="true"></div>' : '';
   page('features/'+key, name, blurb,

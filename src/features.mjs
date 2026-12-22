@@ -9,14 +9,14 @@ const migrationSteps = [
 
 // Each entry supplies a feature page, its directory listing and related pages.
 export const features = {
-  surfaces: ['Surfaces', 'A Surface collects files by tag. Make one for yourself, share one with your team or work across organisations.', 'acme', [
+  surfaces: ['Surfaces', 'Use tags to bring files from different folders into one view. Keep a Surface for yourself or share it with your team or a client.', 'acme', [
     ['Start with your own view', 'Skip the hunt through nested folders in Windows File Explorer. Tag a brief, budget and schedule with Launch. A Launch Surface brings all three together, wherever you filed them.'],
     ['Give your team a different view', 'Your team can see the full Launch collection while you track just the files tagged Launch and Review. One brief can appear in both Surfaces without anyone making a second copy.'],
-    ['Share across organisations', 'Set a client Surface to include Acme and Approved and exclude Internal. Check the matches, then invite the client by email. They can open matching cloud files with a verification code, without a ShareSurface account.'],
-    ['Keep one link current', 'Add Approved to the next Acme report. Your client sees it when they refresh the same live link. Remove the tag to take the report out of that collection.']
+    ['Share across organisations', 'Set a Surface to match both Harbour and Reports. Check the matching files, then share the Surface with your client by email. They can open matching cloud files with a verification code, without a ShareSurface account.'],
+    ['Keep one link current', 'When the next Harbour report is ready, give it both tags. Your client sees it on refresh. Removing either tag takes it out of this Surface without deleting the original.']
   ], 'tags portals sharing'],
-  portals: ['Branded client portals', 'Give each client a familiar place to send files, review work and pick up the latest reports.', 'recipient', [
-    ['Make the portal yours', 'In People and access, open Workspace branding. Pick your logo and colours for live Surfaces. Clients see them from email verification through to the file list, alongside the ShareSurface name.'],
+  portals: ['Branded client portals', 'Give each client a branded place to review work and pick up reports. Collect their files with a separate upload link.', 'recipient', [
+    ['Make the portal yours', 'In People and access, open Workspace branding. Pick your logo and colours for live Surfaces. Clients see your branding from email verification through to the file list.'],
     ['Tailor the look for one client', 'Open Appearance on a live Surface to give that portal its own logo and palette. Other portals keep your workspace branding.'],
     ['Collect privately and deliver separately', 'Ask for statements with an upload-only invitation. Give the client a separate live link to approved reports so they can return each month without seeing your working papers.']
   ], 'requests sharing workspaces'],
@@ -28,7 +28,7 @@ export const features = {
     ['Change or end access', 'In Shared by you, update permissions, adjust the expiry or revoke a link. Recipients keep copies they already downloaded. Check other invitations and public embeds separately.']
   ], 'portals protection requests'],
   tags: ['Tags', 'Organise a file by client, project and status without moving it.', 'tags-panel', [
-    ['Label a file more than one way', 'Add Design, Acme and Approved to a brief. It can now appear in the design team’s collection and a client handover while staying in its original folder.'],
+    ['Label a file more than one way', 'Add Design, Acme and Deliverables to a brief. It can now appear in the design team’s collection and a client handover while staying in its original folder.'],
     ['Reuse the same spelling', 'Start typing in the tag editor to see matching labels from your catalogue. Select a suggestion or enter a new tag.'],
     ['Make tags do the filing', 'Save a Surface for each audience. Check which live shares and AI connections use a tag before changing it. Workspace Surface recipients can see all current workspace tags on matching files. Personal tags and labels on standalone file shares stay private.']
   ], 'surfaces search automations'],

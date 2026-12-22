@@ -1,12 +1,12 @@
 # ShareSurface
 
-> Organise files across folders, share a live link with clients and control AI access. Use your computer, your own cloud or ShareSurface managed storage.
+> Bring project files together across folders, computers and cloud storage in multiple countries. Share a live Surface and control who sees what.
 
 A Surface is a collection selected by tags. Live sharing can include future matches. File storage regions do not determine where all processing happens. See the Trust Center for scope and limitations.
 
 ## Product and access
 
-- [ShareSurface](https://sharesurface.com/) Organise files across folders, share a live link with clients and control AI access. Use your computer, your own cloud or ShareSurface managed storage.
+- [ShareSurface](https://sharesurface.com/) Bring project files together across folders, computers and cloud storage in multiple countries. Share a live Surface and control who sees what.
 - [Pricing and access](https://sharesurface.com/pricing/) ShareSurface is currently free. No credit card required. Request access with your email address.
 - [Storage options](https://sharesurface.com/storage/) Combine managed storage, your computer or server, Amazon S3 and Azure Blob Storage in one workspace. Migrate from Google Drive or OneDrive.
 - [Desktop downloads](https://sharesurface.com/downloads/) Get ShareSurface for Windows or Mac through your signed-in workspace. Connect, sync and back up selected folders.
@@ -28,18 +28,18 @@ A Surface is a collection selected by tags. Live sharing can include future matc
 
 - [Use cases](https://sharesurface.com/use-cases/) See how to share project files, collect statements, maintain a press kit and connect an AI client.
 - [File sharing by industry](https://sharesurface.com/industries/) Try file sharing examples for accounting, law, financial advice, architecture, engineering, consulting and creative work. Review the controls each workflow needs.
-- [File sharing for accountants](https://sharesurface.com/industries/accounting/) Give clients one place to find each month’s reports, with your firm’s logo and colours. Collect their statements through a separate upload-only link.
-- [Document sharing for law firms](https://sharesurface.com/industries/law-firms/) Collect evidence privately and give outside counsel a time-limited link to the exhibits you clear for review.
-- [File sharing for financial advisors](https://sharesurface.com/industries/financial-advisors/) Gather statements before a quarterly review and give each household a link to the reports you approve.
-- [File sharing for architects and engineers](https://sharesurface.com/industries/architecture-engineering/) Keep drawings in their discipline folders. Give site teams across several organisations one link to the latest issued plans.
-- [Client file sharing for consultants](https://sharesurface.com/industries/consulting/) Write a report together, give an AI assistant selected research notes and share only the approved PDFs with your client.
-- [Asset sharing for creative agencies](https://sharesurface.com/industries/creative-agencies/) Let clients comment on campaign assets in a branded portal. Publish selected artwork on your website from the same originals.
+- [File sharing for accountants](https://sharesurface.com/industries/accounting/) Give clients one link to each month’s reports in a portal with your firm’s logo and colours. Keep the reconciliation workbook with your team.
+- [Document sharing for law firms](https://sharesurface.com/industries/law-firms/) Give outside counsel a time-limited link to the exhibits for a matter. Add new evidence to the same link while case notes stay with your team.
+- [File sharing for financial advisors](https://sharesurface.com/industries/financial-advisors/) Collect statements privately before a quarterly review. Give each household a single link to its portfolio summaries across the year.
+- [File sharing for architects and engineers](https://sharesurface.com/industries/architecture-engineering/) Keep drawings in their discipline folders. Give contractors across several firms one link to the latest set of site plans.
+- [Client file sharing for consultants](https://sharesurface.com/industries/consulting/) Share a process review and implementation roadmap through one client link. Let an AI assistant check purchasing rules in a separate set of policy documents.
+- [Asset sharing for creative agencies](https://sharesurface.com/industries/creative-agencies/) Give your client a branded portal for logos and guidelines. Update the collection as the campaign develops while keeping your production budget private.
 
 ## Features
 
 - [Features](https://sharesurface.com/features/) Explore live Surfaces, branded portals, storage, migration, secure sharing, editing, automation, AI and ransomware protection.
-- [Surfaces](https://sharesurface.com/features/surfaces/) A Surface collects files by tag. Make one for yourself, share one with your team or work across organisations.
-- [Branded client portals](https://sharesurface.com/features/portals/) Give each client a familiar place to send files, review work and pick up the latest reports.
+- [Surfaces](https://sharesurface.com/features/surfaces/) Use tags to bring files from different folders into one view. Keep a Surface for yourself or share it with your team or a client.
+- [Branded client portals](https://sharesurface.com/features/portals/) Give each client a branded place to review work and pick up reports. Collect their files with a separate upload link.
 - [Secure sharing](https://sharesurface.com/features/sharing/) Decide who can open a link, which files they see and what they can do with them.
 - [Tags](https://sharesurface.com/features/tags/) Organise a file by client, project and status without moving it.
 - [Discover](https://sharesurface.com/features/search/) Find files by their contents, related words, names and tags.

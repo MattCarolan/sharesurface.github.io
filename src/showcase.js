@@ -1,42 +1,6 @@
-// Each example freezes at the moment the visitor switches modes.
 const freezeTime = () => new Date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'long' });
-for (const form of document.querySelectorAll('.surface-sample')) {
-  const boxes = [...form.querySelectorAll('input[type=checkbox]')];
-  const mode = form.elements.namedItem('mode');
-  const result = form.querySelector('.sample-result');
-  const stamp = form.querySelector('.sample-frozen');
-  const hint = form.querySelector('.sample-explanation');
-  const selected = () => boxes.filter(box => box.checked).map(box => box.value);
-  let frozen;
-  function render() {
-    const live = mode.value === 'live';
-    const matches = selected();
-    const snapshotOption = form.querySelector('[value=snapshot]');
-    snapshotOption.disabled = live && !matches.length;
-    if (live) frozen = undefined;
-    else frozen ??= { files: matches, at: freezeTime() };
-    result.textContent = (frozen?.files || matches).join(' · ') || 'No approved files';
-    stamp.hidden = live;
-    stamp.textContent = frozen ? 'Frozen on ' + frozen.at : '';
-    hint.textContent = frozen ? 'Only the selected versions are shared. New files stay out. Replacing or deleting a file makes it unavailable. No backup copy is created.'
-      : matches.length ? 'The live link follows the Approved tag.'
-      : 'Add an Approved tag to share a file or freeze a selection.';
-  }
-  boxes.forEach(box => { box.disabled = false; });
-  form.querySelector('.mode').hidden = false;
-  form.querySelector('[type=reset]').hidden = false;
-  form.addEventListener('change', render);
-  form.addEventListener('reset', event => {
-    event.preventDefault();
-    for (const input of form.querySelectorAll('input')) input.checked = input.defaultChecked;
-    render();
-  });
-  form.addEventListener('submit', event => event.preventDefault());
-  render();
-}
-
-for (const studio of document.querySelectorAll('.portal-studio')) {
-  const palette = studio.querySelector('fieldset');
+for (const palette of document.querySelectorAll('.brand-choices')) {
+  const studio = palette.closest('[data-colour]');
   palette.hidden = false;
   const changeColour = () => { studio.dataset.colour = palette.querySelector(':checked').value; };
   palette.addEventListener('change', changeColour);

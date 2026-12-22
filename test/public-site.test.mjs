@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { countryNames, londonLive, regions } from '../src/regions.mjs';
+import { industries } from '../src/industry-data.mjs';
 
 const domain = 'https://sharesurface.com';
 const read = relative => readFile(new URL('../dist/' + relative, import.meta.url),'utf8');
@@ -60,19 +61,53 @@ test('the security download mirrors each displayed answer and reference',async (
   }
 });
 
-test('each industry has a specific handover and its own working example markup', () => {
-  const examples = [...html].filter(([route]) => /^\/industries\/.+\/$/.test(route));
-  assert.ok(examples.length >= 6);
+test('all six industries have direct homepage links and distinct shared Surfaces', () => {
+  const main = html.get('/').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+  const targets = ['accounting', 'architecture-engineering', 'consulting', 'creative-agencies', 'financial-advisors', 'law-firms'];
+  assert.deepEqual(industries.map(item => item.slug).sort(), targets);
   const sets = new Set();
-  for (const [route,body] of examples) {
+  for (const {slug, set, project, tag, brand, audienceLabel, files} of industries) {
+    const route = '/industries/' + slug + '/';
+    const body = html.get(route);
+    assert.ok(main.includes(`href="${route}"`), route);
     assert.ok(html.get('/industries/').includes(`href="${route}"`));
-    const files = [...body.matchAll(/<input type="checkbox"[^>]*value="([^"]+)"/g)].map(([,file]) => file);
-    assert.equal(files.length,3);
-    assert.ok(body.includes(`aria-atomic="true">${files[0]}</p>`));
+    for (const label of [set, project, tag, brand, audienceLabel, ...files]) {
+      assert.ok(body.includes(label), route + ' missing ' + label);
+    }
     assert.ok(body.includes('href="/trust/"'));
     sets.add(files.join());
   }
-  assert.equal(sets.size,examples.length);
+  assert.equal(sets.size,industries.length);
+});
+
+test('a shared Surface shows the files matching both tags before any edits', () => {
+  const routes = ['/', '/features/surfaces/', '/features/portals/', ...industries.map(item => '/industries/' + item.slug + '/')];
+  const tags = fragment => [...fragment.matchAll(/class="file-tag [^"]+">([^<]+)</g)].map(m => m[1]);
+  for (const route of routes) {
+    const body = html.get(route);
+    const sample = body.match(/class="surface-example"[\s\S]*?<\/dialog>/)?.[0];
+    assert.ok(sample, route);
+    assert.match(sample, /class="live-audience">Shared with [^<]+</, route);
+    assert.doesNotMatch(body, /portal-byline|Shared with ShareSurface/i, route);
+    assert.doesNotMatch(sample, /type="checkbox"/, route);
+    assert.match(sample, /class="brand-choices"/, route);
+    assert.match(sample, /value="save">Save tags</, route);
+    assert.equal(sample.includes('class="freeze-compare"'), route === '/features/surfaces/', route);
+
+    const rule = tags(sample.split('class="source-files"')[0]);
+    assert.equal(new Set(rule).size, 2, route);
+    const rows = sample.split('class="client-files"')[0].split('class="source-file"').slice(1);
+    assert.equal(rows.length, 3, route);
+    const client = sample.split('class="client-output"')[1].split('class="link-state"')[0];
+    for (const [index, row] of rows.entries()) {
+      const file = row.match(/class="file-name">([^<]+)</)[1];
+      assert.ok(row.includes(`aria-label="Edit tags for ${file}"`), route);
+      const fileTags = tags(row);
+      const matches = rule.every(tag => fileTags.includes(tag));
+      assert.equal(matches, index === 0, route + ' tag match for ' + file);
+      assert.equal(client.includes(file), matches, route + ' initial client access to ' + file);
+    }
+  }
 });
 
 test('workspace security controls and their limits are available without client-side scripts', () => {

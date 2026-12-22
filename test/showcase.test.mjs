@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { features } from '../src/features.mjs';
+import { industries } from '../src/industry-data.mjs';
 import { groups } from '../src/showcase.mjs';
 
 const output = file => readFile(new URL('../dist/' + file, import.meta.url), 'utf8');
@@ -19,9 +20,44 @@ test('the eight homepage priorities lead to working product pages with no script
     const part = home.split('data-highlight="'+key+'"')[1].split('data-highlight=')[0];
     assert.ok(part.includes('href="'+href+'"'), key);
   }
-  for (const text of ['Windows File Explorer','For yourself','For your team','Across organisations','Live','Frozen']) {
-    assert.ok(home.includes(text),text);
+  assert.match(home, /<option value="snapshot">Frozen selection<\/option>/);
+});
+
+test('the homepage opens with a branded live Surface and gives storage early prominence', () => {
+  const hero = home.match(/<section class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const example = hero.split('id="how-it-works"')[1];
+  const accounting = industries.find(item => item.slug === 'accounting');
+  assert.match(example, /class="surface-example"/);
+  assert.ok(example.includes(accounting.brand));
+  assert.ok(example.includes(accounting.files[1]));
+  assert.match(hero, /href="https:\/\/app\.sharesurface\.com\/apply\.html"/);
+  assert.ok(home.indexOf('data-highlight="storage"') < home.indexOf('data-highlight="ai"'));
+});
+
+test('the homepage links to all four built-in editing and signing tools', () => {
+  const tools = home.match(/<section[^>]*id="docs"[^>]*>([\s\S]*?)<\/section>/)[1];
+  for (const tool of ['docs', 'spreadsheets', 'images', 'sign']) {
+    assert.ok(tools.includes(`href="/features/${tool}/"`), tool);
   }
+});
+
+test('the recovery example has different available files at different restore points', () => {
+  const recovery = home.split('data-recovery-example')[1].split('</article>')[0];
+  const times = [...recovery.matchAll(/name="recovery-time" value="(\d\d:\d\d)"/g)].map(m => m[1]);
+  const histories = [...recovery.matchAll(/data-saves="([^"]+)"/g)].map(m => m[1].split(' '));
+  assert.ok(times.length > 1 && histories.length > 1);
+  const counts = times.map(time => histories.filter(saves => saves.some(saved => saved <= time)).length);
+  assert.ok(new Set(counts).size > 1);
+  assert.match(recovery, /<button type="button">Restore sample files<\/button>/);
+});
+
+test('the security example pairs a restricted file with audit and block policies', () => {
+  const policy = home.split('data-policy-example')[1].split('</article>')[0];
+  assert.match(policy, /name="sample-policy" value="audit" checked/);
+  assert.match(policy, /name="sample-policy" value="block"/);
+  assert.match(policy, /Restricted/);
+  assert.match(policy, /<summary>[^<]*audit history/i);
+  assert.match(policy, /role="status"/);
 });
 
 test('the grouped directory exposes every feature exactly once', async () => {

@@ -21,10 +21,14 @@
 .industry-list a:hover h2 { color:var(--teal); text-decoration:underline }
 .industry-list p { margin-top:.5rem }
 .industry-list span { font-size:1.5rem; position:absolute; right:.2rem; top:1.32rem }
-.industry-sample { padding:clamp(20px,2.7vw,42px); background:var(--wash); border-radius:22px }
-.industry-sample p+p { margin:0 0 1.3rem }
-.industry-sample .example-panel { box-shadow:0 9px 28px #173c5116; border:1px solid var(--line) }
-.industry-sample .panel-head span { flex:none }
+.industry-intro { margin-bottom:1.5rem }
+.industry-intro h2 { max-width:36ch; font-size:clamp(1.7rem,2.5vw,2.25rem) }
+.industry-intro h2+p { max-width:80ch; margin-top:.7rem }
+.industry-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.6rem,4vw,3.5rem); margin:clamp(2.4rem,5vw,4rem) 0 0; padding:0; list-style:none; counter-reset:step }
+.industry-steps li { border-top:1px solid var(--line); padding-top:1.2rem; counter-increment:step }
+.industry-steps h3 { font-size:1.2rem }
+.industry-steps h3::before { content:counter(step) ". "; color:var(--teal) }
+.industry-steps p { margin-top:.7rem }
 @media(max-height:420px) {
   .trust-layout nav { position:static }
 }
@@ -33,13 +37,7 @@
   .flow li+li { margin-top:1.4rem }
   .flow li+li::before { content:none }
   .trust-layout nav { position:static; margin-bottom:2.4rem }
-}
-@media(max-width:590px) {
-  .industry-sample { padding:.75rem }
-  .industry-sample .panel-head { flex-wrap:wrap; padding:1rem }
-  .industry-sample .file-table fieldset,.industry-sample .rule,.industry-sample .result { padding-inline:.75rem }
-  .industry-sample .file-table input { margin:0 .5rem 0 0 }
-  .industry-sample .file-table i { display:none }
+  .industry-steps { grid-template-columns:1fr; gap:1.4rem }
 }
 @media print {
   body:has(.trust-layout) :is(.site-header,.site-footer,.actions,.trust-layout nav) { display:none }

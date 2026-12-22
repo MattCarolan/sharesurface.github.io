@@ -61,11 +61,11 @@ const questions = [
   ], '/features/email/', 'Set up email uploads'],
   ['surfaces', 'sharing', [
     'How does a Surface work?',
-    'A Surface collects files by tag. For example, tag a file with both Acme and Approved to add it to a collection that requires both. A client with a live invitation sees matching cloud files when they refresh the same link.'
+    'A Surface brings together files that match its tag rules. Share a live Surface with Harbour that requires both Harbour and Reports. Give a cloud file those tags and your client sees it when they refresh the link. Remove either tag to take it out of that view.'
   ], '/#how-it-works', 'Try changing a tag'],
   ['portal', 'sharing', [
     'Can I use my logo on a client portal?',
-    'Yes. Owners and administrators can set a logo and colours for live Surfaces across a workspace. You can customise the appearance for one client. The ShareSurface name stays visible. Single-file links and frozen selections keep their existing design.'
+    'Yes. Owners and administrators can set a logo and colours for live Surfaces across a workspace. You can customise the appearance for one client. Single-file links and frozen selections keep their existing design.'
   ], '/features/portals/', 'Explore branded client portals'],
   ['snapshot', 'sharing', [
     'When should I choose a frozen selection?',

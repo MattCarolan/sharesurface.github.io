@@ -23,23 +23,6 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-document.querySelectorAll('.file-table').forEach(form => {
-  const inputs = [...form.querySelectorAll('input')];
-  inputs.forEach(input => { input.disabled = false; });
-  const reset = form.querySelector('button');
-  reset.hidden = false;
-  function update() {
-    const files = inputs.filter(input => input.checked).map(input => input.value);
-    form.querySelector('[role=status]').textContent = files.length ? files.join(' · ') : 'No files match both tags. The link is still the same.';
-  }
-  form.addEventListener('change', update);
-  form.addEventListener('reset', event => {
-    event.preventDefault();
-    inputs.forEach(input => { input.checked = input.defaultChecked; });
-    update();
-  });
-  update();
-});
 
 for (const link of document.querySelectorAll('.enlarge')) {
   link.addEventListener('click', event => {

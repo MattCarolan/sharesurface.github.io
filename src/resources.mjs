@@ -50,7 +50,7 @@ const securitySection = (heading, description, rows, style = '') => band(
 
 page('security/center','Security Center for workspace administrators',
   'Manage passkeys, protected links, activity alerts, audit exports, data loss prevention, ransomware recovery, retention and legal holds in ShareSurface.',
-  title('Workspace administration','Security Center','Choose a workspace, then open People and access → Security Center. Owners set the rules. Owners and administrators can review access and download activity.',
+  title('Workspace administration','Security Center','Set rules for external sharing, spot unusual activity and trace who opened a file. Workspace owners manage policies in People and access. Administrators can review alerts and export audit history.',
     link('#dlp','Protect shared links') + link('#ransomware','Recover files') + link('/trust/', 'Security questionnaire')) +
   securitySection('Decide who gets in.', 'Set rules for your team and the people you work with outside your organisation. Choose defaults that fit the files you share most often.', [
     ['Require a passkey after sign-in','In Profile settings, open Security → My account within ten minutes of signing in. Set up your passkey, save the recovery code offline and ask your team to enrol. A password reset cannot restore access if you lose both. Verify your passkey within five minutes before changing Require MFA.</p><p>All members and guests need a verified passkey to open the workspace. Each desktop sign-in requires separate approval for up to eight hours. Enforcing MFA blocks MCP clients. External links, embeds and scheduled jobs keep their own access rules.', 'mfa'],
@@ -93,7 +93,7 @@ page('about','About ShareSurface','The story of ShareSurface, which began in 201
 
 page('guides','How-to guides','Connect storage, migrate from OneDrive or Google Drive, brand a client portal, share a Surface and control AI access.',
   title('Guides','Get started with ShareSurface','Watch the 30-second tour or pick a task.') +
-  band(`<div class="split"><div>${folds(guides)}${link('/#how-it-works','Try changing a tag')}</div>${video('walkthrough')}</div>`,'','watch'));
+  band(`<div class="split"><div>${folds(guides)}${link('/#how-it-works','Try changing a tag')}</div>${video()}</div>`,'','watch'));
 page('help','FAQ and help centre','Find answers about sign-in, invitations, storage and file access. Contact ShareSurface support.',
   helpPage(),false);
 page('contact','Contact and support','Get help from Untitled Software with ShareSurface access, storage, privacy or security questions.',

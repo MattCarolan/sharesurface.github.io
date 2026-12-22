@@ -13,8 +13,8 @@ const read = async path => (await readFile(new URL(path, root), 'utf8')).replace
 const [head, header, footer, base, visual, faqStyles, comparisonStyles, organisationStyles, navigation, faqScript, comparisonScript] = await Promise.all([
   'src/head.html','src/header.html','src/footer.html','src/base.css','src/visual.css','src/faq.css','src/comparison.css','src/organisations.css','public/navigation.js','src/faq.js','src/comparison.js'
 ].map(read));
-const css = [base, visual, faqStyles, comparisonStyles, organisationStyles, await read('src/showcase.css')].join('\n');
-const script = [navigation, faqScript, comparisonScript, await read('src/showcase.js')].join('\n');
+const css = [base, visual, faqStyles, comparisonStyles, organisationStyles, await read('src/showcase.css'), await read('src/surface-demo.css'), await read('src/defence.css')].join('\n');
+const script = [navigation, faqScript, comparisonScript, await read('src/showcase.js'), await read('src/surface-demo.js'), await read('src/defence.js')].join('\n');
 const rev = value => createHash('sha256').update(value).digest('hex').slice(0,12);
 const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const output = new Map([['site.css', css],['navigation.js', script],questionnaire(domain),['llms.txt',pageIndex(domain,pages)]]);
