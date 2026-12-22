@@ -121,8 +121,8 @@ export const features = {
   ], 'portals protection ai'],
   receipts: ['My Receipts', 'Scan receipts, capture expenses and keep evidence with each entry.', '', [
     ['Capture the original', 'Scan with your phone, drag in photos and PDFs, upload a batch or choose a ShareSurface file. Eligible inboxes can also receive forwarded email.'],
-    ['Connect a local folder', 'In supported browsers, choose a folder on your computer. My Receipts checks for new photos and PDFs while open and catches up when you return. Local originals stay untouched.'],
-    ['Review the details', 'The browser reads supported receipts. Check the date, currency and amounts, or enter them by hand. Track meal allowances, healthcare claims and payments.'],
+    ['Connect a local folder', 'Choose a receipt folder in the Windows or Mac desktop app. Leave ShareSurface running and signed in to import new photos and PDFs even with your browser closed. The originals stay on your computer.'],
+    ['Review the details', 'ShareSurface reads supported receipts. Check the date, currency and amounts, or enter them by hand. Track meal allowances, healthcare claims and payments.'],
     ['Assign expenses as you review', 'Choose a Surface when you save a business expense. The Receipts widget updates automatically. You can share a summary with selected members while keeping the merchant and receipt private.']
   ], 'dashboards spreadsheets email'],
   embedding: ['Website embeds', 'Publish an up-to-date library of downloads on your own website.', '', [
