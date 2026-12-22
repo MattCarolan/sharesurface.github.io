@@ -21,7 +21,7 @@ export const features = {
     ['Collect privately and deliver separately', 'Ask for statements with an upload-only invitation. Give the client a separate live link to approved reports so they can return each month without seeing your working papers.']
   ], 'requests sharing workspaces'],
   sharing: ['Secure sharing', 'Decide who can open a link, which files they see and what they can do with them.', '', [
-    ['Choose Live Surface or Snapshot', 'Use a live link for current and future matches. For a single review, select up to 25 cloud files in a Snapshot. New files and replacements stay out. If an approved version changes or disappears, it becomes unavailable through the snapshot.'],
+    ['Choose Live Surface or Frozen selection', 'Use a live link for current and future matches. For a single review, freeze up to 25 cloud file versions. Both sides see when the selection was frozen. New files stay out. If you replace or delete a file, it becomes unavailable.'],
     ['Set permissions and expiry', 'Choose who can view, comment, edit, download or upload. Set an expiry from one hour to 30 days, or leave access open where policy allows. Save defaults for a workspace or Surface and adjust each invitation before sending.'],
     ['Protect a sensitive document', 'External recipients verify their email. You can also require a passkey. For view-only sharing, watermark supported pages with the recipient’s email address. That invitation disables editing and downloading.'],
     ['See what changed', 'Get an email when new or updated files become available through a live external invitation. Under All shares, review 90 days of file activity, including views, downloads and denied requests.'],
@@ -40,7 +40,7 @@ export const features = {
   dashboards: ['Surface dashboards', 'See deadlines, images, upcoming tasks and selected expenses alongside the project files.', '', [
     ['Put the most useful details first', 'Open Surface Overview and choose which widgets to show. Move images to the top for a design review or put key dates first for a handover.'],
     ['Check what’s due', 'Set a project deadline, see which shared link expires next and check when a scheduled automation last ran or will run again.'],
-    ['Share an expense summary', 'Assign business expenses from My Receipts to a Surface. Choose which members see the summary while keeping the original receipts private.']
+    ['Track project receipts', 'See dates and amounts in the Receipts widget. Expand an entry for the merchant and expense type. You choose which members can see a summary.']
   ], 'surfaces automations receipts'],
   docs: ['Docs', 'Write and edit Word documents and text files in your browser.', 'docs', [
     ['Start in Files', 'Choose a writable location and create a document. Format headings, lists and tables, insert images and keep the document in your chosen storage.'],
@@ -120,9 +120,10 @@ export const features = {
     ['Review access in the Security Center', 'Require a passkey, approve email domains and choose sharing and retention rules by storage type. Review alerts and export activity before closing an engagement. Revoke unneeded permissions separately.']
   ], 'portals protection ai'],
   receipts: ['My Receipts', 'Scan receipts, capture expenses and keep evidence with each entry.', '', [
-    ['Capture the original', 'Scan a receipt in a mobile browser, add a batch of files or select an existing file. You can also opt in to email forwarding for eligible receipt inboxes.'],
+    ['Capture the original', 'Scan with your phone, drag in photos and PDFs, upload a batch or choose a ShareSurface file. Eligible inboxes can also receive forwarded email.'],
+    ['Connect a local folder', 'In supported browsers, choose a folder on your computer. My Receipts checks for new photos and PDFs while open and catches up when you return. Local originals stay untouched.'],
     ['Review the details', 'The browser reads supported receipts. Check the date, currency and amounts, or enter them by hand. Track meal allowances, healthcare claims and payments.'],
-    ['Share the right details', 'Keep the receipt inbox in personal storage. Assign business expenses to a Surface and choose which members can see a summary. The original receipt stays in My Receipts.']
+    ['Assign expenses as you review', 'Choose a Surface when you save a business expense. The Receipts widget updates automatically. You can share a summary with selected members while keeping the merchant and receipt private.']
   ], 'dashboards spreadsheets email'],
   embedding: ['Website embeds', 'Publish an up-to-date library of downloads on your own website.', '', [
     ['Create a public collection', 'Tag files for publication, for example Press and Published. Set both as required tags on a new Surface and review every match.'],

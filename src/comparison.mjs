@@ -23,7 +23,7 @@ const storage = {
 // A cross applies only to the named built-in sharing method.
 const checks = [
   ['link', 'Share files by link', {
-    sharesurface: [true, 'Invite a client to a branded live Surface or send a snapshot of selected cloud files. They verify their email without creating an account.', sharing.sharesurface],
+    sharesurface: [true, 'Invite a client to a branded live Surface or share a frozen selection of cloud files. They verify their email without creating an account.', sharing.sharesurface],
     dropbox: [true, 'Send a view-only link to a file or folder.', sharing.dropbox],
     'google-drive': [true, 'Share a folder link and choose who can open it.', sharing['google-drive']],
     onedrive: [true, 'Send a link to a file or folder and choose the permissions.', sharing.onedrive],

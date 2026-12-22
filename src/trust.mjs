@@ -53,7 +53,7 @@ const topics = [
       'External recipients verify their email with a code. The sender can require a passkey, set permissions and expiry, and add personalised watermarks to supported view-only files. Anyone with a public embed link can download matching cloud files. Revoking a link leaves other permissions and past downloads intact.',
       '/features/sharing/', 'Invitation settings'],
     ['Will a recipient see later changes?',
-      'A live Surface can include future files and updated versions. Recipients see workspace tags on matching files. A snapshot shares up to 25 selected cloud file versions and their original labels. Replaced or removed versions become unavailable. A snapshot does not preserve an archival copy.',
+      'A live Surface can include future files and updated versions. Recipients see workspace tags on matching files. A frozen selection shares up to 25 cloud file versions and their original labels. Replaced or removed versions become unavailable. Freezing a selection creates no archival copy.',
       '/features/surfaces/', 'How Surfaces work'],
     ['What can an AI assistant access?',
       'An approved client has read-only access to eligible text and file information in its scope. Live rules and connected folders can include future files. Review accessible files, revoke clients and check the AI provider’s own terms for material already sent.',

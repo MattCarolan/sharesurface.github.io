@@ -15,7 +15,7 @@ document.querySelectorAll('.faq-explorer').forEach(root => {
     migration: 'OneDrive One Drive import migrate migration schedule overwrite changed files',
     ransomware: 'ransomware protection restore recover recovery incident',
     portal: 'branding portal color colour logo',
-    snapshot: 'link live snapshot version',
+    snapshot: 'link live snapshot frozen freeze point in time version',
     history: 'audit file access log activity views',
     folders: 'File Explorer hierarchy personal team external organisation organization',
     editing: 'collaboration word excel docs editing',

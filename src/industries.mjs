@@ -22,13 +22,13 @@ const industries = [
     task: 'Prepare a matter file for outside review',
     steps: [
       ['Separate the matter', 'Invite the case team to a dedicated workspace. Collect client submissions through an upload-only request.'],
-      ['Decide what counsel can see', 'Use a live Surface for exhibits tagged Matter 17 and Cleared. For a single review, choose Snapshot to share only the cloud versions you select. Later additions and replacements stay out.'],
+      ['Decide what counsel can see', 'Use a live Surface for exhibits tagged Matter 17 and Cleared. For a single review, choose Frozen selection to share only the cloud versions you select. Later additions and replacements stay out.'],
       ['Protect the exhibits', 'Set the invitation to expire after 24 hours. Require a passkey and add the reviewer’s email as a watermark on supported pages. Watermarking turns off downloads and editing.']
     ],
     project: 'Matter 17', tag: 'Cleared', set: 'Review documents',
     files: ['Exhibit A.pdf','Exhibit B.pdf','Case notes.docx'],
-    prompt: 'Mark Exhibit B.pdf as <strong>Cleared</strong> to add it to counsel’s live link. An existing snapshot would stay unchanged.',
-    check: 'A snapshot entry becomes unavailable if its source changes or disappears. Keep a dated copy of anything you need to retain, and review the matter’s retention and legal hold requirements.',
+    prompt: 'Mark Exhibit B.pdf as <strong>Cleared</strong> to add it to counsel’s live link. A frozen selection would stay unchanged.',
+    check: 'A file in a frozen selection becomes unavailable if its source changes or disappears. Keep a dated copy of anything you need to retain, and review the matter’s retention and legal hold requirements.',
     features: 'sharing requests protection'
   },
   {

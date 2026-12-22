@@ -65,11 +65,11 @@ const questions = [
   ], '/#how-it-works', 'Try changing a tag'],
   ['portal', 'sharing', [
     'Can I use my logo on a client portal?',
-    'Yes. Owners and administrators can set a logo and colours for live Surfaces across a workspace. You can customise the appearance for one client. The ShareSurface name stays visible. Single-file links and snapshots keep their existing design.'
+    'Yes. Owners and administrators can set a logo and colours for live Surfaces across a workspace. You can customise the appearance for one client. The ShareSurface name stays visible. Single-file links and frozen selections keep their existing design.'
   ], '/features/portals/', 'Explore branded client portals'],
   ['snapshot', 'sharing', [
-    'When should I choose a snapshot instead of a live Surface?',
-    'Use a live Surface for a link that keeps up with your work. For a one-off review, share a snapshot of up to 25 selected cloud files. Later matches and replacement versions stay out. A changed or removed version becomes unavailable, so keep a separate copy for your records.'
+    'When should I choose a frozen selection?',
+    'Use a live Surface for a link that keeps up with your work. For a one-off review, choose Frozen selection and pick up to 25 cloud files. You and your recipient can see the date and time the selection was frozen. Later matches and replacement versions stay out. A changed or removed version becomes unavailable, so keep a separate copy for your records.'
   ], '/features/sharing/', 'Choose sharing options'],
   ['watermarks', 'sharing', [
     'Can I share a file for viewing only?',

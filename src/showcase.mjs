@@ -120,7 +120,7 @@ export const sharingSample = `<form class="sample invitation" hidden aria-labell
   <fieldset class="sample-files">
     <legend class="sr-only">Example sharing settings for a cloud document</legend>
     <label>Share as
-      <select name="type"><option>Live Surface</option><option>Snapshot</option></select>
+      <select name="type"><option>Live Surface</option><option value="snapshot">Frozen selection</option></select>
     </label>
     <label>Expires after
       <select name="expiry"><option>1 hour</option><option>24 hours</option><option selected>7 days</option><option>30 days</option></select>

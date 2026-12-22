@@ -19,7 +19,7 @@ test('the eight homepage priorities lead to working product pages with no script
     const part = home.split('data-highlight="'+key+'"')[1].split('data-highlight=')[0];
     assert.ok(part.includes('href="'+href+'"'), key);
   }
-  for (const text of ['Windows File Explorer','For yourself','For your team','Across organisations','Live','Snapshot']) {
+  for (const text of ['Windows File Explorer','For yourself','For your team','Across organisations','Live','Frozen']) {
     assert.ok(home.includes(text),text);
   }
 });

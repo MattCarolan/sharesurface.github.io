@@ -1,22 +1,26 @@
-// The sample only changes this page. A snapshot keeps the set selected when the visitor switches.
+// Each example freezes at the moment the visitor switches modes.
+const freezeTime = () => new Date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'long' });
 for (const form of document.querySelectorAll('.surface-sample')) {
   const boxes = [...form.querySelectorAll('input[type=checkbox]')];
   const mode = form.elements.namedItem('mode');
   const result = form.querySelector('.sample-result');
+  const stamp = form.querySelector('.sample-frozen');
   const hint = form.querySelector('.sample-explanation');
   const selected = () => boxes.filter(box => box.checked).map(box => box.value);
-  let snapshot;
+  let frozen;
   function render() {
     const live = mode.value === 'live';
     const matches = selected();
     const snapshotOption = form.querySelector('[value=snapshot]');
     snapshotOption.disabled = live && !matches.length;
-    if (live) snapshot = undefined;
-    else snapshot ??= matches;
-    result.textContent = (snapshot || matches).join(' · ') || 'No approved files';
-    hint.textContent = !live ? 'Snapshot keeps this selection. Changing tags won’t change the list.'
+    if (live) frozen = undefined;
+    else frozen ??= { files: matches, at: freezeTime() };
+    result.textContent = (frozen?.files || matches).join(' · ') || 'No approved files';
+    stamp.hidden = live;
+    stamp.textContent = frozen ? 'Frozen on ' + frozen.at : '';
+    hint.textContent = frozen ? 'Only the selected versions are shared. New files stay out. Replacing or deleting a file makes it unavailable. No backup copy is created.'
       : matches.length ? 'The live link follows the Approved tag.'
-      : 'Add an Approved tag to share a file or take a snapshot.';
+      : 'Add an Approved tag to share a file or freeze a selection.';
   }
   boxes.forEach(box => { box.disabled = false; });
   form.querySelector('.mode').hidden = false;
@@ -42,11 +46,14 @@ for (const studio of document.querySelectorAll('.portal-studio')) {
 for (const form of document.querySelectorAll('.invitation')) {
   const { type, key, expiry, watermark, download } = form.elements;
   const copy = form.querySelector('.sample-result');
+  let frozenAt;
   function describeAccess() {
     download.disabled = watermark.checked;
     if (watermark.checked) download.checked = false;
     const signIn = key.checked ? 'an email code and a passkey' : 'an email code';
-    const selection = type.value === 'Snapshot' ? 'only the selected versions' : 'current and future matches';
+    if (type.value === 'snapshot') frozenAt ??= freezeTime();
+    else frozenAt = undefined;
+    const selection = frozenAt ? 'only the versions selected on ' + frozenAt : 'current and future matches';
     const permission = watermark.checked ? 'Supported pages show their email address. Downloads are off.'
       : download.checked ? 'They can download and keep copies.' : 'They can view files in the browser only.';
     copy.textContent = 'For ' + expiry.value + ', recipients can use ' + signIn + ' to open ' + selection + '. ' + permission;
@@ -70,7 +77,7 @@ for (const catalogue of document.querySelectorAll('.feature-directory')) {
     sync:'desktop windows mac offline pins',
     protection:'enterprise security center centre encryption retention legal holds remote wipe dlp sso scim audit mfa',
     portals:'branding logo colour color client',
-    sharing:'email verification watermark passkey expiry snapshot access history',
+    sharing:'email verification watermark passkey expiry snapshot frozen freeze point in time access history',
     sign:'e-signature esign signing',
     ai:'mcp assistant artificial intelligence',
     automations:'ocr scan route email rules',
