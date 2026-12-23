@@ -118,10 +118,12 @@ const sectors = `<section class="sectors" id="industries"><div class="shell sect
   <div class="mid-access">${access}<span>By approval · No credit card required</span></div>
 </div></section>`;
 
-page('', 'ShareSurface | Store files anywhere. Work in one place.', 'Manage and share files across computers, servers, Amazon S3, Azure Blob Storage and ShareSurface managed storage. Choose where your files live.',
+page('', 'ShareSurface | Store files anywhere. Work in one place.', 'Run your storage anywhere in the world. Manage files across computers, servers and cloud storage in one place and choose who has access.',
   hero + tour + locations + audiences + sectors + showroom +
   band(everyday, 'everyday', 'docs') +
-  band(`<div class="split answers"><div><h2>Quick answers</h2>${link('/help/', 'Search all FAQs')}</div>${faqBlock([faq[1],faq[2],faq[3],faq[6]])}</div>`,'tint','get-started')
+    band(`<div class="split answers"><div><h2>Quick answers</h2>${link('/help/', 'Search all FAQs')}</div>${faqBlock([faq[1],faq[2],faq[3],faq[6],
+      ['Can I bring files from OneDrive or Google Drive?', 'Yes. Copy files from <a href="/features/onedrive/">OneDrive</a> or <a href="/features/google-drive/">Google Drive</a> to a location you choose. You can keep the folder structure and schedule an import.']
+    ])}</div>`,'tint','get-started')
 );
 
 page('features','Features','Explore live Surfaces, branded portals, storage, migration, secure sharing, editing, automation, AI and ransomware protection.',

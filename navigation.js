@@ -287,8 +287,9 @@ for (const catalogue of document.querySelectorAll('.feature-directory')) {
   const groups = [...catalogue.querySelectorAll('#feature-results section')];
   const items = [...catalogue.querySelectorAll('#feature-results a')];
   const aliases = {
-    'cloud-storage':'amazon s3 aws microsoft azure blob google cloud oracle vm virtual machine file server storage choices freedom residency data region hosting managed own computer laptop local physical centre center location object',
+    'cloud-storage':'amazon s3 aws microsoft azure blob google cloud gcp oracle vm virtual machine alibaba cloud ibm cloud file server storage choices freedom residency data region hosting managed own computer laptop local physical centre center location object',
     sync:'desktop windows mac offline pins',
+    embedding:'cloudflare pages website embed public library',
     protection:'enterprise security data loss prevention single sign on provisioning center centre encryption retention legal holds remote wipe dlp sso scim audit mfa',
     portals:'branding branded logo colour color client portals',
     sharing:'secure external sharing email verification watermark passkey expiry snapshot frozen freeze point in time access history',

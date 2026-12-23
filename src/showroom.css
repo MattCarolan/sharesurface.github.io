@@ -1,46 +1,111 @@
 /* Interactive feature chooser. Each button is followed by its own panel
    in reading order, including on a small screen and without JavaScript. */
 .showroom {
-  color:white;
-  background:linear-gradient(111deg,#081e34 9%,#092941e8 56%,#003c4bb8),url('images/hero.webp') center bottom/cover;
+  color:white; background:#041830 url('images/aurora.webp') center/cover;
+  --glow:#7af7e7; --accent:#60f3e5;
 }
-.showroom .eyebrow,.showroom .arrow { color:#77e3da }
-.showroom h2 { font-size:clamp(1.9rem,3.1vw,2.75rem); margin-bottom:1.6rem }
+.showroom .eyebrow,.showroom .arrow { color:var(--glow) }
+.showroom .eyebrow { margin-bottom:.5rem }
+.showroom h2 { font-size:clamp(2.1rem,3.65vw,3.18rem); margin-bottom:1.65rem }
+.showroom-intro { padding-left:1rem }
+.showroom h2 span { color:var(--glow) }
 .showroom h3 { margin:0 }
-.story-copy { border-top:1px solid #d1fffe3b }
-.story-copy button {
-  padding:.94rem 0; width:100%; display:flex; gap:.86rem; align-items:center; text-align:left;
-  color:#e6eff6; font-size:clamp(1.04rem,1.5vw,1.25rem); letter-spacing:-.028em; font-weight:650
+.showroom article[data-highlight=ai] { --accent:#d6bbff }
+.showroom article[data-highlight=automations] { --accent:#ffd38e }
+.showroom article[data-highlight=ransomware] { --accent:#89cfff }
+.showroom article[data-highlight=security] { --accent:#9aefc4 }
+.story-copy {
+  margin:.15rem 0; border-radius:18px; border:1px solid transparent;
+  transition:background-color .22s,border-color .22s
 }
-.story-copy button:hover,.story-copy button[aria-expanded=true] { color:#91f1e4 }
+.story-copy:has([aria-expanded=true]) {
+  background:linear-gradient(115deg,#0f3855cc,#09244280);
+  border-color:#93e6fe54; border-color:color-mix(in srgb,var(--accent) 42%,transparent);
+  box-shadow:inset 0 1px #ffffff18,0 12px 24px #03132938;
+  backdrop-filter:blur(14px)
+}
+.story-copy button {
+  padding:.55rem .88rem; width:100%; display:flex; gap:.84rem; align-items:center; text-align:left;
+  color:#f2f8ff; font-size:clamp(1.03rem,1.42vw,1.19rem); letter-spacing:-.024em; font-weight:690;
+  border-radius:16px; scroll-margin-top:15px
+}
+.interactive .story-copy button[aria-expanded=false]:hover { background:#c2f8ff14 }
 .story-copy button:focus-visible { outline-color:#b3ffee }
-.story-copy svg { flex:none }
-.interactive .story-copy button::after { content:"+"; font-size:1.24rem; margin-left:auto; font-weight:470 }
-.interactive .story-copy button[aria-expanded=true]::after { content:"→" }
-.interactive .story-copy button[aria-expanded=true] { cursor:default }
-.story-about { padding:0 0 .77rem calc(24px + .86rem) }
-.story-about p { font-size:.97rem; color:#e1ecf3; max-width:42ch }
-.story-about .arrow { font-size:.89rem; margin:.35rem 1rem 0 0; font-weight:730 }
-.story-example { width:100%; max-width:560px; padding-block:.65rem 1.3rem }
-.story-example .invitation { color:var(--ink) }
+.story-copy svg {
+  width:38px; height:38px; padding:8px; flex:none; color:var(--accent); border-radius:12px;
+  background:linear-gradient(140deg,#ffffff26,#ffffff09); box-shadow:inset 0 0 0 1px #d5ffff29
+}
+.story-copy button[aria-expanded=true] svg {
+  color:#052a3d; background:linear-gradient(135deg,white,var(--accent) 78%);
+  box-shadow:0 0 22px color-mix(in srgb,var(--accent) 26%,transparent)
+}
+.interactive .story-copy button::after {
+  content:""; width:7px; height:7px; flex:none; margin:0 .4rem 0 auto; transform:rotate(45deg);
+  border:solid var(--accent); border-width:1.8px 1.8px 0 0; transition:transform .22s
+}
+.interactive .story-copy button[aria-expanded=true]::after { transform:rotate(135deg) }
+.interactive .story-copy button[aria-expanded=true] { cursor:default; padding-top:.9rem }
+.story-about { padding:0 1rem .88rem calc(38px + 1.72rem) }
+.story-about p { font-size:.93rem; line-height:1.55; color:#e6eff6; max-width:42ch }
+.story-about .arrow { color:var(--accent); font-size:.86rem; margin:.44rem 1rem 0 0; font-weight:730 }
+.story-example {
+  width:100%; max-width:550px; align-self:center; border-radius:29px; padding:10px;
+  background:linear-gradient(124deg,#b0fcff40,#b0fcff0d 45%,#b0fcff31);
+  box-shadow:0 22px 48px #000b2370,inset 0 0 0 1px #cef4ff65; backdrop-filter:blur(15px)
+}
+.story-example .invitation { color:var(--ink); background:#fcfeff; overflow:hidden; padding:0 }
+.story-example .sample-bar { background:linear-gradient(105deg,#e4f7f6,#f8fcff); min-height:62px }
+.story-example .sample-output { background:linear-gradient(115deg,#d6faf3,#e9f7ff); border-top:1px solid #b9e9e8 }
+.story-example .sample-output strong { display:flex; align-items:center; gap:.56rem }
+.story-example .sample-output strong::before {
+  content:""; width:9px; height:9px; background:#008378; box-shadow:0 0 0 4px #a6e8db; border-radius:50%
+}
+/* Preserve the native invitation checkbox, focus and disabled states in forced colours. */
+@media(forced-colors:none) {
+  .story-example .invitation input[type=checkbox] {
+    appearance:none; margin:0; width:39px; height:23px; padding:3px; flex:none;
+    border-radius:24px; border:none; background:#647b8e; transition:background .18s
+  }
+  .story-example .invitation input::before {
+    content:""; display:block; width:17px; height:17px; background:white; border-radius:50%;
+    box-shadow:0 1px 3px #06294155; transition:transform .18s
+  }
+  .story-example .invitation input:checked { background:var(--teal) }
+  .story-example .invitation input:checked::before { transform:translateX(16px) }
+  .story-example .invitation input:disabled { opacity:.44 }
+}
 .showroom:not(.interactive) article { display:grid; gap:1rem; margin-bottom:1rem }
 @media(min-width:881px) {
   .showroom:not(.interactive) article { grid-template-columns:1fr 1fr }
   .showroom.interactive .shell {
     display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:0 clamp(2.5rem,7vw,7rem);
-    grid-template-rows:repeat(6,auto); align-content:center; min-height:670px
+    grid-template-rows:repeat(6,auto); align-content:center; min-height:700px
   }
   .showroom.interactive article { display:contents }
   .showroom-intro,.story-copy { grid-column:1 }
-  .interactive .story-example { grid-column:2; grid-row:1 / -1; align-self:center; justify-self:center; padding:0 }
+  .interactive .story-example { grid-column:2; grid-row:1 / -1; align-self:center; justify-self:center }
   .interactive .story-example .wf-sample,.interactive .story-example .defence-example { box-shadow:0 25px 50px #06142542 }
 }
 @media(max-width:880px) {
+  .showroom { background:linear-gradient(120deg,#02112799 5%,#031b3259 52%,#021427b8),url('images/aurora.webp') 77% center/cover }
   .showroom .shell { max-width:610px }
-  .story-about { padding-left:0 }
-  .story-example { max-width:none }
+  .showroom-intro { padding-left:0 }
+  .showroom h2 { margin-bottom:1rem }
+  .story-about { padding:.14rem .9rem .87rem }
+  .story-example { max-width:none; padding:0; box-shadow:none; margin:.6rem 0 1rem }
+  .story-example .sample-bar { min-height:52px }
+  .story-copy button { gap:.65rem }
+  .interactive .story-copy button[aria-expanded=false] { text-shadow:0 1px 5px #03213c }
+}
+@media(max-width:410px) {
+  .story-copy button { font-size:1rem; padding-inline:.68rem }
+  .story-copy svg { width:34px; height:34px; padding:7px }
+  .story-about p { font-size:.9rem }
 }
 @media(prefers-reduced-motion:no-preference) {
   .interactive .story-example:not([hidden]) { animation:bring-in .24s ease-out }
   @keyframes bring-in { from { opacity:.64; transform:translateY(5px) } }
+}
+@media(prefers-reduced-motion:reduce) {
+  .story-example .invitation input::before,.interactive .story-copy button::after { transition:none }
 }

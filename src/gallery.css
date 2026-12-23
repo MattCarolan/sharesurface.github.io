@@ -43,36 +43,46 @@
   .portal-line h3 { margin-bottom:.4rem }
 }
 
-/* Six stills, one photographic sheet. Crop inside the seams of each frame. */
-.sector-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.45vw,22px) }
-.sector-list a,.field-title .industry-picture { position:relative; isolation:isolate; border-radius:16px; overflow:hidden }
-.sector-list a { color:white; display:flex; align-items:end; aspect-ratio:1.82; background:#15364b; text-decoration:none; padding:clamp(16px,1.6vw,24px) }
-.industry-picture { display:block; position:absolute; inset:0; z-index:-1; overflow:hidden }
+/* The sheet has three columns and two rows of square glass illustrations. */
+.sector-list { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(12px,1.45vw,22px) }
+.sector-list a {
+  position:relative; color:var(--ink); text-align:center; line-height:1.24; text-decoration:none;
+  font-size:clamp(.93rem,1.2vw,1.08rem); letter-spacing:-.023em; border-radius:18px;
+}
+.industry-picture {
+  position:relative; overflow:hidden; display:block; aspect-ratio:1; border-radius:18px;
+  background:#d5ebf3; box-shadow:0 7px 20px -8px #083f6245;
+}
 .industry-picture::before {
-  content:""; position:absolute; inset:-1% -1% auto; width:102%; aspect-ratio:1.5;
-  background:url('images/industry-story.webp') var(--x,0%) var(--y,0%)/300% 200% no-repeat;
-  transition:transform .48s cubic-bezier(.2,.68,.1,1);
+  content:""; position:absolute; inset:-1%;
+  background:url('images/industry-glass.webp') var(--x,0%) var(--y,0%)/300% 200% no-repeat;
+  transition:transform .42s cubic-bezier(.2,.68,.1,1)
 }
 [data-field="law-firms"],[data-field="consulting"] { --x:50% }
 [data-field="financial-advisors"],[data-field="creative-agencies"] { --x:100% }
 [data-field="architecture-engineering"],[data-field="consulting"],[data-field="creative-agencies"] { --y:100% }
-.sector-list .industry-picture::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 25%,#04182612 41%,#031524e6) }
-.sector-list a:is(:hover,:focus-visible) .industry-picture::before { transform:scale(1.055) }
-.sector-label { flex:1 }
-.sector-task { display:grid; grid-template-rows:0fr; transition:grid-template-rows .25s }
-.sector-task span { overflow:hidden; font-size:.85rem; line-height:1.4; font-weight:590; color:white }
-@media (hover:hover) and (min-width:800px) {
-  .sector-list a:is(:hover,:focus-visible) .sector-task { grid-template-rows:1fr; margin-top:.34rem }
-  .sector-list a:is(:hover,:focus-visible) .industry-picture::after { background:linear-gradient(#03152419,#031524f7) }
+.sector-list a:is(:hover,:focus-visible) .industry-picture::before { transform:scale(1.05) }
+.sector-label { display:block; padding-top:.86rem; text-wrap:balance }
+.sector-list strong { font-weight:760 }
+.sector-list a:is(:hover,:focus-visible) strong { color:var(--teal); text-decoration:underline }
+.sector-task {
+  position:absolute; inset:0 0 auto; aspect-ratio:1; display:grid; place-items:center; padding:1rem;
+  background:linear-gradient(#002e4baf,#011f38e6); border-radius:18px;
+  opacity:0; transition:opacity .24s; font-size:.93em; letter-spacing:0; font-weight:690; line-height:1.44; color:white
 }
-.sector-list strong { font-size:clamp(1rem,1.41vw,1.22rem); letter-spacing:-.025em; line-height:1.26; text-shadow:0 1px 5px #03182888; text-wrap:balance }
-.sector-list a::after { content:"↗"; font-size:1.25rem; display:grid; place-items:center; line-height:1.3; margin-left:.44rem; transition:transform .25s }
-.sector-list a:is(:hover,:focus-visible)::after { transform:translate(2px,-2px) }
+.sector-task span::after { content:" →" }
+@media (hover:hover) {
+  .sector-list a:is(:hover,:focus-visible) .sector-task { opacity:1 }
+}
+@media (max-width:1100px) {
+  .sector-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.3rem 1.1rem }
+  .sector-list a { font-size:clamp(.91rem,1.83vw,1.09rem) }
+}
 .sectors .heading-row { margin-bottom:1.8rem }
 .sectors .heading-row h2,.built-in h2 { font-size:clamp(1.8rem,3.1vw,2.65rem) }
 .field-title .shell { display:grid; grid-template-columns:1.1fr .9fr; gap:5%; align-items:center }
 .field-title h1 { font-size:clamp(2rem,4.2vw,3.65rem) }
-.field-title .industry-picture { z-index:0; aspect-ratio:1.62 }
+.field-title .industry-picture { width:min(100%,365px); justify-self:center; border-radius:12% }
 .field-title .lead { font-size:1.08rem }
 .mid-access { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.6rem 1.1rem; margin:2rem auto 0; font-size:.82rem; color:var(--text) }
 .mid-access .button { font-size:.89rem }
@@ -90,23 +100,20 @@
 .tools-row a:is(:hover,:focus-visible) span { transform:translateY(-6px) }
 .tools-row a:hover { text-decoration:underline; color:var(--teal) }
 @media(max-width:960px) {
-  .sector-list { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .field-title .shell { grid-template-columns:1fr 1fr }
   .built-in { grid-template-columns:1fr; gap:1.65rem }
   .built-in p { max-width:60ch }
   .tools-row a { font-size:.95rem }
 }
 @media(max-width:680px) {
-  .sector-list { gap:12px }
-  .sector-list a { aspect-ratio:1.1; padding:.8rem; border-radius:12px }
-  .sector-list .industry-picture::before { width:142%; left:-21%; inset-block-start:-2% }
-  .sector-list strong { font-size:clamp(.77rem,3.7vw,1.08rem) }
-  .sector-list .industry-picture::after { background:linear-gradient(transparent 20%,#04182633 44%,#031524f5) }
-  .sector-list a::after { display:none }
+  .sector-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.15rem .9rem }
+  .sector-list a { font-size:clamp(.84rem,3.8vw,1rem) }
+  .sector-label { padding-top:.65rem }
+  .sector-task { padding:.55rem }
   .sectors .heading-row { gap:.6rem; margin-bottom:1rem }
   .sectors .heading-row h2 { font-size:clamp(1.45rem,6.3vw,1.9rem) }
   .field-title .shell { grid-template-columns:1fr; gap:1.5rem }
-  .field-title .industry-picture { aspect-ratio:2.1 }
+  .field-title .industry-picture { width:min(67vw,260px) }
   .tools-row { grid-template-columns:1fr 1fr; gap:1.4rem .65rem }
   .tools-row span { width:58% }
   .tools-row a { gap:.35rem }

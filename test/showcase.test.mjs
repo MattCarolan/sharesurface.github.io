@@ -29,17 +29,29 @@ test('storage leads, then a file can appear on the team and client Surfaces', ()
   assert.match(hero,/Store files anywhere\./);
   assert.doesNotMatch(hero,/\bproject\b|live Surface/i);
   assert.ok(home.indexOf('data-highlight="storage"') < home.indexOf('data-highlight="surfaces"'));
-  for (const logo of ['aws','azure','google-cloud','oracle','windows','macos']) {
-    assert.ok(home.includes('/images/deployment/'+logo+'.svg'),logo);
-  }
-  assert.match(home,/Windows virtual machine in Google Cloud or Oracle Cloud/);
-  assert.match(home,/Amazon S3 buckets and Microsoft Azure Blob Storage containers/);
+  assert.match(hero,/Run your storage anywhere in the world/);
+  assert.doesNotMatch(hero,/our cloud|and ours/i);
   const accounting = industries.find(item => item.slug === 'accounting');
   assert.match(example, /class="surface-example"/);
   assert.ok(example.includes(accounting.brand));
   assert.ok(example.includes(accounting.files[1]));
   assert.match(hero, /href="https:\/\/app\.sharesurface\.com\/apply\.html"/);
   assert.ok(home.indexOf('data-highlight="storage"') < home.indexOf('data-highlight="ai"'));
+});
+
+test('the platform strip separates hosting and embeds, with technical details on Storage', async () => {
+  const strip = home.split('id="deployment"')[1].split('</section>')[0];
+  const hosting = strip.split('</a>')[0];
+  assert.match(hosting,/Runs on/);
+  for (const logo of ['windows','macos','aws','azure','google-cloud','oracle','alibaba-cloud','ibm-cloud']) {
+    assert.ok(hosting.includes('/images/deployment/'+logo+'.svg'),logo);
+  }
+  assert.doesNotMatch(strip,/ShareSurface|wordmark|regions|countries|virtual machines|object storage|<details/i);
+  assert.doesNotMatch(hosting,/cloudflare/i);
+  assert.match(strip,/href="\/features\/embedding\/"[\s\S]*?cloudflare\.png/);
+  const guide = await output('storage/index.html');
+  assert.match(guide,/Windows virtual machine[\s\S]*?Google Cloud, Oracle Cloud, Alibaba Cloud or IBM Cloud/);
+  assert.match(guide,/Amazon S3 buckets and Microsoft Azure Blob Storage containers/);
 });
 
 test('the homepage links to all four built-in editing and signing tools', () => {

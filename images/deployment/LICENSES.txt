@@ -72,3 +72,9 @@ SOFTWARE.
 macOS wordmark from https://github.com/simple-icons/simple-icons
 
 Oracle wordmark from https://github.com/gilbarbara/logos
+
+Alibaba Cloud wordmark from https://commons.wikimedia.org/wiki/File:AlibabaCloudLogo.svg
+
+IBM Cloud icon from https://github.com/ibm-cloud-docs/icons/blob/master/ibm-cloud-16.svg
+
+Cloudflare logo from https://www.cloudflare.com/press/press-kit/
