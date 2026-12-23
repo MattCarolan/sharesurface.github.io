@@ -118,7 +118,7 @@ const sectors = `<section class="sectors" id="industries"><div class="shell sect
   <div class="mid-access">${access}<span>By approval · No credit card required</span></div>
 </div></section>`;
 
-page('', 'ShareSurface | Store files anywhere. Work in one place.', 'Run your storage anywhere in the world. Manage files across computers, servers and cloud storage in one place and choose who has access.',
+page('', 'ShareSurface | Store files anywhere. Work in one place.', 'Your files can be spread across countries, servers and cloud providers, yet working with them feels like using a single drive. Stay in complete control.',
   hero + tour + locations + audiences + sectors + showroom +
   band(everyday, 'everyday', 'docs') +
     band(`<div class="split answers"><div><h2>Quick answers</h2>${link('/help/', 'Search all FAQs')}</div>${faqBlock([faq[1],faq[2],faq[3],faq[6],

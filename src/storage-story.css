@@ -54,6 +54,7 @@
 }
 @media(min-width:901px) and (max-width:1130px) {
   .hero-inner { min-height:435px }
+  .hero-copy { padding-block:2.6rem }
   .folder-art { width:68vw; min-width:665px; right:-3.8vw }
   .hero .actions { gap:.9rem }
   .hero .button { font-size:.91rem; padding:.75rem .95rem }

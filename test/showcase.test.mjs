@@ -29,7 +29,8 @@ test('storage leads, then a file can appear on the team and client Surfaces', ()
   assert.match(hero,/Store files anywhere\./);
   assert.doesNotMatch(hero,/\bproject\b|live Surface/i);
   assert.ok(home.indexOf('data-highlight="storage"') < home.indexOf('data-highlight="surfaces"'));
-  assert.match(hero,/Run your storage anywhere in the world/);
+  assert.match(hero,/spread across countries, servers and cloud providers, yet working with them feels like using a single drive\./);
+  assert.match(hero,/Stay in complete control\./);
   assert.doesNotMatch(hero,/our cloud|and ours/i);
   const accounting = industries.find(item => item.slug === 'accounting');
   assert.match(example, /class="surface-example"/);

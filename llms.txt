@@ -1,12 +1,12 @@
 # ShareSurface
 
-> Run your storage anywhere in the world. Manage files across computers, servers and cloud storage in one place and choose who has access.
+> Your files can be spread across countries, servers and cloud providers, yet working with them feels like using a single drive. Stay in complete control.
 
 A Surface is a collection selected by tags. Live sharing can include future matches. File storage regions do not determine where all processing happens. See the Trust Center for scope and limitations.
 
 ## Product and access
 
-- [ShareSurface](https://sharesurface.com/) Run your storage anywhere in the world. Manage files across computers, servers and cloud storage in one place and choose who has access.
+- [ShareSurface](https://sharesurface.com/) Your files can be spread across countries, servers and cloud providers, yet working with them feels like using a single drive. Stay in complete control.
 - [Pricing and access](https://sharesurface.com/pricing/) ShareSurface is currently free. No credit card required. Request access with your email address.
 - [Storage options](https://sharesurface.com/storage/) Combine managed storage, your computer or server, Amazon S3 and Azure Blob Storage in one workspace. Migrate from Google Drive or OneDrive.
 - [Desktop downloads](https://sharesurface.com/downloads/) Get ShareSurface for Windows or Mac through your signed-in workspace. Connect, sync and back up selected folders.
