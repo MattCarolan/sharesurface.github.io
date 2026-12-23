@@ -20,8 +20,8 @@
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharesurface.com/features/automations/#page","url":"https://sharesurface.com/features/automations/","name":"Automations","description":"Give scans useful names, route uploads and schedule recurring tasks.","inLanguage":"en","isPartOf":{"@id":"https://sharesurface.com/#site"},"publisher":{"@id":"https://sharesurface.com/#publisher"},"about":{"@id":"https://sharesurface.com/#product"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShareSurface","item":"https://sharesurface.com/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://sharesurface.com/features/"},{"@type":"ListItem","position":3,"name":"Automations","item":"https://sharesurface.com/features/automations/"}]}}]}</script>
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=3d269e2034b3">
-  <script defer src="/navigation.js?v=d91b77dff1e6"></script>
+  <link rel="stylesheet" href="/site.css?v=94d03f9a68da">
+  <script defer src="/navigation.js?v=4feff142161e"></script>
 </head>
 
 <body>
@@ -45,7 +45,7 @@
     </nav>
     <div class="header-actions">
       <a class="sign-in" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
-      <a class="button" href="https://app.sharesurface.com/apply.html">Request access</a>
+      <a class="button" href="https://app.sharesurface.com/apply.html">Request free access</a>
       <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation" hidden>
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -54,12 +54,45 @@
 </header>
 
 <main id="main-content" tabindex="-1">
-<div class="page-title"><div class="shell"><p class="eyebrow"><a href="/features/">Features</a></p><h1>Automations</h1><p class="lead">Give scans useful names, route uploads and schedule recurring tasks.</p></div></div><section class="band "><div class="shell section"><div class="feature-steps"><div class="folds"><details open><summary>Turn a scan into a recognisable filename</summary><p>Upload rules can read text in documents and scans using optical character recognition (OCR). Name a receipt by date and merchant, or use a report’s heading. Try a sample and choose whether to review suggestions or apply them automatically.</p></details>
+<div class="page-title"><div class="shell"><p class="eyebrow"><a href="/features/">Features</a></p><h1>Automations</h1><p class="lead">Give scans useful names, route uploads and schedule recurring tasks.</p></div></div><section class="band "><div class="shell section"><div class="split feature-body"><div class="folds"><details open><summary>Turn a scan into a recognisable filename</summary><p>Upload rules can read text in documents and scans using optical character recognition (OCR). Name a receipt by date and merchant, or use a report’s heading. Try a sample and choose whether to review suggestions or apply them automatically.</p></details>
 <details><summary>File incoming work</summary><p>When an email attachment or Surface upload arrives, use a rule to send it to a folder, apply a tag and notify you. A matching live Surface picks up the file.</p></details>
 <details><summary>Schedule a weekly delivery</summary><p>Tag files that mention “purchase order” or email recent matches to your bookkeeper each Friday. Review the files and recipients first. For folders you host, opt in and keep the computer online.</p></details>
-<details><summary>Clear out old files</summary><p>Set an age limit for temporary files on a Surface. A scheduled rule can move eligible files to Trash where storage supports recovery.</p></details></div></div></div></section><section class="band tint"><div class="shell section"><h2 class="compact">Related features</h2><div class="related"><a class="arrow" href="/features/email/">Email uploads</a>
+<details><summary>Clear out old files</summary><p>Set an age limit for temporary files on a Surface. A scheduled rule can move eligible files to Trash where storage supports recovery.</p></details></div><div class="wf-sample" data-workflow="automations"><div class="wf-title"><h3><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2V2Zm4 6h6m-6 4h6m-6 4h3"/></svg>Receipt upload</h3><span>Example</span></div>
+  <div class="wf-body">
+    <div class="wf-scan">
+      <div class="wf-paper" aria-hidden="true"><b>Juniper</b><i></i><i></i><i></i><span>$24.18</span></div>
+      <div>
+        <strong>IMG_4812.png</strong>
+        <span>Juniper · 16 April 2026</span>
+        <span>Paid $24.18 CAD</span>
+      </div>
+    </div>
+    <fieldset class="wf-rules" disabled>
+      <legend>Upload rules for this scan</legend>
+      <label>Rename file
+  <select name="rename">
+    <option value="off">Off</option>
+    <option value="suggest" selected>Suggest</option>
+    <option value="auto">Automatically rename</option>
+  </select>
+</label>
+      <label>Add tags
+  <select name="tagging">
+    <option value="off">Off</option>
+    <option value="suggest" selected>Suggest</option>
+    <option value="auto">Automatically tag</option>
+  </select>
+</label>
+    </fieldset>
+  </div>
+  <div class="wf-result" role="status" aria-atomic="true">
+    <strong data-name>Suggested filename</strong>
+    <div class="wf-filename"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5V2Zm9 0v6h5M9 12h6m-6 4h4"/></svg><span>2026-04-16-Juniper-Receipt.png</span></div>
+    <div class="wf-tags"><span>Suggested tags</span> <b>Scan</b> <b>Receipt</b></div>
+    <p>Uncertain matches need review. This example leaves your files unchanged.</p>
+  </div></div></div></div></section><section class="band tint"><div class="shell section"><h2 class="compact">Related features</h2><div class="related"><a class="arrow" href="/features/email/">Email uploads</a>
 <a class="arrow" href="/features/requests/">File requests</a>
-<a class="arrow" href="/features/tags/">Tags</a></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
+<a class="arrow" href="/features/tags/">Tags</a></div></div></section><section class="cta"><div class="shell"><div><h2>Bring your files together.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request free access <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="shell">

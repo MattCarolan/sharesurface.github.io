@@ -40,26 +40,26 @@ const security = `<div class="defence-example" data-policy-example>
     <fieldset class="defence-policy" disabled>
       <legend>Data loss prevention</legend>
       <div>
-        <label><input class="sr-only" type="radio" name="sample-policy" value="audit" checked><span>Audit only</span></label>
-        <label><input class="sr-only" type="radio" name="sample-policy" value="block"><span>Block</span></label>
+        <label><input class="sr-only" type="radio" name="sample-policy" value="audit"><span>Audit only</span></label>
+        <label><input class="sr-only" type="radio" name="sample-policy" value="block" checked><span>Block</span></label>
       </div>
     </fieldset>
     <div class="defence-link">
       <strong>Matter 17</strong><span>External link for counsel</span>
     </div>
-    <div class="defence-record">${document} Exhibit A.pdf</div>
-    <div class="defence-record">${lock} Case notes.docx <b>Restricted</b></div>
+    <div class="defence-record">${document} Exhibit index.csv</div>
+    <div class="defence-record">${lock} Case notes.txt <b>Restricted</b></div>
     <details>
       <summary>View sample audit history</summary>
       <ol>
         <li><time>10:05</time> Sam created a link for outside counsel.</li>
         <li><time>10:12</time> Priya marked the case notes as Restricted.</li>
-        <li hidden><time>10:15</time> Priya switched the policy to Block.</li>
+        <li><time>10:15</time> Priya switched the policy to Block.</li>
       </ol>
     </details>
   </div>
-  <div class="defence-outcome" role="status" aria-atomic="true">
-    <p><strong>Link open.</strong> The policy flags the case notes for review. Counsel can still open both files.</p>
+  <div class="defence-outcome defence-blocked" role="status" aria-atomic="true">
+    <p><strong>Link blocked.</strong> Counsel can’t open either file through this link. Earlier downloads remain on their devices.</p>
   </div>
 </div>`;
 
@@ -68,7 +68,7 @@ export const defence = `<section class="defence" aria-label="Workspace protectio
     <article class="defence-row" data-highlight="ransomware">
       <div class="defence-copy">
         <p class="eyebrow">Ransomware protection</p>
-        <h2>Recover your project after an attack.</h2>
+        <h2>Recover your files after an attack.</h2>
         <p>Imagine ransomware hits an architecture firm just before a deadline. Step back to a point before the damage, check the available drawings and restore the ones you trust.</p>
         <p>Recover available versions from ShareSurface storage, your own cloud or a connected computer or server.</p>
         <a class="arrow" href="/features/ransomware/">See how recovery works</a>
@@ -79,10 +79,11 @@ export const defence = `<section class="defence" aria-label="Workspace protectio
       <div class="defence-copy">
         <p class="eyebrow">Enterprise security</p>
         <h2>Keep case notes inside the firm.</h2>
-        <p>Your law firm has shared exhibits with outside counsel. What if a restricted case note matches the same Surface? Switch to Block to see how your policy protects the files.</p>
-        <p>In the Security Center, owners can require passkeys, limit sharing to approved domains and set legal holds. Administrators can review alerts and export audit history.</p>
+        <p>Your firm shares an exhibit index with outside counsel. A case note marked Restricted matches the same Surface. See how Block protects the whole link, then compare Audit only.</p>
+        <p>Let staff use single sign-on and manage workspace membership automatically with SCIM. Set data loss prevention policies, limit sharing to approved domains and export audit history.</p>
         <a class="arrow" href="/security/center/">Explore the Security Center</a>
         <a class="arrow" href="/trust/">Review the Trust Center</a>
+        <a class="arrow" download href="/trust/security-questionnaire.csv">Security questionnaire (CSV)</a>
       </div>
       ${security}
     </article>

@@ -37,20 +37,20 @@ for (const catalogue of document.querySelectorAll('.feature-directory')) {
   const groups = [...catalogue.querySelectorAll('#feature-results section')];
   const items = [...catalogue.querySelectorAll('#feature-results a')];
   const aliases = {
-    'cloud-storage':'amazon s3 aws azure blob server storage region hosting',
+    'cloud-storage':'amazon s3 aws microsoft azure blob google cloud oracle vm virtual machine file server storage choices freedom residency data region hosting managed own computer laptop local physical centre center location object',
     sync:'desktop windows mac offline pins',
-    protection:'enterprise security center centre encryption retention legal holds remote wipe dlp sso scim audit mfa',
-    portals:'branding logo colour color client',
-    sharing:'email verification watermark passkey expiry snapshot frozen freeze point in time access history',
+    protection:'enterprise security data loss prevention single sign on provisioning center centre encryption retention legal holds remote wipe dlp sso scim audit mfa',
+    portals:'branding branded logo colour color client portals',
+    sharing:'secure external sharing email verification watermark passkey expiry snapshot frozen freeze point in time access history',
     sign:'e-signature esign signing',
-    ai:'mcp assistant artificial intelligence',
-    automations:'ocr scan route email rules',
+    ai:'controlled ai access read only permissions revoke mcp assistant artificial intelligence',
+    automations:'intelligent automation automations automatic file tags ocr scan receipt route email rules',
     receipts:'ocr email forwarding',
     onedrive:'microsoft one drive migrate import schedule',
     'google-drive':'migrate import schedule',
     recovery:'restore trash rollback versions',
-    ransomware:'recover restore incident',
-    surfaces:'windows file explorer folders',
+    ransomware:'ransomware and file recovery recover restore incident protection',
+    surfaces:'live surfaces windows file explorer folders multiple audiences',
     collaboration:'comments coediting',
     search:'discover search'
   };

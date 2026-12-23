@@ -23,6 +23,10 @@ const questions = [
     'Where can I keep my files?',
     'Use our managed cloud, connect a computer or server, or bring your own Amazon S3 or Microsoft Azure Blob Storage. You can combine all three storage options in one workspace.'
   ], '/storage/', 'Compare storage options'],
+  ['hosted-servers', 'storage', [
+    'Can I use a server in a data centre or virtual machine?',
+    'Yes. Use the ShareSurface desktop app to share folders on your own computer, a physical file server or a Windows virtual machine hosted with a provider such as Google Cloud or Oracle Cloud. For direct object storage connections, use Amazon S3 or Microsoft Azure Blob Storage.'
+  ], '/storage/', 'See storage choices'],
   ['clients', 'sharing', faq[3], '/features/surfaces/', 'Explore Surfaces'],
   ['migration', 'storage', [
     'Can I migrate from Microsoft OneDrive or Google Drive?',
@@ -34,7 +38,7 @@ const questions = [
   ], '/features/ransomware/', 'See how recovery works'],
   ['folders', 'files', [
     'Can I use Surfaces instead of browsing folders in Windows File Explorer?',
-    'Yes. Connect your folder, then use tags to organise the same files in several Surfaces. A design can appear in your own project list and your team’s review queue. Choose a separate Surface for an outside organisation and share only the files it needs.'
+    'Yes. Connect your folder, then use tags to organise the same files in several Surfaces. A design can appear in your personal library and your team’s review queue. Choose a separate Surface for an outside organisation and share only the files it needs.'
   ], '/features/surfaces/', 'Organise with Surfaces'],
   ['ai-access', 'ai', faq[6], '/features/ai/', 'Manage AI connections'],
   ['access', 'access', faq[2], '/contact/', 'Get help with access'],

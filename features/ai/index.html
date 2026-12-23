@@ -20,8 +20,8 @@
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharesurface.com/features/ai/#page","url":"https://sharesurface.com/features/ai/","name":"AI connections","description":"Choose what each AI assistant can read and check the files it can reach.","inLanguage":"en","isPartOf":{"@id":"https://sharesurface.com/#site"},"publisher":{"@id":"https://sharesurface.com/#publisher"},"about":{"@id":"https://sharesurface.com/#product"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShareSurface","item":"https://sharesurface.com/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://sharesurface.com/features/"},{"@type":"ListItem","position":3,"name":"AI connections","item":"https://sharesurface.com/features/ai/"}]}}]}</script>
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=3d269e2034b3">
-  <script defer src="/navigation.js?v=d91b77dff1e6"></script>
+  <link rel="stylesheet" href="/site.css?v=94d03f9a68da">
+  <script defer src="/navigation.js?v=4feff142161e"></script>
 </head>
 
 <body>
@@ -45,7 +45,7 @@
     </nav>
     <div class="header-actions">
       <a class="sign-in" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
-      <a class="button" href="https://app.sharesurface.com/apply.html">Request access</a>
+      <a class="button" href="https://app.sharesurface.com/apply.html">Request free access</a>
       <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation" hidden>
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -57,11 +57,42 @@
 <div class="page-title"><div class="shell"><p class="eyebrow"><a href="/features/">Features</a></p><h1>AI connections</h1><p class="lead">Choose what each AI assistant can read and check the files it can reach.</p></div></div><section class="band "><div class="shell section"><div class="split feature-body"><div class="folds"><details open><summary>Pick the reference material</summary><p>Create a Surface for approved policy documents. A connected assistant gets read-only access to supported text as files enter and leave the collection. You can also choose a dedicated folder you host, including its subfolders.</p></details>
 <details><summary>Approve each assistant</summary><p>In Settings, create an AI connection. Add its URL to an assistant that supports the Model Context Protocol (MCP) for remote connections. Sign in and approve the matching client in ShareSurface.</p></details>
 <details><summary>Check the list and revoke access</summary><p>Open View accessible files to check the current list. Revoke one assistant or remove the connection for everyone using it. The AI provider’s own policies apply to material already read.</p></details>
-<details><summary>Set workspace boundaries</summary><p>Workspace owners can turn off AI access across a workspace or for specific storage types. Requiring passkey verification for workspace sign-in also blocks MCP access to that workspace.</p></details></div><figure class="product-shot"><a class="enlarge" href="/images/ai.webp" aria-label="Enlarge screenshot of An approved research assistant with read-only access to Project brief.txt">
+<details><summary>Set workspace boundaries</summary><p>Workspace owners can turn off AI access across a workspace or for specific storage types. Requiring passkey verification for workspace sign-in also blocks MCP access to that workspace.</p></details></div><div class="wf-sample" data-workflow="ai"><div class="wf-title"><h3><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l2.2 6.3L18 13l-5.8 2.4L10 22l-2.3-6.6L2 13l5.7-2.7L10 4ZM19 2v6m-3-3h6"/></svg>Purchasing assistant</h3><span>Example</span></div>
+  <div class="wf-body">
+    <div class="wf-line">
+      <strong data-access>Approved · Read-only</strong>
+      <button type="button" class="wf-quiet" data-revoke hidden>Revoke</button>
+    </div>
+    <fieldset disabled>
+      <legend>Surfaces this assistant can read</legend>
+      <label><input type="checkbox" checked>Purchasing policies</label>
+      <label><input type="checkbox">Supplier terms</label>
+    </fieldset>
+    <div class="wf-line wf-actions" hidden>
+      <span role="status" data-prompt></span>
+      <button type="button" data-save>Save access</button>
+    </div>
+    <div class="wf-confirm" hidden>
+      <strong>Revoke access for this assistant?</strong>
+      <div class="wf-line">
+        <button type="button" class="wf-quiet" data-cancel>Cancel</button>
+        <button type="button" data-confirm>Revoke</button>
+      </div>
+    </div>
+    <div class="wf-locked"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5V10Zm3 0V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Interviews.txt stays outside both Surfaces.</div>
+  </div>
+  <div class="wf-result" role="status" aria-atomic="true">
+    <strong data-count>1 accessible file</strong>
+    <ul>
+      <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5V2Zm9 0v6h5M9 12h6m-6 4h4"/></svg>Purchase limits.txt</li>
+      <li hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5V2Zm9 0v6h5M9 12h6m-6 4h4"/></svg>Supplier terms.txt</li>
+    </ul>
+    <p data-limit>The assistant can also read new text files that match.</p>
+  </div></div></div></div></section><section class="band "><div class="shell section"><div class="split"><div class="intro"><p class="eyebrow">AI connections</p><h2>Check the files in reach.</h2><p>Open View accessible files to see the supported files your assistant can read. Review that list whenever your sharing needs change.</p></div><figure class="product-shot"><a class="enlarge" href="/images/ai.webp" aria-label="Enlarge screenshot of An approved research assistant with read-only access to Project brief.txt">
   <img loading="lazy" decoding="async" src="/images/ai.webp" alt="An approved research assistant with read-only access to Project brief.txt" width="2480" height="1874"><span aria-hidden="true">⤢</span></a>
   <figcaption>ShareSurface workspace with sample files</figcaption></figure></div></div></section><section class="band tint"><div class="shell section"><h2 class="compact">Related features</h2><div class="related"><a class="arrow" href="/features/surfaces/">Surfaces</a>
 <a class="arrow" href="/features/tags/">Tags</a>
-<a class="arrow" href="/features/protection/">Data protection</a></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
+<a class="arrow" href="/features/protection/">Data protection</a></div></div></section><section class="cta"><div class="shell"><div><h2>Bring your files together.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request free access <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="shell">

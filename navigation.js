@@ -275,20 +275,20 @@ for (const catalogue of document.querySelectorAll('.feature-directory')) {
   const groups = [...catalogue.querySelectorAll('#feature-results section')];
   const items = [...catalogue.querySelectorAll('#feature-results a')];
   const aliases = {
-    'cloud-storage':'amazon s3 aws azure blob server storage region hosting',
+    'cloud-storage':'amazon s3 aws microsoft azure blob google cloud oracle vm virtual machine file server storage choices freedom residency data region hosting managed own computer laptop local physical centre center location object',
     sync:'desktop windows mac offline pins',
-    protection:'enterprise security center centre encryption retention legal holds remote wipe dlp sso scim audit mfa',
-    portals:'branding logo colour color client',
-    sharing:'email verification watermark passkey expiry snapshot frozen freeze point in time access history',
+    protection:'enterprise security data loss prevention single sign on provisioning center centre encryption retention legal holds remote wipe dlp sso scim audit mfa',
+    portals:'branding branded logo colour color client portals',
+    sharing:'secure external sharing email verification watermark passkey expiry snapshot frozen freeze point in time access history',
     sign:'e-signature esign signing',
-    ai:'mcp assistant artificial intelligence',
-    automations:'ocr scan route email rules',
+    ai:'controlled ai access read only permissions revoke mcp assistant artificial intelligence',
+    automations:'intelligent automation automations automatic file tags ocr scan receipt route email rules',
     receipts:'ocr email forwarding',
     onedrive:'microsoft one drive migrate import schedule',
     'google-drive':'migrate import schedule',
     recovery:'restore trash rollback versions',
-    ransomware:'recover restore incident',
-    surfaces:'windows file explorer folders',
+    ransomware:'ransomware and file recovery recover restore incident protection',
+    surfaces:'live surfaces windows file explorer folders multiple audiences',
     collaboration:'comments coediting',
     search:'discover search'
   };
@@ -323,6 +323,7 @@ for (const catalogue of document.querySelectorAll('.feature-directory')) {
 for (const sample of document.querySelectorAll('.surface-example')) {
   const required = [...sample.querySelectorAll('.surface-rule .file-tag')];
   const files = [...sample.querySelectorAll('.source-file')].map(row => ({
+    row,
     name: row.querySelector('.file-name').textContent,
     icon: row.querySelector('.file-type'),
     labels: row.querySelector('.tags-on-file'),
@@ -330,7 +331,14 @@ for (const sample of document.querySelectorAll('.surface-example')) {
     initial: [...row.querySelectorAll('.file-tag')].map(el => el.textContent)
   }));
   const choices = required.map(chip => chip.textContent);
+  const [project, topic] = choices;
+  const {recipient} = sample.dataset;
+  const audience = recipient[0].toUpperCase() + recipient.slice(1);
+  const revision = sample.dataset.case === 'architecture-engineering';
   const output = sample.querySelector('.client-output');
+  const teamCount = sample.querySelector('.team-count');
+  const linkState = sample.querySelector('.link-state');
+  const initialLinkState = linkState.textContent;
   const hint = sample.querySelector('.file-hint');
   const initialHint = hint.cloneNode(true);
   const reset = sample.querySelector('.start-over');
@@ -339,18 +347,52 @@ for (const sample of document.querySelectorAll('.surface-example')) {
   const compare = sample.querySelector('.freeze-compare');
   const matches = tags => required.every(chip => tags.has(chip.textContent));
   const matchingFiles = () => files.filter(file => matches(file.tags));
+  const workbookPrivate = () => sample.dataset.case === 'accounting' && !matches(files[2].tags);
   let editing, draft, frozen;
 
-  function updatePortal() {
+  function updatePortal(changed) {
     const visible = matchingFiles();
+    const count = files.filter(file => file.tags.has(project)).length;
+    teamCount.textContent = count === 1 ? '1 file' : count + ' files';
+    const target = revision && visible.includes(files[0]) ? files[0] : files[1];
+    for (const file of files) {
+      const inTeam = file.tags.has(project);
+      file.row.querySelector('.outside-team').hidden = inTeam;
+      file.row.toggleAttribute('data-outside', !inTeam);
+      file.row.toggleAttribute('data-target', file === target && inTeam &&
+        (file === files[0] || !visible.includes(file)));
+    }
     output.replaceChildren();
     for (const file of visible) {
       const row = document.createElement('div');
       row.append(file.icon.cloneNode(true), file.name);
+      if (file === changed) row.className = 'recent-match';
       output.append(row);
     }
     if (!visible.length) output.textContent = 'No files match both tags.';
+    linkState.textContent = changed && visible.includes(files[1]) && workbookPrivate()
+      ? 'Same link. The workbook stays private.' : initialLinkState;
     if (compare) compare.querySelector('button').disabled = !visible.length && !frozen;
+  }
+
+  function feedback(file, wasShared) {
+    const shared = matches(file.tags);
+    const name = file.name;
+    let message;
+    if (shared) {
+      message = audience + ' can ' + (wasShared ? 'still' : 'now') + ' open ' + name + ' at the same link.';
+    } else if (wasShared) {
+      message = name + ' leaves ' + recipient + '’s Surface on refresh. The original stays in place.';
+    } else {
+      message = name + ' stays off ' + recipient + '’s link.';
+    }
+    if (revision && !matches(files[0].tags) && !matches(files[1].tags)) {
+      message += ' Add ' + topic + ' to ' + files[1].name + '.';
+    }
+    if (shared && file === files[1] && workbookPrivate()) {
+      message += ' The workbook stays private.';
+    }
+    return message;
   }
 
   function renderTags(file) {
@@ -377,7 +419,7 @@ for (const sample of document.querySelectorAll('.surface-example')) {
       if (label && !unique.has(key)) unique.set(key, byKey.get(key) || label);
     }
     draft = new Set(unique.values());
-    const invalid = draft.size > 12 || [...draft].some(tag => tag.length > 48);
+    const invalid = draft.size > 12 || [...draft].some(tag => tag.length > 48 || /[\p{Cc}\p{Cf}]/u.test(tag));
     input.setCustomValidity(invalid ? 'Use up to 12 tags, with at most 48 characters each.' : '');
     const available = editor.querySelector('.available-tags');
     available.replaceChildren();
@@ -396,8 +438,10 @@ for (const sample of document.querySelectorAll('.surface-example')) {
     }
     available.parentElement.hidden = !available.childElementCount;
     editor.querySelector('.match-note').textContent = matches(draft)
-      ? 'Both tags match. This file will appear in the shared Surface.'
-      : 'This Surface includes files tagged with both ' + choices[0] + ' and ' + choices[1] + '.';
+      ? 'Both tags match. ' + audience + ' can see this file on the same link after you save.'
+      : draft.has(project)
+        ? 'Only the team sees this file. Add ' + topic + ' to include it on ' + recipient + '’s link.'
+        : 'This file is outside both Surfaces. Add ' + project + ' to include it in the team’s Surface.';
   }
 
   input.addEventListener('input', renderEditor);
@@ -415,10 +459,11 @@ for (const sample of document.querySelectorAll('.surface-example')) {
   editor.querySelector('[value=cancel]').addEventListener('click', () => editor.close());
   editor.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
+    const wasShared = matches(editing.tags);
     editing.tags = draft;
     renderTags(editing);
-    updatePortal();
-    hint.textContent = editing.name + (matches(draft) ? ' matches both tags.' : ' is outside this Surface.');
+    updatePortal(editing);
+    hint.textContent = feedback(editing, wasShared);
     editor.close();
   });
 
@@ -512,19 +557,109 @@ for (const demo of document.querySelectorAll('[data-policy-example]')) {
   const policy = demo.querySelector('fieldset');
   const event = demo.querySelector('li:last-child');
   const outcome = demo.querySelector('.defence-outcome');
-  const audit = outcome.querySelector('p').cloneNode(true);
+  const blocked = outcome.querySelector('p');
   function showPolicy() {
     const block = policy.querySelector(':checked').value === 'block';
     event.hidden = !block;
     outcome.classList.toggle('defence-blocked', block);
-    if (!block) return outcome.replaceChildren(audit);
+    if (block) return outcome.replaceChildren(blocked);
     const result = document.createElement('p');
     const state = document.createElement('strong');
-    state.textContent = 'Link blocked. ';
-    result.append(state, 'Counsel can’t open either file through this link. Earlier downloads remain on their devices.');
+    state.textContent = 'Link open. ';
+    result.append(state, 'The policy flags the case notes for review. Counsel can still open both files.');
     outcome.replaceChildren(result);
   }
   policy.disabled = false;
   policy.addEventListener('change', showPolicy);
   showPolicy();
+}
+
+// Each example starts with a fictional assistant that the owner already approved.
+for (const demo of document.querySelectorAll('[data-workflow="ai"]')) {
+  const get = selector => demo.querySelector(selector);
+  const surfaces = get('fieldset');
+  const choices = [...surfaces.querySelectorAll('input')];
+  const files = [...demo.querySelectorAll('li')];
+  const actions = get('.wf-actions');
+  const save = get('[data-save]');
+  const revoke = get('[data-revoke]');
+  const confirmation = get('.wf-confirm');
+  const cancel = get('[data-cancel]');
+  const note = get('[data-limit]');
+  const activeNote = note.textContent;
+  let revoked = false;
+
+  function describeSelection() {
+    const empty = !choices.some(input => input.checked);
+    const changed = choices.some((input, i) => input.checked !== !files[i].hidden);
+    save.disabled = empty || !changed;
+    get('[data-prompt]').textContent = empty ? 'Choose at least one Surface.'
+      : changed ? 'Save to update the file list.' : choices[1].checked ? 'Change access to try again.' : 'Try adding Supplier terms.';
+  }
+
+  function showFiles() {
+    const count = choices.filter(input => input.checked).length;
+    get('[data-count]').textContent = count === 1 ? '1 accessible file' : count + ' accessible files';
+    files.forEach((row, i) => { row.hidden = !choices[i].checked; });
+    describeSelection();
+  }
+
+  function confirmAccess(show) {
+    confirmation.hidden = !show;
+    actions.hidden = show || revoked;
+    surfaces.disabled = show || revoked;
+    revoke.hidden = show;
+  }
+
+  function setRevoked(value) {
+    revoked = value;
+    choices.forEach(input => { input.checked = !revoked && input.defaultChecked; });
+    get('[data-access]').textContent = revoked ? 'Access revoked' : 'Approved · Read-only';
+    revoke.textContent = revoked ? 'Reset example' : 'Revoke';
+    note.textContent = revoked
+      ? 'This connection now blocks new reads. The provider may retain text it already received.'
+      : activeNote;
+    confirmAccess(false);
+    showFiles();
+  }
+
+  surfaces.addEventListener('change', describeSelection);
+  save.addEventListener('click', showFiles);
+  revoke.addEventListener('click', () => {
+    if (revoked) return setRevoked(false);
+    confirmAccess(true);
+    cancel.focus();
+  });
+  cancel.addEventListener('click', () => {
+    confirmAccess(false);
+    revoke.focus();
+  });
+  get('[data-confirm]').addEventListener('click', () => {
+    setRevoked(true);
+    revoke.focus();
+  });
+  setRevoked(false);
+}
+
+// The receipt is a fixed, high-confidence sample. No documents leave the page.
+for (const demo of document.querySelectorAll('[data-workflow="automations"]')) {
+  const options = demo.querySelector('fieldset');
+  const name = demo.querySelector('.wf-filename span');
+  const suggestion = name.textContent;
+  const tags = demo.querySelector('.wf-tags');
+  function showRule() {
+    const rename = options.querySelector('[name=rename]').value;
+    const tagging = options.querySelector('[name=tagging]').value;
+    name.textContent = rename === 'off' ? 'IMG_4812.png' : suggestion;
+    demo.querySelector('[data-name]').textContent = {
+      off:'Original filename', suggest:'Suggested filename', auto:'Automatic filename'
+    }[rename];
+    tags.querySelector('span').textContent = {
+      off:'No tags added', suggest:'Suggested tags', auto:'Automatic tags'
+    }[tagging];
+    for (const tag of tags.querySelectorAll('b')) tag.hidden = tagging === 'off';
+  }
+  options.disabled = false;
+  options.addEventListener('change', showRule);
+  showRule();
 }

@@ -49,16 +49,16 @@ for (const demo of document.querySelectorAll('[data-policy-example]')) {
   const policy = demo.querySelector('fieldset');
   const event = demo.querySelector('li:last-child');
   const outcome = demo.querySelector('.defence-outcome');
-  const audit = outcome.querySelector('p').cloneNode(true);
+  const blocked = outcome.querySelector('p');
   function showPolicy() {
     const block = policy.querySelector(':checked').value === 'block';
     event.hidden = !block;
     outcome.classList.toggle('defence-blocked', block);
-    if (!block) return outcome.replaceChildren(audit);
+    if (block) return outcome.replaceChildren(blocked);
     const result = document.createElement('p');
     const state = document.createElement('strong');
-    state.textContent = 'Link blocked. ';
-    result.append(state, 'Counsel can’t open either file through this link. Earlier downloads remain on their devices.');
+    state.textContent = 'Link open. ';
+    result.append(state, 'The policy flags the case notes for review. Counsel can still open both files.');
     outcome.replaceChildren(result);
   }
   policy.disabled = false;

@@ -2,6 +2,7 @@ import { page, title, band, block, list, folds, storageChoices, access, contact,
 import { guides, featuredUpdates, updates, faq } from './content.mjs';
 import { privacy, terms } from './legal.mjs';
 import { helpPage, quantum } from './faq.mjs';
+import { hosts } from './storage-story.mjs';
 import { regions, regionCount, londonLive } from './regions.mjs';
 
 const rows = [
@@ -14,7 +15,7 @@ const rows = [
 ];
 
 page('storage','Storage options','Combine managed storage, your computer or server, Amazon S3 and Azure Blob Storage in one workspace. Migrate from Google Drive or OneDrive.',
-  title('Storage','Keep your files where they work best.','Connect a folder on your computer, bring your own cloud or choose a managed region. Use all three in one workspace.', link('#migration','Migrate from OneDrive or Google Drive')) +
+  title('Storage','Keep your files where they work best.','Manage everyday files in ShareSurface, keep sensitive originals on your own server and give people access to the cloud storage your technical teams already use.', link('#migration','Migrate from OneDrive or Google Drive')) +
   band(storageChoices + `<div class="folds"><details id="compare-storage"><summary>Compare storage options side by side</summary>
     <div class="table-wrap" role="region" aria-label="Storage comparison" tabindex="0">
     <table><caption class="sr-only">Compare storage options</caption><thead><tr><th scope="col">Question</th><th scope="col">Fully managed cloud</th><th scope="col">Computer or server</th><th scope="col">Your own cloud</th></tr></thead>
@@ -24,7 +25,7 @@ page('storage','Storage options','Combine managed storage, your computer or serv
     (londonLive ? 'Add a fully managed location for each region you need. ' : 'Choose a region for your files. ') +
     'Account data and other processing may use different locations.',link('/trust/#storage','Review data flows')) +
   `<ul class="regions">${regions.map(([code,name,places])=>`<li><img src="/images/deployment/flag-${code}.svg" alt="" width="34" height="23"><div><strong>${name}</strong><br>${places.join(' and ')}</div></li>`).join('')}</ul>`,'tint','regions') +
-  band(`<div class="split">${block('Linked locations','Open originals without moving them.','Give your team access to the folders it needs across several Amazon S3 buckets, Azure Blob containers and connected computers. Choose a default location for each workspace. Linking a location leaves the original files in place.',link('/features/cloud-storage/','Connect your cloud') + link('/downloads/','Connect a computer'))}${shot('files')}</div>`) +
+  band(`<div class="split">${block('Linked locations','Open originals without moving them.','Give your team access to the folders it needs. Choose which storage location opens first in each workspace. Your files stay where you put them.',link('/features/cloud-storage/','Connect your cloud') + link('/downloads/','Connect a computer'))}${shot('files')}</div>${hosts}`) +
   band(`<div class="split compare">${block('Migration','Bring your files from OneDrive or Google Drive.','Copy selected folders or your whole drive to a location you choose. Keep the folder structure and apply tags as you import. Start now or schedule a single run within 30 days. For the final handover, copy only new or changed files and decide whether to overwrite existing copies.',link('/features/onedrive/','Migrate from OneDrive') + link('/features/google-drive/','Migrate from Google Drive'))}
     ${block('Ransomware protection','Recover across all three storage options.','Pause ShareSurface access to the affected location. Choose a time before the incident, inspect the available copies and restore the files you need. Keep independent backups in case the versions you need are missing.', link('/features/ransomware/','Explore ransomware recovery'))}</div>`,'tint','migration'));
 
@@ -84,10 +85,10 @@ page('downloads','Desktop downloads','Get ShareSurface for Windows or Mac throug
   ]) + link('/guides/', 'Read the setup guides'),'tint'));
 
 page('about','About ShareSurface','The story of ShareSurface, which began in 2013 and is operated by Untitled Software in Vancouver, Canada.',
-  title('Our story','Why we built ShareSurface','One file can belong to more than one project.') +
+  title('Our story','Why we built ShareSurface','One file can serve several audiences.') +
   band(`<div class="split">${list([
     ['It started in 2013', 'Cloud storage still left us hunting through folders for the right version of a file.'],
-    ['One brief, three audiences', 'A design brief can sit in one folder in Windows File Explorer and still belong to several projects. With Surfaces, you can organise your own work, collaborate with your team and share selected files with other organisations. Each audience gets its own view. The original stays put.'],
+    ['One brief, three audiences', 'A design brief can appear in your reading list, a team library and a client portal. Each Surface uses its own tags to select files. Edit the original in one place.'],
     ['Vancouver, Canada', `Untitled Software operates ShareSurface. For help, sign in to ${contact}.`]
   ])}${shot('surfaces')}</div>`));
 

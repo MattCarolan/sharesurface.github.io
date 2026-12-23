@@ -23,9 +23,17 @@ test('the eight homepage priorities lead to working product pages with no script
   assert.match(home, /<option value="snapshot">Frozen selection<\/option>/);
 });
 
-test('the homepage opens with a branded live Surface and gives storage early prominence', () => {
+test('storage leads, then a file can appear on the team and client Surfaces', () => {
   const hero = home.match(/<section class="hero"[^>]*>([\s\S]*?)<\/section>/)[1];
-  const example = hero.split('id="how-it-works"')[1];
+  const example = home.split('id="how-it-works"')[1].split('id="industries"')[0];
+  assert.match(hero,/Store files anywhere\./);
+  assert.doesNotMatch(hero,/\bproject\b|live Surface/i);
+  assert.ok(home.indexOf('data-highlight="storage"') < home.indexOf('data-highlight="surfaces"'));
+  for (const logo of ['aws','azure','google-cloud','oracle','windows','macos']) {
+    assert.ok(home.includes('/images/deployment/'+logo+'.svg'),logo);
+  }
+  assert.match(home,/Windows virtual machine in Google Cloud or Oracle Cloud/);
+  assert.match(home,/Amazon S3 buckets and Microsoft Azure Blob Storage containers/);
   const accounting = industries.find(item => item.slug === 'accounting');
   assert.match(example, /class="surface-example"/);
   assert.ok(example.includes(accounting.brand));
@@ -41,6 +49,39 @@ test('the homepage links to all four built-in editing and signing tools', () => 
   }
 });
 
+test('the captioned tour and transcript tell the same story on both entry points', async () => {
+  const vtt = (await output('media/walkthrough.vtt')).replaceAll('\r\n','\n');
+  const cues = vtt.trim().split(/\n\n+/).slice(1);
+  assert.match(cues[0], /^00:00:00\.000/);
+  assert.match(cues.at(-1), /--> 00:00:30\.000/);
+  const text = cues.map(cue => cue.split('\n').slice(1).join(' ')).join(' ');
+  for (const body of [home, await output('guides/index.html')]) {
+    assert.match(body, /<track default kind="captions"/);
+    assert.ok(body.includes('<summary>Read transcript</summary><p>'+text+'</p>'));
+    for (const label of ['Amazon S3','Azure Blob','Harbour','Cash flow.pdf','Reconciliation.xlsx']) {
+      assert.ok(text.includes(label), label);
+    }
+  }
+});
+
+test('the AI and upload examples start with identical permissions and rules on both pages', async () => {
+  for (const key of ['ai','automations']) {
+    const example = page => page.split('data-workflow="'+key+'">')[1].split('class="wf-result"')[0];
+    const widget = example(home);
+    assert.equal(widget,example(await output('features/'+key+'/index.html')));
+    if (key === 'ai') {
+      assert.match(widget, /checked>Purchasing policies/);
+      assert.match(widget, /checkbox">Supplier terms/);
+      assert.match(widget,/Interviews.txt stays outside/);
+      assert.match(widget,/Read-only/);
+    } else {
+      assert.equal(widget.match(/value="suggest" selected/g)?.length,2);
+      assert.match(widget,/Automatically rename/);
+      assert.match(widget,/Automatically tag/);
+    }
+  }
+});
+
 test('the recovery example has different available files at different restore points', () => {
   const recovery = home.split('data-recovery-example')[1].split('</article>')[0];
   const times = [...recovery.matchAll(/name="recovery-time" value="(\d\d:\d\d)"/g)].map(m => m[1]);
@@ -53,8 +94,8 @@ test('the recovery example has different available files at different restore po
 
 test('the security example pairs a restricted file with audit and block policies', () => {
   const policy = home.split('data-policy-example')[1].split('</article>')[0];
-  assert.match(policy, /name="sample-policy" value="audit" checked/);
-  assert.match(policy, /name="sample-policy" value="block"/);
+  assert.match(policy, /name="sample-policy" value="audit"/);
+  assert.match(policy, /name="sample-policy" value="block" checked/);
   assert.match(policy, /Restricted/);
   assert.match(policy, /<summary>[^<]*audit history/i);
   assert.match(policy, /role="status"/);

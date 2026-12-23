@@ -9,7 +9,7 @@ const migrationSteps = [
 
 // Each entry supplies a feature page, its directory listing and related pages.
 export const features = {
-  surfaces: ['Surfaces', 'Use tags to bring files from different folders into one view. Keep a Surface for yourself or share it with your team or a client.', 'acme', [
+  surfaces: ['Surfaces', 'A Surface brings files together by tag. The same original can appear in your personal collection, a team library and a branded client portal.', 'acme', [
     ['Start with your own view', 'Skip the hunt through nested folders in Windows File Explorer. Tag a brief, budget and schedule with Launch. A Launch Surface brings all three together, wherever you filed them.'],
     ['Give your team a different view', 'Your team can see the full Launch collection while you track just the files tagged Launch and Review. One brief can appear in both Surfaces without anyone making a second copy.'],
     ['Share across organisations', 'Set a Surface to match both Harbour and Reports. Check the matching files, then share the Surface with your client by email. They can open matching cloud files with a verification code, without a ShareSurface account.'],
@@ -37,10 +37,10 @@ export const features = {
     ['Narrow the results', 'Use a filter for files shared with you, look at recent activity or choose a content match. Select a result to see why it matched and where it lives.'],
     ['Know what was searched', 'Results follow your permissions. Discover flags offline locations and partial searches. For some file types and sizes it can search only names and metadata.']
   ], 'tags surfaces workspaces'],
-  dashboards: ['Surface dashboards', 'See deadlines, images, upcoming tasks and selected expenses alongside the project files.', '', [
+  dashboards: ['Surface dashboards', 'See deadlines, images, upcoming tasks and selected expenses alongside your files.', '', [
     ['Put the most useful details first', 'Open Surface Overview and choose which widgets to show. Move images to the top for a design review or put key dates first for a handover.'],
-    ['Check what’s due', 'Set a project deadline, see which shared link expires next and check when a scheduled automation last ran or will run again.'],
-    ['Track project receipts', 'See dates and amounts in the Receipts widget. Expand an entry for the merchant and expense type. You choose which members can see a summary.']
+    ['Check what’s due', 'Set a deadline, see which shared link expires next and check when a scheduled automation last ran or will run again.'],
+    ['Track expenses', 'See dates and amounts in the Receipts widget. Expand an entry for the merchant and expense type. You choose which members can see a summary.']
   ], 'surfaces automations receipts'],
   docs: ['Docs', 'Write and edit Word documents and text files in your browser.', 'docs', [
     ['Start in Files', 'Choose a writable location and create a document. Format headings, lists and tables, insert images and keep the document in your chosen storage.'],
@@ -48,7 +48,7 @@ export const features = {
     ['Prepare a PDF', 'Export a separate PDF for review. Open a supported PDF in Sign to place fields and invite the people who need to sign.']
   ], 'collaboration spreadsheets sign'],
   spreadsheets: ['Spreadsheets', 'Build and update workbooks alongside the files behind the numbers.', 'spreadsheets', [
-    ['Keep the budget with the brief', 'Create a workbook in Files, calculate totals with formulas, filter expenses by category and chart a range of cells. Keep it in the project’s chosen storage.'],
+    ['Keep the budget with the brief', 'Create a workbook in Files, calculate totals with formulas, filter expenses by category and chart a range of cells. Choose where to store the workbook.'],
     ['Bring in a collaborator', 'Give an editor access to an eligible workbook for live editing. The editor checks the saved version before updating the original.'],
     ['Share a finished copy', 'Save a separate copy when the source cannot be updated, or when a client needs a separate deliverable. Tag it for the appropriate Surface.']
   ], 'docs collaboration recovery'],
@@ -87,7 +87,7 @@ export const features = {
   'cloud-storage': ['Storage choices', 'Combine ShareSurface storage, your own cloud and folders on your computers or servers in one workspace.', 'files', [
     ['Let ShareSurface manage storage', `Choose from ${regionCount} file storage regions in ${regions.length} countries. Add locations in several regions to the same workspace. The region applies to stored files. Other processing can happen elsewhere.`],
     ['Connect your own cloud', 'Add multiple Amazon S3 buckets and Microsoft Azure Blob Storage containers. Choose a whole location or a folder within it and set permissions for each connection.'],
-    ['Work from your computer or server', 'Use the Windows or Mac app to host a folder or connect a private S3-compatible server. Open the originals in Files without copying everything into the cloud. Keep the hosting computer connected for live access.'],
+    ['Work from your computer or server', 'Connect folders on your computer, an office server or a server in a data centre. Share folders from a Windows virtual machine on Google Cloud or Oracle Cloud using the desktop app. A private S3-compatible server can also connect through the desktop app.'],
     ['Choose where work starts', 'Set a default location for each workspace and switch to another location when you need it. Changing the default leaves existing files and upload destinations in place.']
   ], 'sync google-drive onedrive'],
   recovery: ['Backup and recovery', 'Schedule backups, recover deleted folders and roll back individual files.', '', [
@@ -131,7 +131,7 @@ export const features = {
     ['Update the library', 'Add the tags to a new press release or remove them from old artwork. Check future matches carefully because the same public link includes them. Revoke the embed when you retire the library.']
   ], 'surfaces tags workspaces'],
   requests: ['File requests', 'Collect files through an upload-only invitation.', '', [
-    ['Choose a destination', 'Create a Surface for the project and select a writable upload destination. Check that incoming files will go to the intended workspace.'],
+    ['Choose a destination', 'Create a Surface for incoming files and select a writable upload destination. Check that incoming files will go to the intended workspace.'],
     ['Ask for files', 'Invite the contributor with Upload permission only. Leave View and Download off so the contributor can send files without browsing the existing collection.'],
     ['Close the request', 'Review the uploads and remove the invitation when the collection is complete. Check the destination’s permissions before sharing anything back.']
   ], 'portals automations sharing'],

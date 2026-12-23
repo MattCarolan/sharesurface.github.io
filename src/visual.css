@@ -1,13 +1,13 @@
-/* Keep the project and recipient visible together at desktop widths. */
+/* Keep the storage example alongside the opening promise on desktop. */
 .hero {
   background:linear-gradient(98deg,#f7fcff 4%,#f0fafff7 28%,#e9f7ffe8 43%,#d7effa47 80%,#a6d6e311),
     linear-gradient(0deg,#03425933,transparent 60%),url('images/hero.webp') center 37%/cover no-repeat;
 }
 .hero-inner {
-  display:grid; align-items:center; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  display:grid; align-items:center; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
   gap:clamp(1.6rem,3vw,3.25rem); padding-block:clamp(2.5rem,4.4vw,4.8rem);
 }
-.hero h1 { font-size:clamp(2.9rem,4.74vw,4.24rem); letter-spacing:-.058em; line-height:1.035; text-wrap:initial }
+.hero h1 { font-size:clamp(2.42rem,4.08vw,3.25rem); letter-spacing:-.058em; line-height:1.035; text-wrap:initial }
 .hero h1 span { color:#00717a }
 .hero .lead { color:#193c52; max-width:42ch; margin-top:1.1rem; font-size:clamp(1rem,1.35vw,1.18rem); font-weight:540; line-height:1.5 }
 .how-to { color:#18354d; max-width:45ch; font-weight:540; font-size:.99rem }
@@ -34,15 +34,16 @@
 @media(max-width:590px) {
   .hero-inner { padding-block:1.55rem; gap:1.2rem }
   .hero .eyebrow { font-size:.7rem; margin-bottom:.55rem }
-  .hero h1 { font-size:clamp(2.1rem,10vw,2.85rem) }
+  .hero h1 { font-size:clamp(1.57rem,8.5vw,2.85rem) }
   .hero .lead,.how-to { font-size:.97rem; line-height:1.45; text-wrap:pretty }
-  .hero .button { font-size:clamp(.76rem,3.4vw,.9rem); min-height:44px; padding:.65rem .82rem; gap:.32rem }
+  .hero .button { font-size:clamp(.76rem,3.4vw,.9rem); min-height:44px; padding:.65rem clamp(.42rem,2.2vw,.82rem); gap:.32rem }
   .hero .button span { display:none }
+  .hero .watch svg { width:17px }
+  .hero .actions { gap:.4rem }
   .access-note { font-size:clamp(.65rem,2.86vw,.78rem) }
 }
 
 /* Links from the homepage lead straight to each worked example. */
-.sectors .section { border-top:1px solid var(--line) }
 .sector-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 clamp(1rem,3.4vw,3.2rem); margin-top:1.8rem }
 .sector-list a { display:grid; grid-template-columns:auto 1fr auto; gap:.83rem; text-decoration:none; padding:1.28rem 0; border-top:1px solid var(--line) }
 .sector-list a::after { content:'→'; line-height:1.25; font-size:1.12rem; transition:transform .2s }

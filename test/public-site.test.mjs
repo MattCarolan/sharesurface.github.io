@@ -94,7 +94,9 @@ test('a shared Surface shows the files matching both tags before any edits', () 
     assert.match(sample, /value="save">Save tags</, route);
     assert.equal(sample.includes('class="freeze-compare"'), route === '/features/surfaces/', route);
 
-    const rule = tags(sample.split('class="source-files"')[0]);
+    const rule = tags(sample.split('class="surface-rule"')[1].split('</div>')[0]);
+    assert.ok(sample.indexOf('class="file-hint"') < sample.indexOf('class="source-files"'), route);
+    assert.equal(tags(sample.split('class="team-rule"')[1].split('</div>')[0])[0],rule[0],route);
     assert.equal(new Set(rule).size, 2, route);
     const rows = sample.split('class="client-files"')[0].split('class="source-file"').slice(1);
     assert.equal(rows.length, 3, route);

@@ -2,6 +2,7 @@
 for (const sample of document.querySelectorAll('.surface-example')) {
   const required = [...sample.querySelectorAll('.surface-rule .file-tag')];
   const files = [...sample.querySelectorAll('.source-file')].map(row => ({
+    row,
     name: row.querySelector('.file-name').textContent,
     icon: row.querySelector('.file-type'),
     labels: row.querySelector('.tags-on-file'),
@@ -9,7 +10,14 @@ for (const sample of document.querySelectorAll('.surface-example')) {
     initial: [...row.querySelectorAll('.file-tag')].map(el => el.textContent)
   }));
   const choices = required.map(chip => chip.textContent);
+  const [project, topic] = choices;
+  const {recipient} = sample.dataset;
+  const audience = recipient[0].toUpperCase() + recipient.slice(1);
+  const revision = sample.dataset.case === 'architecture-engineering';
   const output = sample.querySelector('.client-output');
+  const teamCount = sample.querySelector('.team-count');
+  const linkState = sample.querySelector('.link-state');
+  const initialLinkState = linkState.textContent;
   const hint = sample.querySelector('.file-hint');
   const initialHint = hint.cloneNode(true);
   const reset = sample.querySelector('.start-over');
@@ -18,18 +26,52 @@ for (const sample of document.querySelectorAll('.surface-example')) {
   const compare = sample.querySelector('.freeze-compare');
   const matches = tags => required.every(chip => tags.has(chip.textContent));
   const matchingFiles = () => files.filter(file => matches(file.tags));
+  const workbookPrivate = () => sample.dataset.case === 'accounting' && !matches(files[2].tags);
   let editing, draft, frozen;
 
-  function updatePortal() {
+  function updatePortal(changed) {
     const visible = matchingFiles();
+    const count = files.filter(file => file.tags.has(project)).length;
+    teamCount.textContent = count === 1 ? '1 file' : count + ' files';
+    const target = revision && visible.includes(files[0]) ? files[0] : files[1];
+    for (const file of files) {
+      const inTeam = file.tags.has(project);
+      file.row.querySelector('.outside-team').hidden = inTeam;
+      file.row.toggleAttribute('data-outside', !inTeam);
+      file.row.toggleAttribute('data-target', file === target && inTeam &&
+        (file === files[0] || !visible.includes(file)));
+    }
     output.replaceChildren();
     for (const file of visible) {
       const row = document.createElement('div');
       row.append(file.icon.cloneNode(true), file.name);
+      if (file === changed) row.className = 'recent-match';
       output.append(row);
     }
     if (!visible.length) output.textContent = 'No files match both tags.';
+    linkState.textContent = changed && visible.includes(files[1]) && workbookPrivate()
+      ? 'Same link. The workbook stays private.' : initialLinkState;
     if (compare) compare.querySelector('button').disabled = !visible.length && !frozen;
+  }
+
+  function feedback(file, wasShared) {
+    const shared = matches(file.tags);
+    const name = file.name;
+    let message;
+    if (shared) {
+      message = audience + ' can ' + (wasShared ? 'still' : 'now') + ' open ' + name + ' at the same link.';
+    } else if (wasShared) {
+      message = name + ' leaves ' + recipient + '’s Surface on refresh. The original stays in place.';
+    } else {
+      message = name + ' stays off ' + recipient + '’s link.';
+    }
+    if (revision && !matches(files[0].tags) && !matches(files[1].tags)) {
+      message += ' Add ' + topic + ' to ' + files[1].name + '.';
+    }
+    if (shared && file === files[1] && workbookPrivate()) {
+      message += ' The workbook stays private.';
+    }
+    return message;
   }
 
   function renderTags(file) {
@@ -56,7 +98,7 @@ for (const sample of document.querySelectorAll('.surface-example')) {
       if (label && !unique.has(key)) unique.set(key, byKey.get(key) || label);
     }
     draft = new Set(unique.values());
-    const invalid = draft.size > 12 || [...draft].some(tag => tag.length > 48);
+    const invalid = draft.size > 12 || [...draft].some(tag => tag.length > 48 || /[\p{Cc}\p{Cf}]/u.test(tag));
     input.setCustomValidity(invalid ? 'Use up to 12 tags, with at most 48 characters each.' : '');
     const available = editor.querySelector('.available-tags');
     available.replaceChildren();
@@ -75,8 +117,10 @@ for (const sample of document.querySelectorAll('.surface-example')) {
     }
     available.parentElement.hidden = !available.childElementCount;
     editor.querySelector('.match-note').textContent = matches(draft)
-      ? 'Both tags match. This file will appear in the shared Surface.'
-      : 'This Surface includes files tagged with both ' + choices[0] + ' and ' + choices[1] + '.';
+      ? 'Both tags match. ' + audience + ' can see this file on the same link after you save.'
+      : draft.has(project)
+        ? 'Only the team sees this file. Add ' + topic + ' to include it on ' + recipient + '’s link.'
+        : 'This file is outside both Surfaces. Add ' + project + ' to include it in the team’s Surface.';
   }
 
   input.addEventListener('input', renderEditor);
@@ -94,10 +138,11 @@ for (const sample of document.querySelectorAll('.surface-example')) {
   editor.querySelector('[value=cancel]').addEventListener('click', () => editor.close());
   editor.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
+    const wasShared = matches(editing.tags);
     editing.tags = draft;
     renderTags(editing);
-    updatePortal();
-    hint.textContent = editing.name + (matches(draft) ? ' matches both tags.' : ' is outside this Surface.');
+    updatePortal(editing);
+    hint.textContent = feedback(editing, wasShared);
     editor.close();
   });
 

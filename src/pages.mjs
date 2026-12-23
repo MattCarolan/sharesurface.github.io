@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { comparison } from './comparison.mjs';
-import { clientSharing, locations, workflow, directory, sharingSample } from './showcase.mjs';
+import { clientSharing, migration, workflow, directory, sharingSample } from './showcase.mjs';
+import { storageExample, locations } from './storage-story.mjs';
+import { workflowDemo } from './workflows.mjs';
 import { defence, recovery } from './defence.mjs';
 import { industries } from './industry-data.mjs';
 import { surfaceDemo } from './surface-demo.mjs';
@@ -10,8 +12,8 @@ import { scenarios, comparisons, storage, faq } from './content.mjs';
 const fragment = async name => (await readFile(new URL(name + '.html', import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
 const accounting = industries.find(item => item.slug === 'accounting');
 const creative = industries.find(item => item.slug === 'creative-agencies');
-const hero = (await fragment('hero')).replace('{{surface}}', surfaceDemo(accounting));
-const access = '<a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a>';
+const hero = (await fragment('hero')).replace('{{storageExample}}', storageExample);
+const access = '<a class="button" href="https://app.sharesurface.com/apply.html">Request free access <span aria-hidden="true">→</span></a>';
 const contact = '<a href="/contact/">submit a support ticket</a>';
 const link = (url, label) => `<a class="arrow" href="${url}">${label}</a>`;
 const join = (rows, render) => rows.map(render).join('\n');
@@ -33,14 +35,18 @@ function shot(name, label = 'ShareSurface workspace with sample files') {
   <figcaption>${label}</figcaption></figure>`;
 }
 
+const tourScript = (await readFile(new URL('../public/media/walkthrough.vtt', import.meta.url), 'utf8'))
+  .replaceAll('\r\n','\n').trim().split(/\n\n+/).slice(1)
+  .map(cue=>cue.split('\n').slice(1).join(' ')).join(' ');
+
 function video() {
   return `<figure class="movie">
-    <video aria-label="From a search to a client handover" width="1360" height="1020" controls playsinline preload="none" poster="/media/walkthrough-poster.webp" src="/media/walkthrough.mp4">
-      <track default kind="captions" src="/media/walkthrough.vtt" srclang="en" label="English">
-      <a href="/media/walkthrough.mp4">Watch From a search to a client handover</a>
+    <video aria-label="From connected storage to a shared client portal" width="1440" height="1080" controls playsinline preload="none" poster="/media/walkthrough-poster.webp?v=harbour" src="/media/walkthrough.mp4?v=harbour">
+      <track default kind="captions" src="/media/walkthrough.vtt?v=harbour" srclang="en" label="English">
+      <a href="/media/walkthrough.mp4?v=harbour">Watch the 30-second ShareSurface tour</a>
     </video>
-    <figcaption>From a search to a client handover · 30 seconds · Sample files</figcaption>
-    <details><summary>Read transcript</summary><p>Search the contents of your files for “summer”. Select Project brief.txt to see the matching text. In Surfaces, open Acme Client. Four files match the Acme and Approved tags. Choose Share, enter the recipient’s email address and choose a link. Check the permissions and expiry. After email verification the client can return to the same link for the current files.</p></details>
+    <figcaption>From storage to a client portal · 30 seconds · Sample files</figcaption>
+    <details><summary>Read transcript</summary><p>${tourScript}</p></details>
   </figure>`;
 }
 
@@ -64,7 +70,7 @@ const storageChoices = `<div class="locations">${join(storage, ([heading, body])
   <p>${body}</p></details>`)}</div>`;
 const headingRow = (heading, action) => `<div class="heading-row"><h2>${heading}</h2>${action}</div>`;
 const compareLinks = `<div class="directory">${join(Object.entries(comparisons), ([slug,[name]])=>link('/compare/'+slug+'/', 'ShareSurface vs '+name))}</div>`;
-const call = `<section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div>${access}</div></section>`;
+const call = `<section class="cta"><div class="shell"><div><h2>Bring your files together.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div>${access}</div></section>`;
 const pages = new Map();
 function page(slug, name, description, html, withCall = true) {
   const path = slug ? '/' + slug + '/' : '/';
@@ -93,17 +99,31 @@ const industryPaths = {
   consulting:'M2 7h20v14H2z M8 7V3h8v4 M2 12q10 4 20 0 M12 12v4',
   'creative-agencies':'M3 4h18v16H3z M3 17l6-6 6 6 3-3 3 3 M14 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0'
 };
+const audiences = `<section id="how-it-works" class="audience-story" data-highlight="surfaces">
+  <div class="shell section">
+    <div>
+      <p class="eyebrow">Live Surfaces</p>
+      <h2>One file.<br>Different audiences.</h2>
+      <p>A Surface brings files together by tag. Use one as a client portal, a team library or a place to review work. One original can appear in all three.</p>
+      <p>Oak Ledger has shared its monthly reports Surface with Harbour. Try adding the Reports tag to Cash flow.pdf. Harbour sees it on refresh, at the same link.</p>
+      ${link('/features/surfaces/','Explore live Surfaces')}
+    </div>
+    ${surfaceDemo(accounting)}
+  </div>
+</section>`;
+
 const sectors = `<section class="sectors" id="industries"><div class="shell section">
   ${headingRow('How does your industry share files?',link('/industries/','Explore industries'))}
   <div class="sector-list">${join(industries,({slug,audience,task})=>`<a href="/industries/${slug}/">
     <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${industryPaths[slug]}"/></svg>
     <span><strong>${audience}</strong><span>${task}</span></span>
   </a>`)}</div>
+  <div class="mid-access"><div><h3>Try ShareSurface with your own files.</h3><p>Currently free. No credit card required. Access by approval.</p></div>${access}</div>
 </div></section>`;
 
-page('', 'ShareSurface | File sharing, on your terms', 'Bring project files together across folders, computers and cloud storage in multiple countries. Share a live Surface and control who sees what.',
-  hero + tour + locations + sectors + clientSharing + workflow + defence +
-  band(everyday, 'everyday', 'docs') +
+page('', 'ShareSurface | Store files anywhere. Work in one place.', 'Manage and share files across computers, servers, Amazon S3, Azure Blob Storage and ShareSurface managed storage. Choose where your files live.',
+  hero + tour + locations + audiences + sectors + clientSharing + workflow + defence +
+  band(everyday + migration, 'everyday', 'docs') +
   band(`<div class="split answers"><div><h2>Quick answers</h2>${link('/help/', 'Search all FAQs')}</div>${faqBlock([faq[1],faq[2],faq[3],faq[6]])}</div>`,'tint','get-started')
 );
 
@@ -127,16 +147,17 @@ for (const [key, [name, blurb, image, details, related]] of Object.entries(featu
     </div>${surfaceDemo(key === 'surfaces' ? accounting : creative, {freeze:key === 'surfaces'})}
     ${link('/features/sharing/','Explore secure sharing')}`,'tint','how-it-works')
     : ['sync','recovery'].includes(key) ? '<div class="shell">' + link('/downloads/', 'Get the desktop app') + '</div>' : '';
-  const art = key === 'sharing' ? sharingSample : key === 'ransomware' ? recovery : key === 'portals' ? '' : image ? shot(image)
+  const art = ['ai','automations'].includes(key) ? workflowDemo(key) : key === 'sharing' ? sharingSample : key === 'ransomware' ? recovery : key === 'portals' ? '' : image ? shot(image)
     : key === 'sign' ? `<div class="sign popup-art">${tileArt}</div>`
     : ['protection','recovery'].includes(key) ? '<div class="protect-art" aria-hidden="true"></div>' : '';
   page('features/'+key, name, blurb,
     title('<a href="/features/">Features</a>',name,blurb,featureActions[key] || '') +
     band(art ? `<div class="split feature-body">${folds(details,true)}${art}</div>` : '<div class="feature-steps">'+folds(details,true)+'</div>') + extra +
+    (key === 'ai' ? band(`<div class="split">${block('AI connections','Check the files in reach.','Open View accessible files to see the supported files your assistant can read. Review that list whenever your sharing needs change.')}${shot('ai')}</div>`) : '') +
     band(`<h2 class="compact">Related features</h2>${featureLinks(related)}`,'tint'));
 }
 
-page('use-cases','Use cases','See how to share project files, collect statements, maintain a press kit and connect an AI client.',
+page('use-cases','Use cases','See how to deliver reports, collect statements, maintain a press kit and connect an AI client.',
   title('Use cases','What’s on your list?','Choose a task to see how it works.',link('/industries/','Browse by industry')) +
   band(`<div class="cases">${join(scenarios,([audience,heading,body,keys])=>`<details><summary><span><small class="eyebrow">${audience}</small>${heading}</span></summary><p>${body}</p>${featureLinks(keys)}</details>`)}</div>`));
 page('compare','Compare file sharing services','Compare six file sharing workflows with ShareSurface using each provider’s own documentation.',

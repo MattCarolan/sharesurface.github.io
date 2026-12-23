@@ -1,5 +1,5 @@
 import { features } from './features.mjs';
-import { regionCount } from './regions.mjs';
+import { workflowDemo } from './workflows.mjs';
 
 const drawings = {
   shield:'<path d="M12 2 3.8 5.3v5.3c0 5 3.7 9.2 8.2 11.4 4.5-2.2 8.2-6.4 8.2-11.4V5.3L12 2Z"/><path d="m8.6 11.9 2.4 2.4 4.7-5"/>',
@@ -7,43 +7,31 @@ const drawings = {
   sparkle:'<path d="m10 4 2.5 7L19 13l-6.5 2L10 22l-2.5-7L1 13l6.5-2L10 4ZM19 2v6m-3-3h6"/>',
   laptop:'<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 16 2 20h20l-2-4"/>',
   layers:'<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
-  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 1.5"/>',
-  mail:'<rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>',
-  tag:'<path d="M3 3h8l10 10-8 8L3 11Z"/><circle cx="8" cy="8" r="1"/>',
   search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>'
 };
 const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${drawings[key]}</svg>`;
 const go = (url, label) => `<a class="arrow" href="${url}">${label}</a>`;
 const learn = (key, label) => go('/features/'+key+'/', label || features[key][0]);
 
-export const locations = `<section id="deployment" class="shell section location-story" data-highlight="storage">
-  <div class="heading-row"><div><p class="eyebrow">Storage choices</p><h2>Keep your files where they are.</h2></div>${go('/storage/','Compare storage')}</div>
-  <p class="location-lead">Combine all three storage options in one workspace. Start with the folders you already use.</p>
-  <div class="storage-row">
-    <div><span class="location-art" aria-hidden="true"></span><h3>ShareSurface cloud</h3><p>Choose from ${regionCount} regions in seven countries. Bring drawings stored in Sydney and budgets stored in London into the same project.</p></div>
-    <div><span class="location-art" aria-hidden="true"></span><h3>Your computer or server</h3><p>Work with files on your Windows PC, Mac or office server without moving your entire library to the cloud.</p></div>
-    <div><span class="location-art" aria-hidden="true"></span><h3>Your own cloud</h3><p>Keep using your own Amazon S3 or Microsoft Azure Blob Storage. Connect several locations and choose who can access each one.</p></div>
-  </div>
-  <div class="migration">
-    <div><h3>Moving from OneDrive or Google Drive?</h3><p>Import folders now or schedule an import for later. Run it again to copy only new or changed files. You decide whether to replace existing copies.</p></div>
+export const migration = `<div class="migration">
+    <div><h3>Moving from OneDrive or Google Drive?</h3><p>Import your folders now or schedule a move. Run it again to copy just the new or changed files.</p></div>
     <div>${learn('onedrive','Migrate from OneDrive')}${learn('google-drive','Migrate from Google Drive')}</div>
-  </div>
-</section>`;
+  </div>`;
 
 export const workflow = `<section id="people-and-ai" class="shell workflow" aria-label="AI access and file automation">
   <article data-highlight="ai" class="ai">
     <p class="eyebrow">Controlled AI access</p>
     <h2>Choose what AI can read.</h2>
-    <p>Ask your AI assistant to summarise a client’s purchasing policies for a consulting project. Give it read-only access to the policy text, keep interviews private and revoke access when the work ends.</p>
+    <p>Ask your AI assistant about purchasing limits while keeping client interviews private. Check which files it can read and revoke access at any time.</p>
+    ${workflowDemo('ai')}
     ${learn('ai','Explore AI connections')}
-    <div class="workflow-art" aria-hidden="true"><span class="tile-art"></span></div>
   </article>
   <article data-highlight="automations" class="automation-story">
     <p class="eyebrow">Intelligent automation</p>
-    <h2>File statements as they arrive.</h2>
-    <p>Financial advisors can route emailed statements to the right folder and apply a household tag. Accountants can use text from scans to suggest filenames and schedule a weekly delivery.</p>
+    <h2>Give every scan a useful name.</h2>
+    <p>Find receipts by date and supplier. Try the rules that name and tag a scan on upload, or review the suggestions yourself.</p>
+    ${workflowDemo('automations')}
     ${learn('automations','Explore automations')}
-    <div class="automation-art" aria-hidden="true">${icon('mail')}<i></i>${icon('tag')}<i></i>${icon('clock')}</div>
   </article>
 </section>`;
 

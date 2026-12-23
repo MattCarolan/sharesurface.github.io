@@ -14,10 +14,8 @@
 .sample-output { background:linear-gradient(112deg,#e4f7f3,#ebf5fd); border-radius:0 0 20px 20px; padding-block:14px 18px; margin-top:5px }
 .sample-result { color:#00595d; font-weight:730; font-size:.92rem; margin-top:7px }
 .sample-explanation { margin-top:3px; font-size:.81rem }
-.storage-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.2rem,4.6vw,4.6rem) }
-.storage-row p,.migration p { font-size:.94rem; margin-top:.6em }
-.storage-row h3,.migration h3 { font-size:clamp(1.2rem,1.6vw,1.47rem) }
-
+.migration p { font-size:.94rem; margin-top:.6em }
+.migration h3 { font-size:clamp(1.2rem,1.6vw,1.47rem) }
 .invitation { max-width:570px; width:100%; margin-inline:auto }
 .invitation select { font:inherit; background:white; color:var(--teal); border:1px solid #b7cdd6; border-radius:.55em; min-height:40px; padding:.4em }
 .invitation input[type=checkbox] { margin-right:0 }
@@ -34,9 +32,6 @@
 .location-lead { max-width:none; margin-bottom:1.3rem }
 .location-story.section { padding-block:clamp(2.2rem,3.4vw,3.25rem) }
 .location-story h2 { font-size:clamp(1.87rem,3.2vw,2.8rem); max-width:unset }
-.storage-row .location-art { width:clamp(105px,11vw,148px); margin-left:-7px; margin-block:0 .55rem }
-.storage-row>div:nth-child(2) .location-art { background-position:right top }
-.storage-row>div:nth-child(3) .location-art { background-position:left bottom }
 .migration { display:flex; align-items:center; justify-content:space-between; gap:2rem; margin-top:2.5rem }
 .migration { background:#f1f7fb; padding:clamp(1.3rem,2.3vw,2.1rem) 3.1%; border-radius:17px }
 .migration>div:last-child { display:grid; flex-shrink:0 }
@@ -52,13 +47,9 @@
 .workflow .ai { background:linear-gradient(117deg,#f5f0fd,#eee3fe) }
 .workflow .ai :is(.arrow,.eyebrow) { color:#583989 }
 .workflow .automation-story { background:linear-gradient(117deg,#e9f8f8,#d7f1f2) }
-.workflow .arrow { position:relative; z-index:1; margin-top:auto }
-.workflow-art { position:absolute; width:22%; aspect-ratio:1; bottom:-1%; right:2%; isolation:isolate; mix-blend-mode:multiply }
-.workflow-art .tile-art { width:100%; inset:0; mask-image:radial-gradient(ellipse 54% 50%,#000 65%,transparent) }
-.workflow p:not(.eyebrow) { margin-bottom:1.65rem; max-width:44ch; position:relative; z-index:1 }
-.automation-art { display:flex; align-items:center; justify-content:flex-end; position:absolute; right:5%; bottom:12%; color:#006274 }
-.automation-art i { width:clamp(14px,1.2vw,24px); border-bottom:2px dotted #388899 }
-.automation-art svg { border-radius:12px; width:clamp(36px,3.3vw,50px); height:auto; padding:.51rem; background:white; box-shadow:0 5px 12px #21415412 }
+.workflow .arrow { margin:.65rem 0 0 }
+.workflow article>p:not(.eyebrow) { margin-bottom:1.25rem; max-width:52ch }
+.workflow .wf-sample { margin-top:auto }
 
 /* Related tools */
 .everyday .heading-row { margin-bottom:.8rem }
@@ -102,23 +93,15 @@
 
 @media(max-width:1100px) {
   .workflow article { padding:1.55rem }
-  .automation-art { bottom:8%; right:6% }
   .feature-directory section { grid-template-columns:1fr; gap:1.5rem }
 }
 @media(max-width:880px) {
   .client-story .section { grid-template-columns:1fr; gap:1.75rem }
-  .storage-row { grid-template-columns:1fr; gap:1.6rem }
-  .storage-row>div { display:grid; grid-template-columns:auto 1fr; gap:0 1.05rem }
-  .storage-row .location-art { grid-row:span 2; margin:0 }
-  .storage-row p { margin-top:.35rem; max-width:unset }
-  .storage-row .location-art { width:clamp(63px,13vw,100px) }
   .location-story .heading-row,.migration { flex-direction:column; align-items:start; gap:1rem }
   .migration { padding:1.6rem }
   .migration>div:last-child { width:100% }
   .workflow { grid-template-columns:1fr; gap:1rem }
-  .workflow article { padding:clamp(1.28rem,5vw,2.3rem) }
-  .workflow-art { width:clamp(96px,22vw,164px) }
-  .automation-art { bottom:10% }
+  .workflow article { padding:clamp(.75rem,4vw,2.3rem) }
   .tools-row { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .everyday .heading-row { align-items:start; flex-direction:column }
 }
@@ -126,12 +109,7 @@
   .sample>.sample-bar { font-size:1.05rem; min-height:50px }
   .sample-files label { font-size:.86rem; min-height:50px }
   .sample-result { font-size:.87rem }
-  .storage-row h3 { font-size:1.17rem }
-  .storage-row>div { gap:0 .65rem }
-  .storage-row .location-art { width:53px }
   .workflow .arrow { font-size:.88rem; margin-right:0 }
-  .automation-art { display:none }
-  .workflow-art { bottom:-2%; right:0; width:23% }
   .tools-row { gap:1rem }
   .tools-row strong { font-size:1rem }
   .tools-row a { font-size:.84rem }
@@ -143,7 +121,6 @@
 }
 @media(max-width:370px) {
   .sample>.sample-bar,.sample .sample-files,.sample-output { padding-inline:13px }
-  .workflow-art { display:none }
 }
 @media(forced-colors:active) {
   .sample { border:1px solid ButtonText }

@@ -20,8 +20,8 @@
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharesurface.com/industries/financial-advisors/#page","url":"https://sharesurface.com/industries/financial-advisors/","name":"File sharing for financial advisors","description":"Collect statements privately before a quarterly review. Give each household a single link to its portfolio summaries across the year.","inLanguage":"en","isPartOf":{"@id":"https://sharesurface.com/#site"},"publisher":{"@id":"https://sharesurface.com/#publisher"},"about":{"@id":"https://sharesurface.com/#product"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShareSurface","item":"https://sharesurface.com/"},{"@type":"ListItem","position":2,"name":"File sharing by industry","item":"https://sharesurface.com/industries/"},{"@type":"ListItem","position":3,"name":"File sharing for financial advisors","item":"https://sharesurface.com/industries/financial-advisors/"}]}}]}</script>
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=3d269e2034b3">
-  <script defer src="/navigation.js?v=d91b77dff1e6"></script>
+  <link rel="stylesheet" href="/site.css?v=94d03f9a68da">
+  <script defer src="/navigation.js?v=4feff142161e"></script>
 </head>
 
 <body>
@@ -45,7 +45,7 @@
     </nav>
     <div class="header-actions">
       <a class="sign-in" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
-      <a class="button" href="https://app.sharesurface.com/apply.html">Request access</a>
+      <a class="button" href="https://app.sharesurface.com/apply.html">Request free access</a>
       <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-navigation" hidden>
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -56,42 +56,50 @@
 <main id="main-content" tabindex="-1">
 <div class="page-title"><div class="shell"><p class="eyebrow"><a href="/industries/">Industries</a></p><h1>File sharing for financial advisors</h1><p class="lead">Collect statements privately before a quarterly review. Give each household a single link to its portfolio summaries across the year.</p></div></div><section class="band "><div class="shell section"><div class="industry-intro"><p class="eyebrow">Try a live Surface</p>
       <h2>Share quarterly portfolio summaries</h2><p>The Ellis family has its first-quarter report. Add Summaries to Q2 portfolio.pdf to put both reports on the same link.</p></div>
-      <div class="surface-example" data-colour="teal" role="group" aria-label="Portfolio summaries example with sample cloud files">
+      <div class="surface-example" data-colour="teal" data-case="financial-advisors" data-recipient="the Ellis family" role="group" aria-label="Portfolio summaries example with sample cloud files">
     <div class="surface-summary">
       <div><span class="live-label">Live Surface</span><strong>Portfolio summaries</strong></div>
-      <span class="live-audience">Shared with Ellis family</span>
+      <span class="live-audience">Shared with the Ellis family</span>
     </div>
-    <div class="surface-rule">Match both tags <span class="file-tag project-tag">Ellis</span> <span>+</span> <span class="file-tag topic-tag">Summaries</span></div>
+    <div class="try-tags">
+      <div class="file-hint" role="status" aria-atomic="true">Add <b>Summaries</b> to <b>Q2 portfolio.pdf</b> to show it on the same link.</div>
+      <button class="start-over" type="button" hidden>Reset example</button>
+    </div>
     <div class="surface-panes">
       <div class="source-files">
-        <div class="source-title"><strong>Your cloud files</strong><button class="start-over" type="button" hidden>Reset example</button></div>
+        <div class="source-title"><strong>Team Surface</strong><span class="team-count">3 files</span></div>
+        <div class="team-rule">Matches <span class="file-tag project-tag">Ellis</span></div>
         <div class="source-file">
           <i aria-hidden="true" class="file-type pdf">PDF</i><div><span class="file-name">Q1 portfolio.pdf</span>
-          <div class="tags-on-file"><span class="file-tag project-tag">Ellis</span><span class="file-tag topic-tag">Summaries</span></div></div>
+          <div class="tags-on-file"><span class="file-tag project-tag">Ellis</span><span class="file-tag topic-tag">Summaries</span></div>
+          <span class="outside-team" hidden>Outside both Surfaces</span></div>
           <button type="button" class="edit-tags" aria-label="Edit tags for Q1 portfolio.pdf" aria-haspopup="dialog" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 3h10l9 9-10 10-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Edit tags</span></button>
-        </div><div class="source-file">
+        </div><div class="source-file" data-target>
           <i aria-hidden="true" class="file-type pdf">PDF</i><div><span class="file-name">Q2 portfolio.pdf</span>
-          <div class="tags-on-file"><span class="file-tag project-tag">Ellis</span></div></div>
+          <div class="tags-on-file"><span class="file-tag project-tag">Ellis</span></div>
+          <span class="outside-team" hidden>Outside both Surfaces</span></div>
           <button type="button" class="edit-tags" aria-label="Edit tags for Q2 portfolio.pdf" aria-haspopup="dialog" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 3h10l9 9-10 10-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Edit tags</span></button>
         </div><div class="source-file">
           <i aria-hidden="true" class="file-type xls">XLS</i><div><span class="file-name">Projections.xlsx</span>
-          <div class="tags-on-file"><span class="file-tag project-tag">Ellis</span></div></div>
+          <div class="tags-on-file"><span class="file-tag project-tag">Ellis</span></div>
+          <span class="outside-team" hidden>Outside both Surfaces</span></div>
           <button type="button" class="edit-tags" aria-label="Edit tags for Projections.xlsx" aria-haspopup="dialog" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 3h10l9 9-10 10-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Edit tags</span></button>
         </div>
       </div>
       <div class="client-files">
         <div class="portal-banner"><svg aria-hidden="true" viewBox="0 0 40 40" width="31" height="31" fill="currentColor"><path d="M1 34 18 5l5 9-12 20Zm14 0 10-17 10 17H25l-2-4-2 4Z"/></svg><strong>Cove Advisory</strong></div>
         <div class="client-list">
-          <strong>Ellis family’s view</strong>
+          <strong>Ellis family’s Surface</strong>
+          <div class="surface-rule">Matches <span class="file-tag project-tag">Ellis</span> <span>+</span> <span class="file-tag topic-tag">Summaries</span></div>
           <div class="client-output" role="status" aria-live="polite" aria-atomic="true">
             <div><i aria-hidden="true" class="file-type pdf">PDF</i>Q1 portfolio.pdf</div>
           </div>
-          <span class="link-state">Files visible after refresh</span>
+          <span class="link-state">Same link. Updated on refresh.</span>
         </div>
       </div>
     </div>
     <div class="example-foot">
-      <div class="file-hint" role="status">Add the <b>Summaries</b> tag to <b>Q2 portfolio.pdf</b>.</div>
+      <span class="original-note">One original can appear in both Surfaces.</span>
       <fieldset class="brand-choices" hidden>
   <legend class="sr-only">Choose a colour for this sample portal</legend>
   <span aria-hidden="true">Try a brand colour</span>
@@ -103,18 +111,18 @@
       <form method="dialog">
         <h3>Edit tags</h3><p class="editing-file"></p>
         <label class="editor-caption">Tags<input type="text" autocomplete="off" spellcheck="false" aria-describedby="tag-tip"></label>
-        <p id="tag-tip">Separate tags with commas. Clear the field to remove all tags.</p>
+        <p id="tag-tip">Separate tags with commas. Leave the field empty to remove all tags.</p>
         <div class="tag-suggestions"><p class="editor-caption">Existing tags</p><div class="available-tags"></div></div>
         <p class="match-note" role="status"></p>
         <div class="actions"><button value="cancel" type="button">Cancel</button><button class="button" value="save">Save tags</button></div>
       </form>
     </dialog>
-    <noscript>Q1 portfolio.pdf has both tags. Adding Summaries to Q2 portfolio.pdf would include it when Ellis family refreshes the Surface.</noscript>
+    <noscript>Q1 portfolio.pdf has both tags. Adding Summaries to Q2 portfolio.pdf would include it when the Ellis family refreshes the Surface.</noscript>
   </div>
       <ol class="industry-steps"><li><h3>Gather statements</h3><p>Choose a destination for the household’s documents. Send a separate upload-only request to each contributor.</p></li><li><h3>Check recipients</h3><p>Confirm who may see each report before combining household records. Send separate invitations when family members need different access.</p></li><li><h3>Update the portfolio</h3><p>Share a live Surface for cloud files tagged Ellis and Summaries. Add both tags to each new quarterly PDF. Keep the projections workbook in your team’s view.</p></li></ol></div></section><section class="band tint"><div class="shell section"><div class="split"><div><h2 class="compact">Before you share</h2><p>The invitation log covers 90 days of recorded file activity. If your firm needs a longer record, plan how you will retain it.</p><a class="arrow" href="/trust/">Check security and privacy</a></div>
       <div><h2 class="compact">Explore the features</h2><div class="related"><a class="arrow" href="/features/surfaces/">Surfaces</a>
 <a class="arrow" href="/features/requests/">File requests</a>
-<a class="arrow" href="/features/sharing/">Secure sharing</a></div></div></div></div></section><section class="cta"><div class="shell"><div><h2>Get started with ShareSurface.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request access <span aria-hidden="true">→</span></a></div></section>
+<a class="arrow" href="/features/sharing/">Secure sharing</a></div></div></div></div></section><section class="cta"><div class="shell"><div><h2>Bring your files together.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request free access <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="shell">
