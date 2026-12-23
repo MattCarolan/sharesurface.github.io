@@ -33,8 +33,7 @@ export const recovery = `<div class="defence-example" data-recovery-example>
     <button type="button">Restore sample files</button>
   </div>
 </div>`;
-
-const security = `<div class="defence-example" data-policy-example>
+export const security = `<div class="defence-example" data-policy-example>
   <div class="defence-title"><h3>${shield} Security Center</h3><span>Example</span></div>
   <div class="defence-body">
     <fieldset class="defence-policy" disabled>
@@ -62,30 +61,3 @@ const security = `<div class="defence-example" data-policy-example>
     <p><strong>Link blocked.</strong> Counsel can’t open either file through this link. Earlier downloads remain on their devices.</p>
   </div>
 </div>`;
-
-export const defence = `<section class="defence" aria-label="Workspace protection">
-  <div class="shell">
-    <article class="defence-row" data-highlight="ransomware">
-      <div class="defence-copy">
-        <p class="eyebrow">Ransomware protection</p>
-        <h2>Recover your files after an attack.</h2>
-        <p>Imagine ransomware hits an architecture firm just before a deadline. Step back to a point before the damage, check the available drawings and restore the ones you trust.</p>
-        <p>Recover available versions from ShareSurface storage, your own cloud or a connected computer or server.</p>
-        <a class="arrow" href="/features/ransomware/">See how recovery works</a>
-      </div>
-      ${recovery}
-    </article>
-    <article class="defence-row" data-highlight="security">
-      <div class="defence-copy">
-        <p class="eyebrow">Enterprise security</p>
-        <h2>Keep case notes inside the firm.</h2>
-        <p>Your firm shares an exhibit index with outside counsel. A case note marked Restricted matches the same Surface. See how Block protects the whole link, then compare Audit only.</p>
-        <p>Let staff use single sign-on and manage workspace membership automatically with SCIM. Set data loss prevention policies, limit sharing to approved domains and export audit history.</p>
-        <a class="arrow" href="/security/center/">Explore the Security Center</a>
-        <a class="arrow" href="/trust/">Review the Trust Center</a>
-        <a class="arrow" download href="/trust/security-questionnaire.csv">Security questionnaire (CSV)</a>
-      </div>
-      ${security}
-    </article>
-  </div>
-</section>`;

@@ -1,0 +1,114 @@
+/* Shared navigation */
+.topbar .more-links { position:relative; border:none }
+.more-links summary { list-style:none; display:flex; align-items:center; gap:.55rem; padding:0; font-weight:inherit }
+.more-links summary::after { content:''; width:6px; height:6px; border:solid currentColor; border-width:0 1.7px 1.7px 0; transform:rotate(45deg); margin-top:-3px }
+.more-links[open] summary::after { transform:rotate(225deg); margin-top:3px }
+.more-links summary::-webkit-details-marker { display:none }
+.more-links div { display:grid; background:white }
+@media(min-width:1081px){
+  .more-links div { position:absolute; left:-18px; top:calc(100% + 14px); min-width:175px; padding:8px; border-radius:12px; box-shadow:0 12px 34px #0f39532a; border:1px solid #d5e5ed }
+  .more-links a { padding:.5rem .7rem; border-radius:7px }
+  .more-links a:hover { background:#f1f8f8 }
+  #site-navigation { gap:clamp(17px,2.32vw,34px) }
+}
+@media(max-width:1080px) {
+  #site-navigation .more-links { border-top:1px solid var(--line) }
+  .more-links summary { padding:12px 0 }
+}
+@media(max-width:900px) {
+  body:has(.hero) .header-actions .button { display:none }
+  body:has(.hero) .header-actions .sign-in { display:block; font-size:.9rem }
+  body:has(.hero) .small-only { display:none }
+  body:has(.hero) .site-header .brand img:first-child { display:block }
+  body:has(.hero) .site-header .brand img:last-child { width:clamp(114px,34vw,153px) }
+}
+
+/* One connected illustration for live Surfaces and branded portals */
+.audience-story { background:linear-gradient(116deg,#ebf5fa,#edf9f6 82%) }
+.audience-story .shell { display:grid; grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr); gap:clamp(2rem,4.3vw,4.5rem); align-items:center }
+.audience-story h2 { max-width:none; font-size:clamp(1.58rem,2.75vw,2.48rem) }
+.audience-story .arrow { margin:.45rem 0 0; font-size:.92rem; font-weight:720 }
+.portal-line { border-top:1px solid #bad8d9; margin-top:1.1rem; padding-top:1.35rem }
+.portal-line p { margin-top:.55rem }
+@media(max-width:1040px) {
+  .audience-story .shell { grid-template-columns:minmax(0,1fr); max-width:740px; gap:1.35rem }
+  .audience-story h2 { font-size:clamp(1.52rem,7.8vw,2.35rem) }
+}
+@media(max-width:740px) {
+  .audience-story .shell>div:first-child { display:contents }
+  .audience-story .shell { gap:.72rem }
+  .audience-story .eyebrow,.audience-story .shell>div:first-child p { margin:0 }
+  .audience-story .arrow { margin:0 }
+  .portal-line { border-top:none; padding-top:0; margin-top:.8rem; order:2 }
+  .portal-line h3 { margin-bottom:.4rem }
+}
+
+/* Six stills, one photographic sheet. Crop inside the seams of each frame. */
+.sector-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(14px,1.45vw,22px) }
+.sector-list a,.field-title .industry-picture { position:relative; isolation:isolate; border-radius:16px; overflow:hidden }
+.sector-list a { color:white; display:flex; align-items:end; aspect-ratio:1.82; background:#15364b; text-decoration:none; padding:clamp(16px,1.6vw,24px) }
+.industry-picture { display:block; position:absolute; inset:0; z-index:-1; overflow:hidden }
+.industry-picture::before {
+  content:""; position:absolute; inset:-1% -1% auto; width:102%; aspect-ratio:1.5;
+  background:url('images/industry-story.webp') var(--x,0%) var(--y,0%)/300% 200% no-repeat;
+  transition:transform .48s cubic-bezier(.2,.68,.1,1);
+}
+[data-field="law-firms"],[data-field="consulting"] { --x:50% }
+[data-field="financial-advisors"],[data-field="creative-agencies"] { --x:100% }
+[data-field="architecture-engineering"],[data-field="consulting"],[data-field="creative-agencies"] { --y:100% }
+.sector-list .industry-picture::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 25%,#04182612 41%,#031524e6) }
+.sector-list a:is(:hover,:focus-visible) .industry-picture::before { transform:scale(1.055) }
+.sector-label { flex:1 }
+.sector-task { display:grid; grid-template-rows:0fr; transition:grid-template-rows .25s }
+.sector-task span { overflow:hidden; font-size:.85rem; line-height:1.4; font-weight:590; color:white }
+@media (hover:hover) and (min-width:800px) {
+  .sector-list a:is(:hover,:focus-visible) .sector-task { grid-template-rows:1fr; margin-top:.34rem }
+  .sector-list a:is(:hover,:focus-visible) .industry-picture::after { background:linear-gradient(#03152419,#031524f7) }
+}
+.sector-list strong { font-size:clamp(1rem,1.41vw,1.22rem); letter-spacing:-.025em; line-height:1.26; text-shadow:0 1px 5px #03182888; text-wrap:balance }
+.sector-list a::after { content:"↗"; font-size:1.25rem; display:grid; place-items:center; line-height:1.3; margin-left:.44rem; transition:transform .25s }
+.sector-list a:is(:hover,:focus-visible)::after { transform:translate(2px,-2px) }
+.sectors .heading-row { margin-bottom:1.8rem }
+.sectors .heading-row h2,.built-in h2 { font-size:clamp(1.8rem,3.1vw,2.65rem) }
+.field-title .shell { display:grid; grid-template-columns:1.1fr .9fr; gap:5%; align-items:center }
+.field-title h1 { font-size:clamp(2rem,4.2vw,3.65rem) }
+.field-title .industry-picture { z-index:0; aspect-ratio:1.62 }
+.field-title .lead { font-size:1.08rem }
+.mid-access { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.6rem 1.1rem; margin:2rem auto 0; font-size:.82rem; color:var(--text) }
+.mid-access .button { font-size:.89rem }
+
+/* Built-in tools */
+.built-in { display:grid; align-items:center; grid-template-columns:.85fr 1.15fr; gap:4% }
+.built-in p { margin-top:.75rem; max-width:37ch }
+.built-in .arrow { font-size:.94rem }
+.tools-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem }
+.tools-row a { display:flex; flex-direction:column; gap:.75rem; align-items:center; text-align:center; font-size:clamp(.8rem,1.18vw,1rem); font-weight:730; color:var(--ink); text-decoration:none }
+.tools-row span { width:clamp(90px,9.5vw,145px); max-width:100%; aspect-ratio:1; background:url('images/tools-story.webp') 0 0/200% 200% no-repeat; transition:transform .28s }
+.tools-row a:nth-child(2) span { background-position:100% 0 }
+.tools-row a:nth-child(3) span { background-position:0 100% }
+.tools-row a:nth-child(4) span { background-position:100% 100% }
+.tools-row a:is(:hover,:focus-visible) span { transform:translateY(-6px) }
+.tools-row a:hover { text-decoration:underline; color:var(--teal) }
+@media(max-width:960px) {
+  .sector-list { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .field-title .shell { grid-template-columns:1fr 1fr }
+  .built-in { grid-template-columns:1fr; gap:1.65rem }
+  .built-in p { max-width:60ch }
+  .tools-row a { font-size:.95rem }
+}
+@media(max-width:680px) {
+  .sector-list { gap:12px }
+  .sector-list a { aspect-ratio:1.1; padding:.8rem; border-radius:12px }
+  .sector-list .industry-picture::before { width:142%; left:-21%; inset-block-start:-2% }
+  .sector-list strong { font-size:clamp(.77rem,3.7vw,1.08rem) }
+  .sector-list .industry-picture::after { background:linear-gradient(transparent 20%,#04182633 44%,#031524f5) }
+  .sector-list a::after { display:none }
+  .sectors .heading-row { gap:.6rem; margin-bottom:1rem }
+  .sectors .heading-row h2 { font-size:clamp(1.45rem,6.3vw,1.9rem) }
+  .field-title .shell { grid-template-columns:1fr; gap:1.5rem }
+  .field-title .industry-picture { aspect-ratio:2.1 }
+  .tools-row { grid-template-columns:1fr 1fr; gap:1.4rem .65rem }
+  .tools-row span { width:58% }
+  .tools-row a { gap:.35rem }
+  .mid-access { margin-top:1.4rem; flex-direction:column }
+}

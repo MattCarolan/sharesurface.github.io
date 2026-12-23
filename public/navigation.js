@@ -3,7 +3,9 @@
 const menu = document.querySelector('.menu-toggle');
 const nav = document.getElementById('site-navigation');
 const narrow = matchMedia('(max-width: 1080px)');
+const resources = nav.querySelector('.more-links');
 function showMenu(open) {
+  resources.open = false;
   menu.hidden = !narrow.matches;
   menu.setAttribute('aria-expanded', String(open));
   nav.hidden = narrow.matches && !open;
@@ -15,13 +17,23 @@ menu.addEventListener('click', () => {
   if (!nav.hidden) nav.querySelector('a').focus();
 });
 document.addEventListener('click', event => {
+  if (!resources.contains(event.target)) resources.open = false;
   if (narrow.matches && !menu.contains(event.target) && (!nav.contains(event.target) || event.target.closest('a'))) showMenu(false);
 });
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && resources.open) {
+    resources.open = false;
+    resources.querySelector('summary').focus();
+    return;
+  }
   if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
     showMenu(false);
     menu.focus();
   }
+});
+
+resources.addEventListener('focusout', event => {
+  if (!resources.contains(event.relatedTarget)) resources.open = false;
 });
 
 for (const link of document.querySelectorAll('.enlarge')) {

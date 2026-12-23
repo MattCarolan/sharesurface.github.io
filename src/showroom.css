@@ -1,0 +1,46 @@
+/* Interactive feature chooser. Each button is followed by its own panel
+   in reading order, including on a small screen and without JavaScript. */
+.showroom {
+  color:white;
+  background:linear-gradient(111deg,#081e34 9%,#092941e8 56%,#003c4bb8),url('images/hero.webp') center bottom/cover;
+}
+.showroom .eyebrow,.showroom .arrow { color:#77e3da }
+.showroom h2 { font-size:clamp(1.9rem,3.1vw,2.75rem); margin-bottom:1.6rem }
+.showroom h3 { margin:0 }
+.story-copy { border-top:1px solid #d1fffe3b }
+.story-copy button {
+  padding:.94rem 0; width:100%; display:flex; gap:.86rem; align-items:center; text-align:left;
+  color:#e6eff6; font-size:clamp(1.04rem,1.5vw,1.25rem); letter-spacing:-.028em; font-weight:650
+}
+.story-copy button:hover,.story-copy button[aria-expanded=true] { color:#91f1e4 }
+.story-copy button:focus-visible { outline-color:#b3ffee }
+.story-copy svg { flex:none }
+.interactive .story-copy button::after { content:"+"; font-size:1.24rem; margin-left:auto; font-weight:470 }
+.interactive .story-copy button[aria-expanded=true]::after { content:"→" }
+.interactive .story-copy button[aria-expanded=true] { cursor:default }
+.story-about { padding:0 0 .77rem calc(24px + .86rem) }
+.story-about p { font-size:.97rem; color:#e1ecf3; max-width:42ch }
+.story-about .arrow { font-size:.89rem; margin:.35rem 1rem 0 0; font-weight:730 }
+.story-example { width:100%; max-width:560px; padding-block:.65rem 1.3rem }
+.story-example .invitation { color:var(--ink) }
+.showroom:not(.interactive) article { display:grid; gap:1rem; margin-bottom:1rem }
+@media(min-width:881px) {
+  .showroom:not(.interactive) article { grid-template-columns:1fr 1fr }
+  .showroom.interactive .shell {
+    display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:0 clamp(2.5rem,7vw,7rem);
+    grid-template-rows:repeat(6,auto); align-content:center; min-height:670px
+  }
+  .showroom.interactive article { display:contents }
+  .showroom-intro,.story-copy { grid-column:1 }
+  .interactive .story-example { grid-column:2; grid-row:1 / -1; align-self:center; justify-self:center; padding:0 }
+  .interactive .story-example .wf-sample,.interactive .story-example .defence-example { box-shadow:0 25px 50px #06142542 }
+}
+@media(max-width:880px) {
+  .showroom .shell { max-width:610px }
+  .story-about { padding-left:0 }
+  .story-example { max-width:none }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .interactive .story-example:not([hidden]) { animation:bring-in .24s ease-out }
+  @keyframes bring-in { from { opacity:.64; transform:translateY(5px) } }
+}

@@ -20,8 +20,8 @@
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharesurface.com/#page","url":"https://sharesurface.com/","name":"ShareSurface","description":"Manage and share files across computers, servers, Amazon S3, Azure Blob Storage and ShareSurface managed storage. Choose where your files live.","inLanguage":"en","isPartOf":{"@id":"https://sharesurface.com/#site"},"publisher":{"@id":"https://sharesurface.com/#publisher"},"about":{"@id":"https://sharesurface.com/#product"},"mainEntity":{"@id":"https://sharesurface.com/#product"}},{"@type":"Organization","@id":"https://sharesurface.com/#publisher","name":"Untitled Software","url":"https://untitledsoftware.com/"},{"@type":"WebSite","@id":"https://sharesurface.com/#site","name":"ShareSurface","url":"https://sharesurface.com/","publisher":{"@id":"https://sharesurface.com/#publisher"}},{"@type":"WebApplication","@id":"https://sharesurface.com/#product","name":"ShareSurface","url":"https://sharesurface.com/","publisher":{"@id":"https://sharesurface.com/#publisher"},"applicationCategory":"BusinessApplication","operatingSystem":"Web","image":"https://sharesurface.com/images/icon.png","description":"Manage and share files across computers, servers, Amazon S3, Azure Blob Storage and ShareSurface managed storage. Choose where your files live.","featureList":["Surfaces","Branded client portals","Secure sharing","Tags","Discover","Surface dashboards","Docs","Spreadsheets","Live collaboration","Image editing","ShareSurface Sign","Automations","Email uploads","AI connections","Storage choices","Backup and recovery","Ransomware protection","Data protection","Desktop sync","Client workspaces","My Receipts","Website embeds","File requests","Google Drive migration","OneDrive migration"]}]}</script>
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=94d03f9a68da">
-  <script defer src="/navigation.js?v=4feff142161e"></script>
+  <link rel="stylesheet" href="/site.css?v=c67098433f54">
+  <script defer src="/navigation.js?v=512238e96aa9"></script>
 </head>
 
 <body>
@@ -35,12 +35,18 @@
     <nav id="site-navigation" aria-label="Main navigation">
       <a href="/features/">Features</a>
       <a href="/industries/">Industries</a>
-      <a href="/use-cases/">Use cases</a>
       <a href="/storage/">Storage</a>
       <a href="/trust/">Trust</a>
-      <a href="/compare/">Compare</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/help/">FAQ</a>
+      <details class="more-links">
+        <summary>Resources</summary>
+        <div>
+          <a href="/use-cases/">Use cases</a>
+          <a href="/compare/">Compare</a>
+          <a href="/guides/">Guides</a>
+          <a href="/help/">FAQ</a>
+        </div>
+      </details>
       <a class="small-only" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
     </nav>
     <div class="header-actions">
@@ -57,43 +63,33 @@
 <section class="hero" aria-labelledby="hero-title" data-highlight="storage">
   <div class="shell hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">File storage and data residency</p>
       <h1 id="hero-title">Store files anywhere.<br><span>Work in one place.</span></h1>
-      <p class="lead">Keep files close to the people who use them. Manage access, edit documents and share files from one workspace.</p>
-      <p class="how-to">Keep sensitive IP on your own server, work with files in Amazon S3 and Azure Blob Storage, and let ShareSurface look after the rest.</p>
+      <p class="lead">Keep files close to the people who use them. Manage and share files across your servers, your cloud and ours.</p>
       <div class="actions">
         <a class="button" href="https://app.sharesurface.com/apply.html">Request free access <span aria-hidden="true">→</span></a>
-        <a class="button secondary watch" href="/guides/#watch" data-modal="tour">
-          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M9.6 7.3v9.4L17 12z"/></svg>
+        <a class="watch" href="/guides/#watch" data-modal="tour">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="16" cy="16" r="14"/><path fill="currentColor" stroke="none" d="M13 10.5v11l9-5.5z"/></svg>
           Watch 30s tour
         </a>
       </div>
-      <p class="access-note">Currently free <span>·</span> No credit card required <span>·</span> By approval</p>
+      <p class="access-note">By approval <span>·</span> No credit card required</p>
     </div>
-    <div class="file-map">
-  <div class="file-map-heading"><strong>One workspace</strong><span>Example</span></div>
+    <div class="folder-art">
+  <img src="/images/folder-story.webp" fetchpriority="high" alt="A plan, a photo and a report from three locations in one glass folder" width="1536" height="1024">
   <fieldset>
-    <legend>Select a file to see where it’s stored.</legend>
-    <div class="map-item">
-      <input class="sr-only" type="radio" name="location-example" id="location-0" aria-describedby="place-0" checked>
-      <label for="location-0"><span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M8.5 12.2h7m-7 4h5"/></svg>Handbook.docx</span><span>ShareSurface</span><span><img src="/images/deployment/flag-gb.svg" alt="" width="22" height="16">London</span></label>
-      <p id="place-0"><strong>Managed storage</strong> Keep the UK team’s handbook in London. ShareSurface manages the storage for you.</p>
-    </div><div class="map-item">
-      <input class="sr-only" type="radio" name="location-example" id="location-1" aria-describedby="place-1">
-      <label for="location-1"><span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M8.5 12.2h7m-7 4h5"/></svg>Patent drawings.pdf</span><span>Office server</span><span><img src="/images/deployment/flag-ca.svg" alt="" width="22" height="16">Toronto</span></label>
-      <p id="place-1"><strong>Your own server</strong> Give engineers access to the originals on your company’s file server, in the office or a data centre.</p>
-    </div><div class="map-item">
-      <input class="sr-only" type="radio" name="location-example" id="location-2" aria-describedby="place-2">
-      <label for="location-2"><span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M8.5 12.2h7m-7 4h5"/></svg>Sales data.csv</span><span>Amazon S3</span><span><img src="/images/deployment/flag-us.svg" alt="" width="22" height="16">Oregon</span></label>
-      <p id="place-2"><strong>Your AWS account</strong> Open the sales figures your technical team puts in Amazon S3 without switching to the AWS console.</p>
-    </div><div class="map-item">
-      <input class="sr-only" type="radio" name="location-example" id="location-3" aria-describedby="place-3">
-      <label for="location-3"><span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M8.5 12.2h7m-7 4h5"/></svg>Stock levels.xlsx</span><span>Azure Blob</span><span><img src="/images/deployment/flag-de.svg" alt="" width="22" height="16">Frankfurt</span></label>
-      <p id="place-3"><strong>Your Azure account</strong> Work with the inventory file in your own Azure Blob Storage container alongside your other files.</p>
-    </div><div class="map-item">
-      <input class="sr-only" type="radio" name="location-example" id="location-4" aria-describedby="place-4">
-      <label for="location-4"><span><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M8.5 12.2h7m-7 4h5"/></svg>Price list.pdf</span><span>ShareSurface</span><span><img src="/images/deployment/flag-au.svg" alt="" width="22" height="16">Sydney</span></label>
-      <p id="place-4"><strong>Multiple regions</strong> Keep Australian pricing in Sydney and the UK handbook in London. Your team can reach both in one workspace.</p>
+    <legend class="sr-only">Explore the storage location of each sample file</legend>
+    <div class="file-pin pin-plans">
+      <input class="sr-only" type="radio" id="pin-plans" name="location-example" aria-label="Site plans, Office server in Toronto" checked>
+      <label for="pin-plans"><span class="sr-only">Site plans</span></label>
+      <span class="pin-note" aria-hidden="true"><img src="/images/deployment/flag-ca.svg" width="21" height="15" alt="">Office server <span>· Toronto</span></span>
+    </div><div class="file-pin pin-photo">
+      <input class="sr-only" type="radio" id="pin-photo" name="location-example" aria-label="Site photo, Amazon S3 in Oregon">
+      <label for="pin-photo"><span class="sr-only">Site photo</span></label>
+      <span class="pin-note" aria-hidden="true"><img src="/images/deployment/flag-us.svg" width="21" height="15" alt="">Amazon S3 <span>· Oregon</span></span>
+    </div><div class="file-pin pin-report">
+      <input class="sr-only" type="radio" id="pin-report" name="location-example" aria-label="Sales report, ShareSurface in London">
+      <label for="pin-report"><span class="sr-only">Sales report</span></label>
+      <span class="pin-note" aria-hidden="true"><img src="/images/deployment/flag-gb.svg" width="21" height="15" alt="">ShareSurface <span>· London</span></span>
     </div>
   </fieldset>
 </div>
@@ -106,30 +102,36 @@
     </video>
     <figcaption>From storage to a client portal · 30 seconds · Sample files</figcaption>
     <details><summary>Read transcript</summary><p>Use ShareSurface cloud, Amazon S3, Azure Blob Storage or folders on your own server. Oak Ledger shared a Surface for files tagged both Harbour and Reports. Under All shares, the firm checks that Harbour can view and download reports. Only the balance sheet matches so far. Cash flow.pdf already has the Harbour tag. Add Reports and save the tags on the original file. Harbour refreshes the same link and sees both reports. Reconciliation.xlsx stays out of the client portal.</p></details>
-  </figure></dialog><section id="deployment" class="shell section location-story">
-  <div class="heading-row"><div><p class="eyebrow">Storage choices</p><h2>Your storage, our cloud or both.</h2></div>
-    <a class="arrow" href="/storage/">Compare storage options</a></div>
-  <p class="location-lead">Choose from 8 regions in 7 countries for the files ShareSurface manages. Bring your existing storage into the same workspace so your team can work across locations without switching apps.</p>
-  <div class="host-list">
-  <div><div class="host-marks"><img src="/images/deployment/windows.svg" class="mark-windows" alt="Windows" width="80" height="35"><img src="/images/deployment/macos.svg" class="mark-macos" alt="macOS" width="80" height="35"></div>
-    <h3>Your computers and servers</h3>
-    <p>Work with files on your own PC or Mac. Connect a physical file server in your office or in a data centre.</p></div>
-  <div><div class="host-marks"><img src="/images/deployment/aws.svg" class="mark-aws" alt="AWS" width="80" height="35"><img src="/images/deployment/azure.svg" class="mark-azure" alt="Microsoft Azure" width="80" height="35"></div>
-    <h3>Direct cloud connections</h3>
-    <p>Give your team a familiar way to browse the files in your Amazon S3 buckets and Microsoft Azure Blob Storage containers.</p></div>
-  <div><div class="host-marks"><img src="/images/deployment/google-cloud.svg" class="mark-google-cloud" alt="Google Cloud" width="80" height="35"><img src="/images/deployment/oracle.svg" class="mark-oracle" alt="Oracle Cloud" width="80" height="35"></div>
-    <h3>Cloud file servers</h3>
-    <p>Run the ShareSurface desktop app on a Windows virtual machine in Google Cloud or Oracle Cloud to share folders from that server.</p></div>
-</div>
-  <a class="region-path" href="/storage/#regions"><span><img src="/images/deployment/flag-ca.svg" alt="" width="22" height="16"><img src="/images/deployment/flag-us.svg" alt="" width="22" height="16"><img src="/images/deployment/flag-au.svg" alt="" width="22" height="16"><img src="/images/deployment/flag-de.svg" alt="" width="22" height="16"><img src="/images/deployment/flag-jp.svg" alt="" width="22" height="16"><img src="/images/deployment/flag-in.svg" alt="" width="22" height="16"><img src="/images/deployment/flag-gb.svg" alt="" width="22" height="16"></span>Explore managed storage regions <span aria-hidden="true">→</span></a>
+  </figure></dialog><section id="deployment" class="location-story" aria-label="Storage choices">
+  <div class="shell">
+    <div class="source-line">
+      <a class="managed" href="/storage/#regions">
+        <span class="host-marks"><img width="34" height="34" alt="" src="/images/icon.png"><img class="managed-word" src="/images/wordmark.png" alt="ShareSurface" width="148" height="23"></span>
+        <span>8 regions in 7 countries</span>
+      </a>
+      <a href="/storage/#connections"><span class="host-marks"><img src="/images/deployment/windows.svg" class="mark-windows" alt="Windows" width="80" height="35"><img src="/images/deployment/macos.svg" class="mark-macos" alt="macOS" width="80" height="35"></span><span>Your devices &amp; servers</span></a><a href="/storage/#connections"><span class="host-marks"><img src="/images/deployment/aws.svg" class="mark-aws" alt="AWS" width="80" height="35"><span><img src="/images/deployment/azure.svg" class="mark-azure" alt="" width="80" height="35">Azure</span></span><span>Direct object storage</span></a><a href="/storage/#connections"><span class="host-marks"><span><img src="/images/deployment/google-cloud.svg" class="mark-google-cloud" alt="" width="80" height="35">Google Cloud</span><img src="/images/deployment/oracle.svg" class="mark-oracle" alt="Oracle Cloud" width="80" height="35"></span><span>Windows virtual machines</span></a>
+    </div>
+    <div class="source-options">
+      <details><summary>How they work together</summary>
+        <div><p>Let ShareSurface manage everyday files in the regions you choose. Combine any of these in the same workspace.</p>
+        <p>Keep sensitive IP on your PC, Mac or a physical file server in your office or data centre.</p><p>Connect Amazon S3 buckets and Microsoft Azure Blob Storage containers directly.</p><p>Share folders from a Windows virtual machine in Google Cloud or Oracle Cloud using the ShareSurface desktop app.</p>
+        <p>Import from <a href="/features/onedrive/">OneDrive</a> or <a href="/features/google-drive/">Google Drive</a> now or at a time you choose.</p></div>
+      </details>
+      <a class="arrow" href="/storage/">Compare storage</a>
+    </div>
+  </div>
 </section><section id="how-it-works" class="audience-story" data-highlight="surfaces">
   <div class="shell section">
     <div>
       <p class="eyebrow">Live Surfaces</p>
       <h2>One file.<br>Different audiences.</h2>
-      <p>A Surface brings files together by tag. Use one as a client portal, a team library or a place to review work. One original can appear in all three.</p>
-      <p>Oak Ledger has shared its monthly reports Surface with Harbour. Try adding the Reports tag to Cash flow.pdf. Harbour sees it on refresh, at the same link.</p>
-      <a class="arrow" href="/features/surfaces/">Explore live Surfaces</a>
+      <p>A Surface brings files together by tag. The same original can appear in your team library and a client portal.</p>
+      <a class="arrow" href="/features/surfaces/">Explore Surfaces</a>
+      <div class="portal-line" data-highlight="portals">
+        <h3>Your logo. Your colours.</h3>
+        <p>Clients use an email code. No account needed. Collect files privately with a separate upload link.</p>
+        <a class="arrow" href="/features/portals/">Client portals</a>
+      </div>
     </div>
     <div class="surface-example" data-colour="teal" data-case="accounting" data-recipient="Harbour" role="group" aria-label="Month-end reports example with sample cloud files">
     <div class="surface-summary">
@@ -196,48 +198,44 @@
   </div>
   </div>
 </section><section class="sectors" id="industries"><div class="shell section">
-  <div class="heading-row"><h2>How does your industry share files?</h2><a class="arrow" href="/industries/">Explore industries</a></div>
+  <div class="heading-row"><h2>See it in your industry.</h2><a class="arrow" href="/industries/">All industries</a></div>
   <div class="sector-list"><a href="/industries/accounting/">
-    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h14v20H5z M8 6h8 M9 11h.1 M12 11h.1 M15 11h.1 M9 15h.1 M12 15h.1 M15 15v3 M9 18h3"/></svg>
-    <span><strong>Accountants and bookkeepers</strong><span>Deliver monthly reports through a branded portal</span></span>
+    <span class="industry-picture" data-field="accounting" aria-hidden="true"></span>
+    <span class="sector-label"><strong>Accountants and bookkeepers</strong><span class="sector-task"><span>Deliver monthly reports through a branded portal</span></span></span>
   </a>
 <a href="/industries/law-firms/">
-    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v17 M6 21h12 M3 6h18 M5 6l-4 9a5 5 0 0 0 8 0L5 6 M19 6l-4 9a5 5 0 0 0 8 0l-4-9 M1 15h8 M15 15h8"/></svg>
-    <span><strong>Law firms</strong><span>Send exhibits to outside counsel</span></span>
+    <span class="industry-picture" data-field="law-firms" aria-hidden="true"></span>
+    <span class="sector-label"><strong>Law firms</strong><span class="sector-task"><span>Send exhibits to outside counsel</span></span></span>
   </a>
 <a href="/industries/financial-advisors/">
-    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v18h18 M6 15l5-5 3 3 7-8 M15 5h6v6"/></svg>
-    <span><strong>Financial advisors</strong><span>Share quarterly portfolio summaries</span></span>
+    <span class="industry-picture" data-field="financial-advisors" aria-hidden="true"></span>
+    <span class="sector-label"><strong>Financial advisors</strong><span class="sector-task"><span>Share quarterly portfolio summaries</span></span></span>
   </a>
 <a href="/industries/architecture-engineering/">
-    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21h18L3 3v18Z M8 16h3l-3-3z M3 10h2 M3 15h2 M14 4l6 6 M18 2l4 4-6 6-4-4z"/></svg>
-    <span><strong>Architecture and engineering</strong><span>Replace a drawing on the site team’s link</span></span>
+    <span class="industry-picture" data-field="architecture-engineering" aria-hidden="true"></span>
+    <span class="sector-label"><strong>Architecture and engineering</strong><span class="sector-task"><span>Replace a drawing on the site team’s link</span></span></span>
   </a>
 <a href="/industries/consulting/">
-    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 7h20v14H2z M8 7V3h8v4 M2 12q10 4 20 0 M12 12v4"/></svg>
-    <span><strong>Consultants</strong><span>Deliver a process review and implementation roadmap</span></span>
+    <span class="industry-picture" data-field="consulting" aria-hidden="true"></span>
+    <span class="sector-label"><strong>Consultants</strong><span class="sector-task"><span>Deliver a process review and implementation roadmap</span></span></span>
   </a>
 <a href="/industries/creative-agencies/">
-    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v16H3z M3 17l6-6 6 6 3-3 3 3 M14 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>
-    <span><strong>Creative agencies</strong><span>Hand over brand assets to a client</span></span>
+    <span class="industry-picture" data-field="creative-agencies" aria-hidden="true"></span>
+    <span class="sector-label"><strong>Creative agencies</strong><span class="sector-task"><span>Hand over brand assets to a client</span></span></span>
   </a></div>
-  <div class="mid-access"><div><h3>Try ShareSurface with your own files.</h3><p>Currently free. No credit card required. Access by approval.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request free access <span aria-hidden="true">→</span></a></div>
-</div></section><section class="client-story">
-  <div class="shell section split">
-    <div>
-      <div data-highlight="portals">
-        <p class="eyebrow">Branded client portals</p>
-        <h2>Your brand on every client portal.</h2>
-        <p>Give clients a familiar place to find their latest reports, drawings or artwork. Add your logo and colours to each Surface. Clients verify their email and open it without creating an account. Collect their documents privately with a separate upload link.</p>
-        <a class="arrow" href="/features/portals/">Explore client portals</a>
+  <div class="mid-access"><a class="button" href="https://app.sharesurface.com/apply.html">Request free access <span aria-hidden="true">→</span></a><span>By approval · No credit card required</span></div>
+</div></section><section id="people-and-ai" class="showroom" aria-labelledby="showroom-title">
+  <div class="shell section">
+    <div class="showroom-intro"><p class="eyebrow">Interactive examples</p><h2 id="showroom-title">You’re in control.</h2></div>
+    <article data-highlight="sharing">
+      <div class="story-copy">
+        <h3><button data-show="sharing" type="button" id="show-sharing" aria-controls="story-sharing" aria-expanded="true" disabled>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6h3a5 5 0 0 1 0 10h-3M9 6H6a5 5 0 0 0 0 10h3M7 11h10"/></svg>
+          Secure sharing</button></h3>
+        <div class="story-about"><p>Set an expiry, watermark a document or revoke access. Review 90 days of link activity.</p><a href="/features/sharing/" class="arrow">Sharing controls</a>
+          </div>
       </div>
-      <div data-highlight="sharing" class="safe-sharing">
-        <h3><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3.8 5.3v5.3c0 5 3.7 9.2 8.2 11.4 4.5-2.2 8.2-6.4 8.2-11.4V5.3L12 2Z"/><path d="m8.6 11.9 2.4 2.4 4.7-5"/></svg> Set the terms of each invitation.</h3>
-        <p>Give outside counsel a watermarked, view-only link for a day, or let a client download reports each month. Check 90 days of activity and revoke access when the work ends.</p>
-        <a class="arrow" href="/features/sharing/">Explore sharing controls</a>
-      </div>
-    </div>
-    <form class="sample invitation" hidden aria-labelledby="invitation-title">
+      <div class="story-example" id="story-sharing" role="region" aria-labelledby="show-sharing"><form class="sample invitation" hidden aria-labelledby="invitation-title">
   <div class="sample-bar"><strong id="invitation-title">Try a client invitation</strong><button type="reset">Reset</button></div>
   <fieldset class="sample-files">
     <legend class="sr-only">Example sharing settings for a cloud document</legend>
@@ -256,14 +254,16 @@
     <p class="sample-result" role="status" aria-atomic="true"></p>
     <p class="sample-explanation">Sample settings only. No invitation will be sent.</p>
   </div>
-</form>
-  </div>
-</section><section id="people-and-ai" class="shell workflow" aria-label="AI access and file automation">
-  <article data-highlight="ai" class="ai">
-    <p class="eyebrow">Controlled AI access</p>
-    <h2>Choose what AI can read.</h2>
-    <p>Ask your AI assistant about purchasing limits while keeping client interviews private. Check which files it can read and revoke access at any time.</p>
-    <div class="wf-sample" data-workflow="ai"><div class="wf-title"><h3><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l2.2 6.3L18 13l-5.8 2.4L10 22l-2.3-6.6L2 13l5.7-2.7L10 4ZM19 2v6m-3-3h6"/></svg>Purchasing assistant</h3><span>Example</span></div>
+</form></div>
+    </article><article data-highlight="ai">
+      <div class="story-copy">
+        <h3><button data-show="ai" type="button" id="show-ai" aria-controls="story-ai" aria-expanded="true" disabled>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3Q11 12 20 13Q11 14 10 23Q9 14 1 13Q9 12 10 3ZM19 1v7M15.5 4.5h7"/></svg>
+          Controlled AI access</button></h3>
+        <div class="story-about"><p>Give your assistant read-only access to selected text. Keep interviews private and revoke access anytime.</p><a href="/features/ai/" class="arrow">AI connections</a>
+          </div>
+      </div>
+      <div class="story-example" id="story-ai" role="region" aria-labelledby="show-ai"><div class="wf-sample" data-workflow="ai"><div class="wf-title"><h3><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l2.2 6.3L18 13l-5.8 2.4L10 22l-2.3-6.6L2 13l5.7-2.7L10 4ZM19 2v6m-3-3h6"/></svg>Purchasing assistant</h3><span>Example</span></div>
   <div class="wf-body">
     <div class="wf-line">
       <strong data-access>Approved · Read-only</strong>
@@ -294,14 +294,16 @@
       <li hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5V2Zm9 0v6h5M9 12h6m-6 4h4"/></svg>Supplier terms.txt</li>
     </ul>
     <p data-limit>The assistant can also read new text files that match.</p>
-  </div></div>
-    <a class="arrow" href="/features/ai/">Explore AI connections</a>
-  </article>
-  <article data-highlight="automations" class="automation-story">
-    <p class="eyebrow">Intelligent automation</p>
-    <h2>Give every scan a useful name.</h2>
-    <p>Find receipts by date and supplier. Try the rules that name and tag a scan on upload, or review the suggestions yourself.</p>
-    <div class="wf-sample" data-workflow="automations"><div class="wf-title"><h3><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2V2Zm4 6h6m-6 4h6m-6 4h3"/></svg>Receipt upload</h3><span>Example</span></div>
+  </div></div></div>
+    </article><article data-highlight="automations">
+      <div class="story-copy">
+        <h3><button data-show="automations" type="button" id="show-automations" aria-controls="story-automations" aria-expanded="true" disabled>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 4 14h6l-1 8 11-13h-7z"/></svg>
+          Intelligent automation</button></h3>
+        <div class="story-about"><p>Turn a scan into a receipt you can find by date and supplier. Review suggestions or apply them automatically.</p><a href="/features/automations/" class="arrow">Automation rules</a>
+          </div>
+      </div>
+      <div class="story-example" id="story-automations" role="region" aria-labelledby="show-automations"><div class="wf-sample" data-workflow="automations"><div class="wf-title"><h3><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2V2Zm4 6h6m-6 4h6m-6 4h3"/></svg>Receipt upload</h3><span>Example</span></div>
   <div class="wf-body">
     <div class="wf-scan">
       <div class="wf-paper" aria-hidden="true"><b>Juniper</b><i></i><i></i><i></i><span>$24.18</span></div>
@@ -334,20 +336,16 @@
     <div class="wf-filename"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5V2Zm9 0v6h5M9 12h6m-6 4h4"/></svg><span>2026-04-16-Juniper-Receipt.png</span></div>
     <div class="wf-tags"><span>Suggested tags</span> <b>Scan</b> <b>Receipt</b></div>
     <p>Uncertain matches need review. This example leaves your files unchanged.</p>
-  </div></div>
-    <a class="arrow" href="/features/automations/">Explore automations</a>
-  </article>
-</section><section class="defence" aria-label="Workspace protection">
-  <div class="shell">
-    <article class="defence-row" data-highlight="ransomware">
-      <div class="defence-copy">
-        <p class="eyebrow">Ransomware protection</p>
-        <h2>Recover your files after an attack.</h2>
-        <p>Imagine ransomware hits an architecture firm just before a deadline. Step back to a point before the damage, check the available drawings and restore the ones you trust.</p>
-        <p>Recover available versions from ShareSurface storage, your own cloud or a connected computer or server.</p>
-        <a class="arrow" href="/features/ransomware/">See how recovery works</a>
+  </div></div></div>
+    </article><article data-highlight="ransomware">
+      <div class="story-copy">
+        <h3><button data-show="ransomware" type="button" id="show-ransomware" aria-controls="story-ransomware" aria-expanded="true" disabled>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M4 10a9 9 0 1 1 0 6m8-9v6l3 2"/></svg>
+          Ransomware recovery</button></h3>
+        <div class="story-about"><p>Restore retained versions from before an attack, whether your files live with us, in your own cloud or on a computer or server.</p><a href="/features/ransomware/" class="arrow">Recovery options</a>
+          </div>
       </div>
-      <div class="defence-example" data-recovery-example>
+      <div class="story-example" id="story-ransomware" role="region" aria-labelledby="show-ransomware"><div class="defence-example" data-recovery-example>
   <div class="defence-title"><h3><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></svg> Pier 4 drawings</h3><span>Example</span></div>
   <div class="defence-body">
     <fieldset disabled>
@@ -375,19 +373,16 @@
     <p role="status" aria-atomic="true"></p>
     <button type="button">Restore sample files</button>
   </div>
-</div>
-    </article>
-    <article class="defence-row" data-highlight="security">
-      <div class="defence-copy">
-        <p class="eyebrow">Enterprise security</p>
-        <h2>Keep case notes inside the firm.</h2>
-        <p>Your firm shares an exhibit index with outside counsel. A case note marked Restricted matches the same Surface. See how Block protects the whole link, then compare Audit only.</p>
-        <p>Let staff use single sign-on and manage workspace membership automatically with SCIM. Set data loss prevention policies, limit sharing to approved domains and export audit history.</p>
-        <a class="arrow" href="/security/center/">Explore the Security Center</a>
-        <a class="arrow" href="/trust/">Review the Trust Center</a>
-        <a class="arrow" download href="/trust/security-questionnaire.csv">Security questionnaire (CSV)</a>
+</div></div>
+    </article><article data-highlight="security">
+      <div class="story-copy">
+        <h3><button data-show="security" type="button" id="show-security" aria-controls="story-security" aria-expanded="true" disabled>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6"/></svg>
+          Enterprise security</button></h3>
+        <div class="story-about"><p>Stop a restricted file from leaving the firm. Manage sign-in, SCIM provisioning and sharing policies across your team.</p><a href="/security/center/" class="arrow">Security Center</a>
+          <a class="arrow" href="/trust/">Trust Center</a><a class="arrow" download href="/trust/security-questionnaire.csv">Questionnaire (CSV)</a></div>
       </div>
-      <div class="defence-example" data-policy-example>
+      <div class="story-example" id="story-security" role="region" aria-labelledby="show-security"><div class="defence-example" data-policy-example>
   <div class="defence-title"><h3><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5.5V11c0 5 4 9 8.5 11 4.5-2 8.5-6 8.5-11V5.5L12 2Z M8.5 12l2.5 2.5 5-5"/></svg> Security Center</h3><span>Example</span></div>
   <div class="defence-body">
     <fieldset class="defence-policy" disabled>
@@ -414,26 +409,21 @@
   <div class="defence-outcome defence-blocked" role="status" aria-atomic="true">
     <p><strong>Link blocked.</strong> Counsel can’t open either file through this link. Earlier downloads remain on their devices.</p>
   </div>
-</div>
+</div></div>
     </article>
   </div>
-</section><section class="band everyday" id="docs"><div class="shell section"><div class="heading-row"><h2>Edit and sign right in ShareSurface.</h2><a class="arrow" href="/features/">Explore all 25 features</a></div>
-  <p>ShareSurface has its own document, spreadsheet and image editors, plus built-in electronic signatures. No third-party plugins or extensions required.</p>
-  <div class="tools-row"><a href="/features/docs/" class="docs"><span class="tool-art" aria-hidden="true"><img loading="lazy" decoding="async" src="/images/docs.webp" alt="" width="2240" height="1636"></span>
-    <strong>Document editor</strong><span>Write a proposal together and export it as a PDF.</span></a>
-<a href="/features/spreadsheets/" class="spreadsheets"><span class="tool-art" aria-hidden="true"><img loading="lazy" decoding="async" src="/images/spreadsheets.webp" alt="" width="1896" height="1332"></span>
-    <strong>Spreadsheet editor</strong><span>Build a budget with formulas, filters and charts.</span></a>
-<a href="/features/images/" class="images"><span class="tool-art" aria-hidden="true"><span class="crop-art"><img loading="lazy" decoding="async" src="/images/hero.webp" alt="" width="1800" height="800"><i></i></span></span>
-    <strong>Image editor</strong><span>Crop, rotate or resize artwork for a client.</span></a>
-<a href="/features/sign/" class="sign"><span class="tool-art" aria-hidden="true"><span class="tile-art" aria-hidden="true"></span></span>
-    <strong>ShareSurface Sign</strong><span>Request signatures and verify the signed PDF.</span></a></div>
-  <a class="arrow" href="/features/search/">Find files by their contents with Discover</a><div class="migration">
-    <div><h3>Moving from OneDrive or Google Drive?</h3><p>Import your folders now or schedule a move. Run it again to copy just the new or changed files.</p></div>
-    <div><a class="arrow" href="/features/onedrive/">Migrate from OneDrive</a><a class="arrow" href="/features/google-drive/">Migrate from Google Drive</a></div>
-  </div></div></section><section class="band tint" id="get-started"><div class="shell section"><div class="split answers"><div><h2>Quick answers</h2><a class="arrow" href="/help/">Search all FAQs</a></div><div class="questions"><details><summary>What does ShareSurface cost?</summary><p>ShareSurface is currently free. No credit card required. All three storage options are available to new accounts.</p></details>
+</section><section class="band everyday" id="docs"><div class="shell section"><div class="built-in">
+   <div><h2>Edit and sign, built in.</h2>
+   <p>ShareSurface has its own editors and signing tools. No plugins or extensions needed.</p>
+   <a class="arrow" href="/features/">Explore all features</a></div>
+   <div class="tools-row"><a href="/features/docs/"><span aria-hidden="true"></span>Documents</a>
+<a href="/features/spreadsheets/"><span aria-hidden="true"></span>Spreadsheets</a>
+<a href="/features/images/"><span aria-hidden="true"></span>Image editing</a>
+<a href="/features/sign/"><span aria-hidden="true"></span>E-signatures</a></div>
+</div></div></section><section class="band tint" id="get-started"><div class="shell section"><div class="split answers"><div><h2>Quick answers</h2><a class="arrow" href="/help/">Search all FAQs</a></div><div class="questions"><details><summary>What does ShareSurface cost?</summary><p>ShareSurface is currently free. No credit card required. All three storage options are available to new accounts.</p></details>
 <details><summary>How do I get access?</summary><p><a href="https://app.sharesurface.com/apply.html">Request access</a> with your email address. Approvals are limited. If approved, you’ll receive sign-in instructions and a temporary password valid for seven days.</p></details>
 <details><summary>Does a client need a ShareSurface account?</summary><p>No. Clients can open a Surface invitation with an email code. You can also require a passkey. Clients only need an account if they join your workspace.</p></details>
-<details><summary>Can an AI tool read all my files?</summary><p>You choose what each AI client can read. It can access eligible text in the Surfaces or hosted folder you connect, including future matches. In AI connections, choose View accessible files to check the list. You can revoke access there.</p></details></div></div></div></section><section class="cta"><div class="shell"><div><h2>Bring your files together.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request free access <span aria-hidden="true">→</span></a></div></section>
+<details><summary>Can an AI tool read all my files?</summary><p>You choose what each AI client can read. It can access eligible text in the Surfaces or hosted folder you connect, including future matches. In AI connections, choose View accessible files to check the list. You can revoke access there.</p></details></div></div></div></section><section class="cta"><div class="shell"><div><h2>Bring your files together.</h2><p>Currently free with approval. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request free access <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="shell">

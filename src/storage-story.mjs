@@ -1,45 +1,54 @@
-import { regions, regionCount } from './regions.mjs';
+import { regionCount, regions } from './regions.mjs';
 
-// Illustrative storage locations, not a file picker. Each example explains
-// where the original lives. The country choices below apply to managed files.
-const samples = [
-  ['Handbook.docx', 'ShareSurface', 'London', 'gb', 'Managed storage', 'Keep the UK team’s handbook in London. ShareSurface manages the storage for you.'],
-  ['Patent drawings.pdf', 'Office server', 'Toronto', 'ca', 'Your own server', 'Give engineers access to the originals on your company’s file server, in the office or a data centre.'],
-  ['Sales data.csv', 'Amazon S3', 'Oregon', 'us', 'Your AWS account', 'Open the sales figures your technical team puts in Amazon S3 without switching to the AWS console.'],
-  ['Stock levels.xlsx', 'Azure Blob', 'Frankfurt', 'de', 'Your Azure account', 'Work with the inventory file in your own Azure Blob Storage container alongside your other files.'],
-  ['Price list.pdf', 'ShareSurface', 'Sydney', 'au', 'Multiple regions', 'Keep Australian pricing in Sydney and the UK handbook in London. Your team can reach both in one workspace.']
+// Hotspots point to the three documents in the illustration. This is an
+// example of storage locations, separate from the app's Files interface.
+const pins = [
+  ['plans', 'Site plans', 'Office server', 'Toronto', 'ca'],
+  ['photo', 'Site photo', 'Amazon S3', 'Oregon', 'us'],
+  ['report', 'Sales report', 'ShareSurface', 'London', 'gb']
 ];
-const file = '<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 2.5h9l5 5v14H5zM14 2.5v5h5M8.5 12.2h7m-7 4h5"/></svg>';
-const flag = (code) => `<img src="/images/deployment/flag-${code}.svg" alt="" width="22" height="16">`;
-export const storageExample = `<div class="file-map">
-  <div class="file-map-heading"><strong>One workspace</strong><span>Example</span></div>
+export const storageExample = `<div class="folder-art">
+  <img src="/images/folder-story.webp" fetchpriority="high" alt="A plan, a photo and a report from three locations in one glass folder" width="1536" height="1024">
   <fieldset>
-    <legend>Select a file to see where it’s stored.</legend>
-    ${samples.map(([name,source,place,code,label,body],i) => `<div class="map-item">
-      <input class="sr-only" type="radio" name="location-example" id="location-${i}" aria-describedby="place-${i}"${i===0?' checked':''}>
-      <label for="location-${i}"><span>${file}${name}</span><span>${source}</span><span>${flag(code)}${place}</span></label>
-      <p id="place-${i}"><strong>${label}</strong> ${body}</p>
+    <legend class="sr-only">Explore the storage location of each sample file</legend>
+    ${pins.map(([id,name,source,place,country],i) => `<div class="file-pin pin-${id}">
+      <input class="sr-only" type="radio" id="pin-${id}" name="location-example" aria-label="${name}, ${source} in ${place}"${i===0?' checked':''}>
+      <label for="pin-${id}"><span class="sr-only">${name}</span></label>
+      <span class="pin-note" aria-hidden="true"><img src="/images/deployment/flag-${country}.svg" width="21" height="15" alt="">${source} <span>· ${place}</span></span>
     </div>`).join('')}
   </fieldset>
 </div>`;
 
 const mark = (key, name) => `<img src="/images/deployment/${key}.svg" class="mark-${key}" alt="${name}" width="80" height="35">`;
-export const hosts = `<div class="host-list">
-  <div><div class="host-marks">${mark('windows','Windows')}${mark('macos','macOS')}</div>
-    <h3>Your computers and servers</h3>
-    <p>Work with files on your own PC or Mac. Connect a physical file server in your office or in a data centre.</p></div>
-  <div><div class="host-marks">${mark('aws','AWS')}${mark('azure','Microsoft Azure')}</div>
-    <h3>Direct cloud connections</h3>
-    <p>Give your team a familiar way to browse the files in your Amazon S3 buckets and Microsoft Azure Blob Storage containers.</p></div>
-  <div><div class="host-marks">${mark('google-cloud','Google Cloud')}${mark('oracle','Oracle Cloud')}</div>
-    <h3>Cloud file servers</h3>
-    <p>Run the ShareSurface desktop app on a Windows virtual machine in Google Cloud or Oracle Cloud to share folders from that server.</p></div>
+const providers = [
+  ['Your devices &amp; servers', mark('windows','Windows')+mark('macos','macOS'),
+    'Keep sensitive IP on your PC, Mac or a physical file server in your office or data centre.'],
+  ['Direct object storage', mark('aws','AWS')+`<span>${mark('azure','')}Azure</span>`,
+    'Connect Amazon S3 buckets and Microsoft Azure Blob Storage containers directly.'],
+  ['Windows virtual machines', `<span>${mark('google-cloud','')}Google Cloud</span>`+mark('oracle','Oracle Cloud'),
+    'Share folders from a Windows virtual machine in Google Cloud or Oracle Cloud using the ShareSurface desktop app.']
+];
+
+export const hosts = `<div class="host-list">${providers.map(([name,marks,text])=>`<div>
+  <div class="host-marks">${marks}</div><h3>${name}</h3><p>${text}</p></div>`).join('')}
 </div>`;
 
-export const locations = `<section id="deployment" class="shell section location-story">
-  <div class="heading-row"><div><p class="eyebrow">Storage choices</p><h2>Your storage, our cloud or both.</h2></div>
-    <a class="arrow" href="/storage/">Compare storage options</a></div>
-  <p class="location-lead">Choose from ${regionCount} regions in ${regions.length} countries for the files ShareSurface manages. Bring your existing storage into the same workspace so your team can work across locations without switching apps.</p>
-  ${hosts}
-  <a class="region-path" href="/storage/#regions"><span>${regions.map(([code])=>flag(code)).join('')}</span>Explore managed storage regions <span aria-hidden="true">→</span></a>
+export const locations = `<section id="deployment" class="location-story" aria-label="Storage choices">
+  <div class="shell">
+    <div class="source-line">
+      <a class="managed" href="/storage/#regions">
+        <span class="host-marks"><img width="34" height="34" alt="" src="/images/icon.png"><img class="managed-word" src="/images/wordmark.png" alt="ShareSurface" width="148" height="23"></span>
+        <span>${regionCount} regions in ${regions.length} countries</span>
+      </a>
+      ${providers.map(([name,marks])=>`<a href="/storage/#connections"><span class="host-marks">${marks}</span><span>${name}</span></a>`).join('')}
+    </div>
+    <div class="source-options">
+      <details><summary>How they work together</summary>
+        <div><p>Let ShareSurface manage everyday files in the regions you choose. Combine any of these in the same workspace.</p>
+        ${providers.map(([, ,text])=>`<p>${text}</p>`).join('')}
+        <p>Import from <a href="/features/onedrive/">OneDrive</a> or <a href="/features/google-drive/">Google Drive</a> now or at a time you choose.</p></div>
+      </details>
+      <a class="arrow" href="/storage/">Compare storage</a>
+    </div>
+  </div>
 </section>`;

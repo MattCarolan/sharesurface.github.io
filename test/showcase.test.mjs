@@ -49,6 +49,33 @@ test('the homepage links to all four built-in editing and signing tools', () => 
   }
 });
 
+test('the opening illustration has three selectable file locations', () => {
+  const labels = [...home.matchAll(/<label for="(pin-[a-z]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(labels).size, 3);
+  for (const id of labels) assert.ok(home.includes('id="'+id+'" name="location-example"'));
+  assert.equal(home.match(/class="pin-note"/g).length,3);
+  assert.equal(home.match(/name="location-example"[^>]+ checked/g).length,1);
+  assert.match(home,/folder-story\.webp/);
+});
+
+test('the five feature choices lead to five distinct interactive examples', () => {
+  for (const key of ['sharing','ai','automations','ransomware','security']) {
+    const control = home.split('data-show="'+key+'"')[1].split('>')[0];
+    assert.ok(control.includes('aria-controls="story-'+key+'"'));
+    assert.ok(home.includes('id="story-'+key+'" role="region" aria-labelledby="show-'+key+'"'));
+  }
+});
+
+test('the industry gallery and individual covers use the same artwork', async () => {
+  const overview = await output('industries/index.html');
+  for (const {slug} of industries) {
+    const picture = 'data-field="'+slug+'"';
+    for (const page of [home,overview,await output('industries/'+slug+'/index.html')]) {
+      assert.ok(page.includes(picture), slug);
+    }
+  }
+});
+
 test('the captioned tour and transcript tell the same story on both entry points', async () => {
   const vtt = (await output('media/walkthrough.vtt')).replaceAll('\r\n','\n');
   const cues = vtt.trim().split(/\n\n+/).slice(1);

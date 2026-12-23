@@ -1,5 +1,4 @@
-.safe-sharing svg,.feature-directory h2 svg { color:var(--teal); flex:none }
-.client-story .arrow,.workflow .arrow { font-weight:760; margin-top:.65rem; font-size:.94rem }
+.feature-directory h2 svg { color:var(--teal); flex:none }
 .sample { position:relative; border:1px solid #cbdfe7; border-radius:20px; background:#fff; box-shadow:0 24px 54px -19px #12486e38,0 3px 9px #0b315407; padding-top:6px }
 .sample fieldset { min-width:0; border:0; padding:0 }
 .sample-bar,.sample-files label { display:flex; align-items:center; gap:.7rem }
@@ -14,64 +13,13 @@
 .sample-output { background:linear-gradient(112deg,#e4f7f3,#ebf5fd); border-radius:0 0 20px 20px; padding-block:14px 18px; margin-top:5px }
 .sample-result { color:#00595d; font-weight:730; font-size:.92rem; margin-top:7px }
 .sample-explanation { margin-top:3px; font-size:.81rem }
-.migration p { font-size:.94rem; margin-top:.6em }
-.migration h3 { font-size:clamp(1.2rem,1.6vw,1.47rem) }
 .invitation { max-width:570px; width:100%; margin-inline:auto }
 .invitation select { font:inherit; background:white; color:var(--teal); border:1px solid #b7cdd6; border-radius:.55em; min-height:40px; padding:.4em }
 .invitation input[type=checkbox] { margin-right:0 }
 .invitation label:has(:disabled) { color:var(--text); cursor:default }
 .invitation label:has(:disabled) input { cursor:default }
 .invitation .sample-explanation { margin-top:.75rem }
-.client-story { background:linear-gradient(115deg,#e9f3ff,#e6f7f5 55%,#effaf6) }
-.client-story .section { grid-template-columns:1fr 1fr }
-.safe-sharing { padding-top:1.4rem; border-top:1px solid #b9d8d7; margin-top:1.2rem }
-.safe-sharing h3,.feature-directory h2 { display:flex; align-items:center; gap:.65rem }
-.safe-sharing p { margin-top:.6rem }
-/* Storage and migration */
-.location-story .heading-row { align-items:end; margin-bottom:.65rem }
-.location-lead { max-width:none; margin-bottom:1.3rem }
-.location-story.section { padding-block:clamp(2.2rem,3.4vw,3.25rem) }
-.location-story h2 { font-size:clamp(1.87rem,3.2vw,2.8rem); max-width:unset }
-.migration { display:flex; align-items:center; justify-content:space-between; gap:2rem; margin-top:2.5rem }
-.migration { background:#f1f7fb; padding:clamp(1.3rem,2.3vw,2.1rem) 3.1%; border-radius:17px }
-.migration>div:last-child { display:grid; flex-shrink:0 }
-.migration .arrow { margin:0; font-size:.94rem; font-weight:730; justify-content:space-between }
-.migration .arrow+.arrow { border-top:1px solid #cbdce4 }
-.migration p { max-width:68ch }
-
-/* AI and automation */
-.workflow { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.5vw,38px) }
-.workflow { padding-block:clamp(3rem,5vw,5rem) }
-.workflow article { position:relative; padding:clamp(1.5rem,3.2vw,3rem); border-radius:22px; overflow:hidden; display:flex; flex-direction:column; align-items:start }
-.workflow h2 { font-size:clamp(1.8rem,2.55vw,2.25rem); letter-spacing:-.045em }
-.workflow .ai { background:linear-gradient(117deg,#f5f0fd,#eee3fe) }
-.workflow .ai :is(.arrow,.eyebrow) { color:#583989 }
-.workflow .automation-story { background:linear-gradient(117deg,#e9f8f8,#d7f1f2) }
-.workflow .arrow { margin:.65rem 0 0 }
-.workflow article>p:not(.eyebrow) { margin-bottom:1.25rem; max-width:52ch }
-.workflow .wf-sample { margin-top:auto }
-
-/* Related tools */
-.everyday .heading-row { margin-bottom:.8rem }
-.everyday .section>p { max-width:82ch; margin-bottom:1.7rem }
-.everyday .section>.arrow { font-size:.92rem; margin-top:1.15rem }
-.crop-art { position:absolute; inset:0; background:#213847 }
-.crop-art img { width:100%; height:100%; object-fit:cover }
-.crop-art i { position:absolute; inset:12% 18%; border:2px solid white; box-shadow:0 0 0 80px #071b376b }
-.crop-art i::before,.crop-art i::after { content:''; position:absolute; inset:0 33%; border-inline:1px solid #fffb }
-.crop-art i::after { inset:33% 0; border:0; border-block:1px solid #fffb }
-.everyday .heading-row h2 { font-size:clamp(1.65rem,2.55vw,2.35rem) }
-.tools-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.3rem }
-.tools-row a { display:flex; flex-direction:column; color:var(--text); text-decoration:none; font-size:.9rem }
-.tools-row strong { color:var(--ink); font-size:1.12rem; letter-spacing:-.03em; margin:.8em 0 .15em }
-.tools-row a:hover strong,.feature-directory section a:hover strong { color:var(--teal); text-decoration:underline }
-.tool-art { display:grid; place-items:center; aspect-ratio:2.05; overflow:hidden; position:relative; isolation:isolate; border-radius:14px; background:var(--studio) }
-.tool-art .tile-art { width:54%; right:auto; bottom:auto; mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent) }
-.tools-row a:hover .tile-art { transform:scale(1.07) }
-.tools-row .docs .tool-art,.tools-row .spreadsheets .tool-art { display:block; border:1px solid var(--line); background:#eef5fc; padding:6% 8% 0 }
-.tools-row .spreadsheets .tool-art { background:#e9f6ee }
-.tools-row .tool-art img { box-shadow:0 4px 12px #143d591f; border-radius:5px; transition:transform .2s }
-.tools-row a:hover img { transform:translateY(-3%) }
+.feature-directory h2 { display:flex; align-items:center; gap:.65rem }
 
 /* Feature directory */
 .feature-directory { padding-block:2rem 3rem }
@@ -92,27 +40,12 @@
 .feature-empty button { text-decoration:underline; padding:0 }
 
 @media(max-width:1100px) {
-  .workflow article { padding:1.55rem }
   .feature-directory section { grid-template-columns:1fr; gap:1.5rem }
-}
-@media(max-width:880px) {
-  .client-story .section { grid-template-columns:1fr; gap:1.75rem }
-  .location-story .heading-row,.migration { flex-direction:column; align-items:start; gap:1rem }
-  .migration { padding:1.6rem }
-  .migration>div:last-child { width:100% }
-  .workflow { grid-template-columns:1fr; gap:1rem }
-  .workflow article { padding:clamp(.75rem,4vw,2.3rem) }
-  .tools-row { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .everyday .heading-row { align-items:start; flex-direction:column }
 }
 @media(max-width:590px) {
   .sample>.sample-bar { font-size:1.05rem; min-height:50px }
   .sample-files label { font-size:.86rem; min-height:50px }
   .sample-result { font-size:.87rem }
-  .workflow .arrow { font-size:.88rem; margin-right:0 }
-  .tools-row { gap:1rem }
-  .tools-row strong { font-size:1rem }
-  .tools-row a { font-size:.84rem }
   .feature-directory section>div { grid-template-columns:1fr; gap:1.25rem }
   .feature-directory section { padding-block:1.8rem }
   .find-feature { padding:0 .65rem; gap:.45rem }

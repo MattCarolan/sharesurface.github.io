@@ -1,9 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { comparison } from './comparison.mjs';
-import { clientSharing, migration, workflow, directory, sharingSample } from './showcase.mjs';
+import { showroom } from './showroom.mjs';
+import { directory, sharingSample } from './showcase.mjs';
 import { storageExample, locations } from './storage-story.mjs';
 import { workflowDemo } from './workflows.mjs';
-import { defence, recovery } from './defence.mjs';
+import { recovery } from './defence.mjs';
 import { industries } from './industry-data.mjs';
 import { surfaceDemo } from './surface-demo.mjs';
 import { features } from './features.mjs';
@@ -70,7 +71,7 @@ const storageChoices = `<div class="locations">${join(storage, ([heading, body])
   <p>${body}</p></details>`)}</div>`;
 const headingRow = (heading, action) => `<div class="heading-row"><h2>${heading}</h2>${action}</div>`;
 const compareLinks = `<div class="directory">${join(Object.entries(comparisons), ([slug,[name]])=>link('/compare/'+slug+'/', 'ShareSurface vs '+name))}</div>`;
-const call = `<section class="cta"><div class="shell"><div><h2>Bring your files together.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div>${access}</div></section>`;
+const call = `<section class="cta"><div class="shell"><div><h2>Bring your files together.</h2><p>Currently free with approval. No credit card required.</p></div>${access}</div></section>`;
 const pages = new Map();
 function page(slug, name, description, html, withCall = true) {
   const path = slug ? '/' + slug + '/' : '/';
@@ -79,51 +80,47 @@ function page(slug, name, description, html, withCall = true) {
 }
 
 const toolbox = [
-  ['docs','Document editor','Write a proposal together and export it as a PDF.'],
-  ['spreadsheets','Spreadsheet editor','Build a budget with formulas, filters and charts.'],
-  ['images','Image editor','Crop, rotate or resize artwork for a client.'],
-  ['sign','ShareSurface Sign','Request signatures and verify the signed PDF.']
+  ['docs','Documents'], ['spreadsheets','Spreadsheets'], ['images','Image editing'], ['sign','E-signatures']
 ];
-const cropArt = `<span class="crop-art"><img loading="lazy" decoding="async" src="/images/hero.webp" alt="" width="1800" height="800"><i></i></span>`;
-const everyday = `${headingRow('Edit and sign right in ShareSurface.',link('/features/','Explore all '+Object.keys(features).length+' features'))}
-  <p>ShareSurface has its own document, spreadsheet and image editors, plus built-in electronic signatures. No third-party plugins or extensions required.</p>
-  <div class="tools-row">${join(toolbox,([key,name,body])=>`<a href="/features/${key}/" class="${key}"><span class="tool-art" aria-hidden="true">${pictures[key] ? `<img loading="lazy" decoding="async" src="/images/${key}.webp" alt="" width="${pictures[key][1]}" height="${pictures[key][2]}">` : key === 'images' ? cropArt : tileArt}</span>
-    <strong>${name}</strong><span>${body}</span></a>`)}</div>
-  ${link('/features/search/','Find files by their contents with Discover')}`;
+const everyday = `<div class="built-in">
+   <div><h2>Edit and sign, built in.</h2>
+   <p>ShareSurface has its own editors and signing tools. No plugins or extensions needed.</p>
+   ${link('/features/','Explore all features')}</div>
+   <div class="tools-row">${join(toolbox,([key,name])=>`<a href="/features/${key}/"><span aria-hidden="true"></span>${name}</a>`)}</div>
+</div>`;
 
-const industryPaths = {
-  accounting:'M5 2h14v20H5z M8 6h8 M9 11h.1 M12 11h.1 M15 11h.1 M9 15h.1 M12 15h.1 M15 15v3 M9 18h3',
-  'law-firms':'M12 3v17 M6 21h12 M3 6h18 M5 6l-4 9a5 5 0 0 0 8 0L5 6 M19 6l-4 9a5 5 0 0 0 8 0l-4-9 M1 15h8 M15 15h8',
-  'financial-advisors':'M3 3v18h18 M6 15l5-5 3 3 7-8 M15 5h6v6',
-  'architecture-engineering':'M3 21h18L3 3v18Z M8 16h3l-3-3z M3 10h2 M3 15h2 M14 4l6 6 M18 2l4 4-6 6-4-4z',
-  consulting:'M2 7h20v14H2z M8 7V3h8v4 M2 12q10 4 20 0 M12 12v4',
-  'creative-agencies':'M3 4h18v16H3z M3 17l6-6 6 6 3-3 3 3 M14 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0'
-};
 const audiences = `<section id="how-it-works" class="audience-story" data-highlight="surfaces">
   <div class="shell section">
     <div>
       <p class="eyebrow">Live Surfaces</p>
       <h2>One file.<br>Different audiences.</h2>
-      <p>A Surface brings files together by tag. Use one as a client portal, a team library or a place to review work. One original can appear in all three.</p>
-      <p>Oak Ledger has shared its monthly reports Surface with Harbour. Try adding the Reports tag to Cash flow.pdf. Harbour sees it on refresh, at the same link.</p>
-      ${link('/features/surfaces/','Explore live Surfaces')}
+      <p>A Surface brings files together by tag. The same original can appear in your team library and a client portal.</p>
+      ${link('/features/surfaces/','Explore Surfaces')}
+      <div class="portal-line" data-highlight="portals">
+        <h3>Your logo. Your colours.</h3>
+        <p>Clients use an email code. No account needed. Collect files privately with a separate upload link.</p>
+        ${link('/features/portals/','Client portals')}
+      </div>
     </div>
     ${surfaceDemo(accounting)}
   </div>
 </section>`;
 
+const industryImage = slug => `<span class="industry-picture" data-field="${slug}" aria-hidden="true"></span>`;
+const gallery = `<div class="sector-list">${join(industries,({slug,audience,task})=>`<a href="/industries/${slug}/">
+    ${industryImage(slug)}
+    <span class="sector-label"><strong>${audience}</strong><span class="sector-task"><span>${task}</span></span></span>
+  </a>`)}</div>`;
+
 const sectors = `<section class="sectors" id="industries"><div class="shell section">
-  ${headingRow('How does your industry share files?',link('/industries/','Explore industries'))}
-  <div class="sector-list">${join(industries,({slug,audience,task})=>`<a href="/industries/${slug}/">
-    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${industryPaths[slug]}"/></svg>
-    <span><strong>${audience}</strong><span>${task}</span></span>
-  </a>`)}</div>
-  <div class="mid-access"><div><h3>Try ShareSurface with your own files.</h3><p>Currently free. No credit card required. Access by approval.</p></div>${access}</div>
+  ${headingRow('See it in your industry.',link('/industries/','All industries'))}
+  ${gallery}
+  <div class="mid-access">${access}<span>By approval · No credit card required</span></div>
 </div></section>`;
 
 page('', 'ShareSurface | Store files anywhere. Work in one place.', 'Manage and share files across computers, servers, Amazon S3, Azure Blob Storage and ShareSurface managed storage. Choose where your files live.',
-  hero + tour + locations + audiences + sectors + clientSharing + workflow + defence +
-  band(everyday + migration, 'everyday', 'docs') +
+  hero + tour + locations + audiences + sectors + showroom +
+  band(everyday, 'everyday', 'docs') +
   band(`<div class="split answers"><div><h2>Quick answers</h2>${link('/help/', 'Search all FAQs')}</div>${faqBlock([faq[1],faq[2],faq[3],faq[6]])}</div>`,'tint','get-started')
 );
 
@@ -170,4 +167,4 @@ for (const [slug, [name, task, other, ours, question, url, source, related]] of 
     band(block('Choosing between them',question,'ShareSurface is currently free and requires no credit card. Check the other provider’s current plan and administrator settings for your requirements.',link('/storage/','Compare storage choices')),'tint'));
 }
 
-export { storageChoices, folds, pages, page, title, band, block, list, access, contact, video, shot, link, featureLinks };
+export { storageChoices, folds, pages, page, title, band, block, list, access, contact, video, shot, link, featureLinks, gallery, industryImage };

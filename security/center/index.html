@@ -20,8 +20,8 @@
   <meta name="twitter:image" content="https://sharesurface.com/images/social.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sharesurface.com/security/center/#page","url":"https://sharesurface.com/security/center/","name":"Security Center for workspace administrators","description":"Manage passkeys, protected links, activity alerts, audit exports, data loss prevention, ransomware recovery, retention and legal holds in ShareSurface.","inLanguage":"en","isPartOf":{"@id":"https://sharesurface.com/#site"},"publisher":{"@id":"https://sharesurface.com/#publisher"},"about":{"@id":"https://sharesurface.com/#product"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ShareSurface","item":"https://sharesurface.com/"},{"@type":"ListItem","position":2,"name":"Security FAQ","item":"https://sharesurface.com/security/"},{"@type":"ListItem","position":3,"name":"Security Center for workspace administrators","item":"https://sharesurface.com/security/center/"}]}}]}</script>
   <link rel="icon" href="/images/icon.png" type="image/png">
-  <link rel="stylesheet" href="/site.css?v=94d03f9a68da">
-  <script defer src="/navigation.js?v=4feff142161e"></script>
+  <link rel="stylesheet" href="/site.css?v=c67098433f54">
+  <script defer src="/navigation.js?v=512238e96aa9"></script>
 </head>
 
 <body>
@@ -35,12 +35,18 @@
     <nav id="site-navigation" aria-label="Main navigation">
       <a href="/features/">Features</a>
       <a href="/industries/">Industries</a>
-      <a href="/use-cases/">Use cases</a>
       <a href="/storage/">Storage</a>
       <a href="/trust/">Trust</a>
-      <a href="/compare/">Compare</a>
       <a href="/pricing/">Pricing</a>
-      <a href="/help/">FAQ</a>
+      <details class="more-links">
+        <summary>Resources</summary>
+        <div>
+          <a href="/use-cases/">Use cases</a>
+          <a href="/compare/">Compare</a>
+          <a href="/guides/">Guides</a>
+          <a href="/help/">FAQ</a>
+        </div>
+      </details>
       <a class="small-only" href="https://app.sharesurface.com/api/auth/login">Sign in</a>
     </nav>
     <div class="header-actions">
@@ -60,7 +66,7 @@
 <details id="domains"><summary>Approve email domains</summary><p>Enter exact domains, one per line. Include each permitted subdomain separately. This restricts workspace invitations, file and Surface links for external recipients, automated file emails and new external signature requests. It also blocks public embeds and unnamed invitations. Current members, directory provisioning and previously sent signature requests are separate.</p></details></div></div></div></section><section class="band tint"><div class="shell section"><div class="split compare"><div><h2>Keep track of shared files.</h2><p>Check what a link exposes, review unusual activity and find out which files a recipient requested.</p></div><div class="folds"><details id="dlp"><summary>Check external links for sensitive files</summary><p>In Data loss prevention (DLP), start with Audit only. Mark a file Restricted or add phrases to check. Review current external file links, Surface links and public embeds before selecting Block. A single restricted, matching or unchecked file blocks the entire link, including existing links.</p><p>Text checks cover UTF-8 TXT and CSV files up to 2 MiB in eligible versioned cloud storage in the processing region. Links with more than 25 files count as unchecked. Direct guest permissions, AI connections, email attachments, signature requests and earlier downloads fall outside these rules.</p></details>
 <details id="audit"><summary>Investigate alerts and export history</summary><p>The alert count updates every minute while People and access is visible. Open Security Center to review risky changes and bursts of activity. Alerts check current settings and up to the latest 100 events from the past 24 hours. They flag activity for review without blocking it or sending emails.</p><p>Search retained events by date, person, storage type or action. Export matching records as CSV or JSON. Workspace audit history has no configured age limit. It omits some actions, including direct access outside ShareSurface.</p></details>
 <details id="history"><summary>Check invitation activity</summary><p>Open Surfaces, then All shares. Owners and administrators can review the workspace file access log for the past 90 days. Look up requests to view, download, edit, comment or upload, including denied requests after sign-in. The log excludes public embeds and direct storage access. Senders can separately request emails when additional files become available through a live external invitation.</p></details></div></div></div></section><section class="band "><div class="shell section"><div class="split compare"><div><h2>Protect and recover work.</h2><p>Set retention rules before a review. If files change unexpectedly, check their history before choosing what to restore.</p></div><div class="folds"><details id="ransomware"><summary>Recover after ransomware</summary><p>Ransomware protection covers managed storage, your own cloud and connected computers or servers. From a clean device, pause ShareSurface access to the affected location. Isolate affected devices and secure any direct access to storage separately. Choose a time before the incident, inspect the available copies and restore selected files. Check permissions and sync settings before resuming access. Recovery depends on retained history. <a href="/features/ransomware/">Review the recovery steps</a>.</p></details>
-<details id="holds"><summary>Protect files during a review</summary><p>Set a retention date for fully managed storage, your own cloud or a computer or server. Protection continues through the selected UTC day. A legal hold remains until the owner releases it. These controls restrict supported changes such as overwrites and moves to Trash. Expiry does not delete files. They cannot prevent changes made directly on a computer or in a bucket, preserve all backups or temporary signing copies, or override provider lifecycle rules. Use separate preservation measures if you need an immutable archive.</p></details></div></div></div></section><section class="band tint"><div class="shell section"><a class="arrow" href="/storage/">Compare storage options</a><a class="arrow" href="/features/workspaces/">Explore client workspaces</a></div></section><section class="cta"><div class="shell"><div><h2>Bring your files together.</h2><p>Limited access by approval. Currently free. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request free access <span aria-hidden="true">→</span></a></div></section>
+<details id="holds"><summary>Protect files during a review</summary><p>Set a retention date for fully managed storage, your own cloud or a computer or server. Protection continues through the selected UTC day. A legal hold remains until the owner releases it. These controls restrict supported changes such as overwrites and moves to Trash. Expiry does not delete files. They cannot prevent changes made directly on a computer or in a bucket, preserve all backups or temporary signing copies, or override provider lifecycle rules. Use separate preservation measures if you need an immutable archive.</p></details></div></div></div></section><section class="band tint"><div class="shell section"><a class="arrow" href="/storage/">Compare storage options</a><a class="arrow" href="/features/workspaces/">Explore client workspaces</a></div></section><section class="cta"><div class="shell"><div><h2>Bring your files together.</h2><p>Currently free with approval. No credit card required.</p></div><a class="button" href="https://app.sharesurface.com/apply.html">Request free access <span aria-hidden="true">→</span></a></div></section>
 </main>
 <footer class="site-footer">
   <div class="shell">
