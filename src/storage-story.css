@@ -100,43 +100,37 @@
 
 /* Brand assets keep their original colours and proportions. */
 .location-story { background:#fff }
-.source-line,.source-line a,.platforms-row,.platforms-row span { display:flex; align-items:center }
-.source-line { gap:clamp(20px,2.3vw,35px); padding-block:1.75rem; line-height:1.2; font-size:clamp(13px,1.16vw,17px) }
-.source-line a { text-decoration:none; color:#283e51; gap:1.45em }
-.source-line .platform-label { white-space:nowrap; color:#40576b; font-size:.88em; font-weight:730; letter-spacing:.02em }
-.source-line a:hover .platform-label { text-decoration:underline }
-.run-platforms { flex:1 }
-.platforms-row { flex:1; justify-content:space-between; gap:.72em; font-weight:720; letter-spacing:-.034em }
+.source-line,.source-line>span,.platforms-row,.platforms-row span { display:flex; align-items:center }
+.source-line {
+  gap:1.8em; padding-block:1.75rem; line-height:1.2; font-size:clamp(13px,1.19vw,16px);
+  text-decoration:none; color:#283e51;
+}
+.source-line>span { gap:1.4em }
+.platform-label { white-space:nowrap; color:var(--teal); font-size:.9em; font-weight:760; letter-spacing:.02em }
+.source-line:hover .platform-label { text-decoration:underline }
+.cloud-platforms { flex:1; border-left:1px solid var(--line); padding-left:1.8em }
+.platforms-row { justify-content:space-between; gap:1.25em; font-weight:720; letter-spacing:-.034em }
+.cloud-platforms .platforms-row { flex:1; gap:.8em }
 .platforms-row span { white-space:nowrap; gap:.3em }
 .platforms-row img { width:auto; height:1.78em }
+.platforms-row .mark-windows { height:1.48em }
+.platforms-row .mark-macos { height:1.3em }
 .platforms-row .mark-aws { height:1.87em }
 .platforms-row .mark-azure { height:1.55em }
-.platforms-row .mark-macos { height:1.3em }
 .platforms-row .mark-oracle { height:.69em }
 .platforms-row .mark-alibaba-cloud { height:.94em }
 .platforms-row .mark-ibm-cloud { height:1.52em }
-.source-line .embed-platform { border-left:1px solid #d2e0e8; padding-left:clamp(20px,2.3vw,35px); gap:1em }
-.embed-platform img { width:5.55em }
-.embed-logo { display:flex; align-items:center; gap:.35em; font-weight:720; letter-spacing:-.03em }
-@media(max-width:1060px) {
-  .source-line { flex-direction:column; font-size:clamp(14px,1.7vw,17px); gap:1.2rem; padding-block:1.5rem }
-  .source-line .embed-platform { border:0; padding:0 }
-  .run-platforms { align-self:stretch }
+@media(max-width:1020px) {
+  .source-line { flex-direction:column; font-size:clamp(14px,1.8vw,16px); gap:1.1rem; padding-block:1.4rem }
+  .cloud-platforms { border-left:0; border-top:1px solid var(--line); padding:1.1rem 0 0; width:100% }
 }
-@media(max-width:810px) {
-  .run-platforms { flex-direction:column }
-  .source-line { padding-block:1.2rem; gap:1.15rem; font-size:clamp(10px,2.8vw,16px) }
-  .source-line .run-platforms { gap:1rem }
-  .source-line .platform-label { font-size:.8rem }
-  .platforms-row { width:100%; display:grid; grid-template-columns:1.3fr .86fr 1.12fr 1.05fr; justify-items:center; gap:1.1rem .4em }
-  .platforms-row img { height:2.05em }
-  .platforms-row .mark-aws { height:2.1em }
-  .platforms-row .mark-oracle { height:.65em }
-  .platforms-row .mark-alibaba-cloud { max-width:100%; height:auto; width:7em }
-  .source-line .embed-platform { font-size:clamp(13px,2.8vw,16px) }
-}
-@media(max-width:355px) {
-  .platforms-row { font-size:2.94vw }
+@media(max-width:720px) {
+  .source-line { padding-block:1.2rem; font-size:1rem }
+  .source-line>span { flex-direction:column; gap:.85rem }
+  .cloud-platforms .platforms-row {
+    display:grid; grid-template-columns:.8fr 1fr 1.2fr; justify-items:center; width:min(100%,32rem);
+    gap:1rem .5em; font-size:min(3.4vw,1rem);
+  }
 }
 
 /* Detailed connection guide on the storage page. */

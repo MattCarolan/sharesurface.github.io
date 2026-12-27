@@ -69,7 +69,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-macOS wordmark from https://github.com/simple-icons/simple-icons
+Apple symbol and macOS wordmark from https://github.com/simple-icons/simple-icons
 
 Oracle wordmark from https://github.com/gilbarbara/logos
 

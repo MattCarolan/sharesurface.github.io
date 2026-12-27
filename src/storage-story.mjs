@@ -31,22 +31,24 @@ export const hosts = `<div class="host-list">${providers.map(([name,marks,text])
   <div class="host-marks">${marks}</div><h3>${name}</h3><p>${text}</p></div>`).join('')}
 </div>`;
 
-// Website embeds are separate from platforms that can host files.
 export const locations = `<section id="deployment" class="location-story" aria-label="Platforms">
-  <div class="shell source-line">
-    <a href="/storage/" class="run-platforms">
-      <span class="platform-label">Runs on</span>
+  <a href="/storage/" class="shell source-line">
+    <span class="hardware-platforms">
+      <span class="platform-label">Own hardware</span>
       <span class="platforms-row">
-        ${mark('windows','Windows')}${mark('macos','macOS')}${mark('aws','AWS')}
+        <span>${mark('windows','')}Windows</span>
+        <span>${mark('apple','')}${mark('macos','macOS')}</span>
+      </span>
+    </span>
+    <span class="cloud-platforms">
+      <span class="platform-label">Cloud</span>
+      <span class="platforms-row">
+        ${mark('aws','AWS')}
         <span>${mark('azure','')}Azure</span>
         <span>${mark('google-cloud','')}Google Cloud</span>
         ${mark('oracle','Oracle Cloud')}${mark('alibaba-cloud','Alibaba Cloud')}
         <span>${mark('ibm-cloud','')}IBM Cloud</span>
       </span>
-    </a>
-    <a href="/features/embedding/" class="embed-platform">
-      <span class="platform-label">Embeds on</span>
-      <span class="embed-logo"><img width="512" height="173" src="/images/deployment/cloudflare.png" alt="Cloudflare"> Pages</span>
-    </a>
-  </div>
+    </span>
+  </a>
 </section>`;

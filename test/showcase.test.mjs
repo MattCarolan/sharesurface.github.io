@@ -40,16 +40,16 @@ test('storage leads, then a file can appear on the team and client Surfaces', ()
   assert.ok(home.indexOf('data-highlight="storage"') < home.indexOf('data-highlight="ai"'));
 });
 
-test('the platform strip separates hosting and embeds, with technical details on Storage', async () => {
+test('the platform strip groups own hardware and cloud providers and links to Storage', async () => {
   const strip = home.split('id="deployment"')[1].split('</section>')[0];
-  const hosting = strip.split('</a>')[0];
-  assert.match(hosting,/Runs on/);
-  for (const logo of ['windows','macos','aws','azure','google-cloud','oracle','alibaba-cloud','ibm-cloud']) {
-    assert.ok(hosting.includes('/images/deployment/'+logo+'.svg'),logo);
-  }
+  assert.match(strip,/href="\/storage\/"/);
+  assert.doesNotMatch(strip,/cloudflare|embeds on|features\/embedding/i);
+  const [hardware,cloud] = strip.split('>Cloud</span>');
+  const logos = group => [...group.matchAll(/\/images\/deployment\/([\w-]+)\.svg/g)].map(match => match[1]);
+  assert.match(hardware,/>Own hardware<\/span>/);
+  assert.deepEqual(logos(hardware),['windows','apple','macos']);
+  assert.deepEqual(logos(cloud),['aws','azure','google-cloud','oracle','alibaba-cloud','ibm-cloud']);
   assert.doesNotMatch(strip,/ShareSurface|wordmark|regions|countries|virtual machines|object storage|<details/i);
-  assert.doesNotMatch(hosting,/cloudflare/i);
-  assert.match(strip,/href="\/features\/embedding\/"[\s\S]*?cloudflare\.png/);
   const guide = await output('storage/index.html');
   assert.match(guide,/Windows virtual machine[\s\S]*?Google Cloud, Oracle Cloud, Alibaba Cloud or IBM Cloud/);
   assert.match(guide,/Amazon S3 buckets and Microsoft Azure Blob Storage containers/);
